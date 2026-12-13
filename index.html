@@ -47,6 +47,7 @@
   }
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scrollbar-gutter:stable}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--label);
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",
     "Segoe UI Variable Text","Segoe UI","Microsoft YaHei",system-ui,sans-serif;
@@ -148,7 +149,8 @@ h1{margin:1px 0 0;font-size:32px;font-weight:700;letter-spacing:-.03em;line-heig
 .kpi span{font-size:11.5px;color:var(--label2)}
 
 /* ---------- review ---------- */
-.field{background:var(--card);border-radius:var(--rad2);box-shadow:var(--sh);padding:12px 15px;margin-bottom:10px}
+.field{background:var(--card);border-radius:var(--rad2);box-shadow:var(--sh);padding:12px 15px;margin:14px 0 10px}
+.field + .field{margin-top:0}
 .field label{display:block;font-size:12px;color:var(--label2);margin-bottom:5px;letter-spacing:.2px}
 .field input{width:100%;border:0;background:transparent;color:var(--label);font:inherit;
   font-size:15.5px;padding:1px 0;outline:none}
@@ -293,7 +295,10 @@ details[open] summary .cv{transform:rotate(90deg)}
 .pbtn.warn{color:var(--warn)}
 .sheettip{font-size:12px;color:var(--label3);padding:10px 2px 2px;line-height:1.5}
 
-/* KY_V7 ---------- tab bar ---------- */
+#tab-stats > .sectiontitle:first-child,
+#tab-review > .sectiontitle:first-child{margin-top:14px}
+
+/* KY_V8 ---------- tab bar ---------- */
 /* KY_V6 悬浮胶囊式标签栏 */
 nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:transparent;border:0;
   padding:0 16px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
@@ -461,7 +466,7 @@ nav button.on .tp{opacity:1;transform:none}
 
   <!-- 复盘 -->
   <section id="tab-review" hidden>
-    <div class="sectiontitle" style="margin-top:16px">今日复盘</div>
+    <div class="sectiontitle">今日复盘</div>
     <div class="field">
       <label for="rvShow">今天留下了什么可展示的东西</label>
       <input type="text" id="rvShow" placeholder="一句话；写不出来就写「没有」">
