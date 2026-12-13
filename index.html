@@ -1,0 +1,1614 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>学习工作台</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f2f2f7;
+  --card:#ffffff;
+  --card2:#ffffff;
+  --label:#000000;
+  --label2:rgba(60,60,67,.6);
+  --label3:rgba(60,60,67,.32);
+  --sep:rgba(60,60,67,.24);
+  --fill:rgba(118,118,128,.12);
+  --fill2:rgba(118,118,128,.16);
+  --tint:#007aff;
+  --green:#34c759;
+  --orange:#ff9f0a;
+  --purple:#bf5af2;
+  --gold:#c9a227;
+  --sheet:rgba(249,249,249,.82);
+  --rad:22px;
+  --rad2:14px;
+  --sh:0 1px 2px rgba(0,0,0,.05), 0 0 0 .5px rgba(0,0,0,.02);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#000000;
+    --card:#1c1c1e;
+    --card2:#2c2c2e;
+    --label:#ffffff;
+    --label2:rgba(235,235,245,.6);
+    --label3:rgba(235,235,245,.32);
+    --sep:rgba(84,84,88,.6);
+    --fill:rgba(118,118,128,.24);
+    --fill2:rgba(118,118,128,.32);
+    --tint:#0a84ff;
+    --green:#30d158;
+    --orange:#ff9f0a;
+    --purple:#bf5af2;
+    --sheet:rgba(28,28,30,.8);
+    --sh:0 1px 2px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--label);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",
+    "Segoe UI Variable Text","Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+  font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility}
+#app{max-width:620px;margin:0 auto;padding:0 20px 118px}
+
+/* ---------- header ---------- */
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:26px 2px 6px}
+.date{font-size:13px;color:var(--label2);letter-spacing:.1px}
+h1{margin:1px 0 0;font-size:32px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
+.cd{display:flex;flex-direction:column;align-items:center;gap:5px;padding-top:2px;flex:0 0 auto}
+.ringwrap{position:relative;width:48px;height:48px;display:grid;place-items:center}
+.ringwrap svg{position:absolute;inset:0;width:48px;height:48px}
+.ringwrap .track{stroke:var(--fill2)}
+.ringwrap .prog{stroke:var(--tint);transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)}
+#dday{position:relative;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.cdcap{font-size:10.5px;color:var(--label3);letter-spacing:.2px}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border-radius:var(--rad);box-shadow:var(--sh);padding:18px;margin:14px 0}
+.sectiontitle{font-size:13px;font-weight:600;color:var(--label2);margin:22px 2px 7px;letter-spacing:.3px}
+.hint{font-size:13.5px;color:var(--label3);line-height:1.5}
+
+/* ---------- timer ---------- */
+.seg{display:flex;gap:2px;background:var(--fill);border-radius:12px;padding:3px}
+.seg button{flex:1;min-width:0;border:0;background:transparent;color:var(--label2);font:inherit;
+  font-size:12.5px;font-weight:500;padding:7px 2px;border-radius:9px;cursor:pointer;
+  transition:background .18s,color .18s,box-shadow .18s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg button.on{background:var(--card);color:var(--label);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+@media (prefers-color-scheme: dark){.seg button.on{background:var(--card2)}}
+
+.clock{text-align:center;font-size:64px;font-weight:300;letter-spacing:-.045em;
+  font-variant-numeric:tabular-nums;margin:14px 0 2px;line-height:1;
+  color:var(--label);font-feature-settings:"tnum" 1}
+.btnrow{display:flex;gap:9px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.btn{border:0;border-radius:100px;padding:11px 22px;font:inherit;font-size:15px;font-weight:590;
+  background:var(--fill);color:var(--tint);cursor:pointer;
+  transition:transform .12s cubic-bezier(.2,.8,.2,1),opacity .18s,background .18s}
+.btn:active{transform:scale(.96);opacity:.85}
+.btn.primary{background:var(--tint);color:#fff;min-width:104px}
+.btn.primary.stop{background:var(--fill);color:var(--label)}
+.btn.sm{padding:8px 15px;font-size:13.5px}
+.sum{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:14px;
+  font-size:13px;color:var(--label2);font-variant-numeric:tabular-nums}
+.sum b{color:var(--label);font-weight:600}
+
+/* ---------- gate ---------- */
+.gate{display:flex;gap:9px;align-items:flex-start;background:rgba(201,162,39,.1);
+  border-radius:var(--rad2);padding:11px 14px;margin:12px 0 0;font-size:13.5px;color:#8a6b18}
+@media (prefers-color-scheme: dark){.gate{background:rgba(201,162,39,.16);color:#e5c76b}}
+.gate .dot2{width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:7px;flex:0 0 auto}
+.gate em{font-style:normal;font-weight:600}
+
+/* ---------- list ---------- */
+.list{background:var(--card);border-radius:var(--rad);box-shadow:var(--sh);overflow:hidden}
+.row{display:flex;align-items:center;gap:13px;padding:14px 16px;position:relative;
+  transition:background .15s}
+.row:active{background:var(--fill)}
+.row + .row::before{content:"";position:absolute;left:51px;right:0;top:0;height:.5px;background:var(--sep)}
+.row.link + .row.link::before{left:16px}
+.row.link{cursor:pointer}
+.tick{width:23px;height:23px;flex:0 0 auto;border-radius:50%;border:1.7px solid var(--label3);
+  background:transparent;color:transparent;font-size:13px;line-height:1;display:grid;place-items:center;
+  cursor:pointer;padding:0;transition:background .16s,border-color .16s,color .16s,transform .12s}
+.tick:active{transform:scale(.9)}
+.row.done .tick{background:var(--green);border-color:var(--green);color:#fff}
+.txt{flex:1;min-width:0}
+.txt .t{font-size:15px;line-height:1.35;letter-spacing:-.01em}
+.row.done .txt .t{color:var(--label3);text-decoration:line-through;text-decoration-thickness:1px}
+.txt .meta{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--label3);margin-top:3px}
+.dot{width:6px;height:6px;border-radius:50%;flex:0 0 auto}
+.play{width:32px;height:32px;flex:0 0 auto;border:0;border-radius:50%;background:var(--fill);
+  color:var(--tint);font-size:12px;cursor:pointer;display:grid;place-items:center;padding:0;
+  transition:transform .12s,background .18s}
+.play:active{transform:scale(.9)}
+.chev{color:var(--label3);font-size:17px;flex:0 0 auto;margin-left:2px}
+
+/* ---------- stats ---------- */
+.statrow{display:flex;align-items:center;gap:12px;margin:9px 0;font-size:14px}
+.statrow .k{width:58px;color:var(--label2);flex:0 0 auto;font-size:13.5px}
+.bar{flex:1;height:8px;border-radius:4px;background:var(--fill);overflow:hidden}
+.bar > i{display:block;height:100%;border-radius:4px;background:var(--tint);
+  transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.statrow .v{width:66px;text-align:right;color:var(--label2);font-size:12.5px;
+  font-variant-numeric:tabular-nums;flex:0 0 auto}
+.week{display:flex;gap:7px;align-items:flex-end;height:104px;margin-top:10px}
+.week .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.week .col i{display:block;width:100%;max-width:26px;background:var(--fill2);border-radius:5px;
+  min-height:3px;transition:height .5s cubic-bezier(.2,.8,.2,1)}
+.week .col.today i{background:var(--tint)}
+.week .col span{font-size:10.5px;color:var(--label3)}
+.week .col.today span{color:var(--tint);font-weight:600}
+.kpi{display:flex;align-items:stretch;text-align:center}
+.kpi > div{flex:1;padding:4px 0;position:relative}
+.kpi > div + div::before{content:"";position:absolute;left:0;top:14%;height:72%;width:.5px;background:var(--sep)}
+.kpi b{display:block;font-size:28px;font-weight:600;letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi span{font-size:11.5px;color:var(--label2)}
+
+/* ---------- review ---------- */
+.field{background:var(--card);border-radius:var(--rad2);box-shadow:var(--sh);padding:12px 15px;margin-bottom:11px}
+.field label{display:block;font-size:12px;color:var(--label2);margin-bottom:5px;letter-spacing:.2px}
+.field input{width:100%;border:0;background:transparent;color:var(--label);font:inherit;
+  font-size:15.5px;padding:1px 0;outline:none}
+.field input::placeholder{color:var(--label3)}
+.mood{display:flex;gap:10px;justify-content:space-between}
+.mood button{flex:0 0 46px;width:46px;height:46px;border:1.5px solid transparent;background:var(--fill);
+  border-radius:50%;font-size:19px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;
+  transition:transform .14s,border-color .16s,background .16s}
+.mood button.on{border-color:var(--tint);background:rgba(0,122,255,.12);transform:scale(1.04)}
+@media (prefers-color-scheme: dark){.mood button.on{background:rgba(10,132,255,.22)}}
+.saved{font-size:12px;color:var(--label3);margin:2px 2px 0}
+.hist .it{padding:12px 2px;position:relative}
+.hist .it + .it::before{content:"";position:absolute;left:0;right:0;top:0;height:.5px;background:var(--sep)}
+.hist .it b{display:block;font-size:12px;color:var(--label3);font-weight:500;
+  font-variant-numeric:tabular-nums;margin-bottom:3px}
+.hist .it p{margin:0;font-size:14.5px;line-height:1.4}
+.warn{background:rgba(255,59,48,.1);color:#a8261e;border-radius:var(--rad2);padding:10px 14px;
+  font-size:12.5px;margin:10px 0}
+@media (prefers-color-scheme: dark){.warn{color:#ff6961}}
+
+/* ---------- 折叠卡 / 训练 / 护肤 / 时间轴 / 启动 ---------- */
+details.cardblock{background:var(--card);border-radius:var(--rad);box-shadow:var(--sh);margin:14px 0;overflow:hidden}
+details.cardblock > summary{list-style:none;cursor:pointer;padding:15px 16px;display:flex;align-items:center;
+  gap:10px;font-size:15px;font-weight:590;letter-spacing:-.01em}
+details.cardblock > summary::-webkit-details-marker{display:none}
+summary .st{color:var(--label2);font-weight:400;font-size:13px;margin-left:auto;white-space:nowrap}
+summary .cv{color:var(--label3);font-size:14px;transition:transform .2s}
+details[open] summary .cv{transform:rotate(90deg)}
+.inner{padding:0 16px 14px}
+.tip{font-size:12.5px;color:var(--label3);line-height:1.5;margin:0 0 10px}
+.ex{padding:12px 0;border-top:.5px solid var(--sep)}
+.ex .exh{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.ex .exh b{font-size:14.5px;font-weight:590;cursor:text}
+.ex .exh .tg{font-size:12px;color:var(--label3)}
+.ex .exh .ed{margin-left:auto;border:0;background:transparent;color:var(--tint);font-size:12px;cursor:pointer;padding:0}
+.setrow{display:flex;align-items:center;gap:8px;margin:6px 0}
+.setrow .idx{width:30px;font-size:12px;color:var(--label3);flex:0 0 auto}
+.setrow input{width:64px;border:1px solid var(--sep);background:transparent;border-radius:9px;
+  padding:6px 8px;font:inherit;font-size:13.5px;text-align:center;color:var(--label);
+  font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.setrow input::-webkit-outer-spin-button,.setrow input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.setrow .x{color:var(--label3);font-size:12px}
+.addset{border:0;background:transparent;color:var(--tint);font-size:12.5px;cursor:pointer;padding:6px 0 0}
+.chk{display:flex;align-items:center;gap:11px;padding:10px 0;border-top:.5px solid var(--sep);font-size:14.5px}
+.chk:first-child{border-top:0}
+.chk .sq{width:21px;height:21px;border-radius:50%;border:1.7px solid var(--label3);display:grid;
+  place-items:center;color:transparent;font-size:12px;cursor:pointer;flex:0 0 auto;
+  background:transparent;padding:0;transition:background .16s,border-color .16s,color .16s}
+.chk.on .sq{background:var(--green);border-color:var(--green);color:#fff}
+.chk.on .lb{color:var(--label3);text-decoration:line-through}
+.chk .lb{line-height:1.35}
+.sect{font-size:12px;color:var(--label2);font-weight:600;margin:12px 0 2px;letter-spacing:.2px}
+.tlitem{display:flex;align-items:stretch;gap:10px;padding:7px 0}
+.tlitem .tm{width:96px;flex:0 0 auto;font-size:12px;color:var(--label2);font-variant-numeric:tabular-nums;padding-top:2px}
+.tlitem .bx{flex:1;border-radius:10px;padding:8px 11px;display:flex;align-items:center;gap:8px;font-size:13.5px}
+.tlitem .bx .nm{font-weight:590}
+.tlitem .bx .du{margin-left:auto;font-size:12px;opacity:.8;font-variant-numeric:tabular-nums}
+#splash{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:var(--bg);
+  transition:opacity .55s ease,visibility .55s ease}
+#splash.out{opacity:0;visibility:hidden}
+#splash .t{font-size:27px;font-weight:600;letter-spacing:.08em;color:var(--label);
+  animation:kyup .85s cubic-bezier(.2,.8,.2,1) both}
+@keyframes kyup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- 时间轴页（KY_V4） ---------- */
+.tlhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:20px 2px 6px}
+.tlm{font-size:12.5px;color:var(--label3);letter-spacing:.4px}
+.tld{font-size:19px;font-weight:650;letter-spacing:-.02em;margin-top:1px}
+.tlnav{display:flex;gap:8px}
+.tlnav button{width:34px;height:34px;border:0;border-radius:50%;background:var(--fill);
+  color:var(--label2);font-size:17px;cursor:pointer;display:grid;place-items:center;padding:0;
+  transition:transform .12s,background .18s}
+.tlnav button:active{transform:scale(.92)}
+.strip{display:flex;gap:4px;margin:8px 0 10px}
+.strip .d{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;
+  cursor:pointer;border-radius:12px}
+.strip .d .w{font-size:10.5px;color:var(--label3)}
+.strip .d .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--label)}
+.strip .d.sel .n{background:var(--label);color:var(--bg)}
+.strip .d.today .n{box-shadow:inset 0 0 0 1.5px var(--label)}
+.strip .d .dot{width:4px;height:4px;border-radius:50%;background:var(--tint);opacity:0}
+.strip .d.has .dot{opacity:1}
+.tlsum{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--label2);margin:0 2px 10px}
+.tlsum b{color:var(--label);font-variant-numeric:tabular-nums}
+.gwrap{position:relative;max-height:62vh;overflow-y:auto;border-radius:var(--rad);
+  background:var(--card);box-shadow:var(--sh);padding:10px 12px 14px}
+.grid{position:relative}
+.grid .hl{position:absolute;left:46px;right:0;height:.5px;background:var(--sep)}
+.grid .hn{position:absolute;left:0;width:40px;text-align:right;font-size:10.5px;color:var(--label3);
+  font-variant-numeric:tabular-nums;transform:translateY(-6px)}
+.grid .blk{position:absolute;left:52px;right:4px;border-radius:10px;padding:6px 10px;overflow:hidden;
+  font-size:12.5px;line-height:1.25;background:var(--fill)}
+.grid .blk .bn{font-weight:640}
+.grid .blk .bd{opacity:.75;font-size:11.5px;margin-top:1px;font-variant-numeric:tabular-nums}
+.grid .now{position:absolute;left:46px;right:0;height:1.5px;background:var(--warn)}
+.grid .now::before{content:"";position:absolute;left:-3px;top:-3.5px;width:8px;height:8px;
+  border-radius:50%;background:var(--warn)}
+.grid .empty{position:absolute;left:52px;right:8px;top:34%;font-size:13px;color:var(--label3);text-align:center}
+.todaybtn{position:fixed;bottom:calc(100px + env(safe-area-inset-bottom));
+  left:max(18px, calc(50% - 292px));border:0;border-radius:100px;padding:10px 18px;
+  -webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);
+  background:var(--card);color:var(--label);font:inherit;font-size:13.5px;font-weight:590;
+  box-shadow:0 2px 12px rgba(0,0,0,.14);cursor:pointer;z-index:15}
+@media (prefers-color-scheme: dark){.todaybtn{box-shadow:0 2px 14px rgba(0,0,0,.6)}}
+
+/* ---------- 计划弹层（KY_V5） ---------- */
+.sheet{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheetmask{position:absolute;inset:0;background:rgba(0,0,0,.38);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.sheetpanel{position:relative;width:100%;max-width:620px;max-height:88vh;background:var(--bg);
+  border-radius:24px 24px 0 0;display:flex;flex-direction:column;
+  box-shadow:0 -8px 40px rgba(0,0,0,.22);animation:kyup2 .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes kyup2{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+.sheethd{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:15px 20px 11px;border-bottom:.5px solid var(--sep);flex:0 0 auto}
+.sheethd .sub{font-size:12px;color:var(--label3);letter-spacing:.3px}
+.sheethd .tt{font-size:17px;font-weight:650;letter-spacing:-.02em;margin-top:1px}
+.sheethd .right{display:flex;gap:8px;align-items:center}
+.shbtn{border:0;background:transparent;color:var(--tint);font:inherit;font-size:14.5px;
+  font-weight:590;cursor:pointer;padding:4px 0}
+.sheetbody{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 18px 26px}
+.prow{padding:11px 0;border-bottom:.5px solid var(--sep)}
+.prow:last-child{border-bottom:0}
+.pd{font-size:11.5px;color:var(--label3);font-variant-numeric:tabular-nums;margin-bottom:4px}
+.pf{display:flex;gap:9px;align-items:flex-start;margin:4px 0}
+.pl{width:36px;flex:0 0 auto;font-size:11px;color:var(--label2);padding-top:3px;letter-spacing:.2px}
+.pv{flex:1;font-size:13.5px;line-height:1.45;color:var(--label)}
+.pv.mut{color:var(--label3)}
+.pv .ed{color:var(--tint);font-size:11px;margin-left:6px;white-space:nowrap}
+.pe{border:0;background:transparent;color:var(--tint);font-size:12px;cursor:pointer;
+  flex:0 0 auto;padding:2px 0 2px 6px}
+.pedit textarea{width:100%;min-height:58px;border:1px solid var(--sep);border-radius:10px;
+  padding:8px 10px;font:inherit;font-size:13.5px;background:var(--card);color:var(--label);
+  line-height:1.45;resize:vertical;outline:none}
+.pedit textarea:focus{border-color:var(--tint)}
+.pbtns{display:flex;gap:8px;margin-top:7px;flex-wrap:wrap}
+.pbtn{border:0;border-radius:10px;padding:7px 14px;font:inherit;font-size:12.5px;font-weight:590;
+  cursor:pointer;background:var(--fill);color:var(--tint)}
+.pbtn.ok{background:var(--tint);color:#fff}
+.pbtn.warn{color:var(--warn)}
+.sheettip{font-size:12px;color:var(--label3);padding:10px 2px 2px;line-height:1.5}
+
+/* ---------- tab bar ---------- */
+/* KY_V6 悬浮胶囊式标签栏 */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:transparent;border:0;
+  padding:0 16px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
+nav .in{pointer-events:auto;max-width:520px;margin:0 auto;display:flex;gap:2px;padding:6px;
+  border-radius:30px;
+  background:rgba(252,252,253,.68);
+  -webkit-backdrop-filter:blur(28px) saturate(200%);backdrop-filter:blur(28px) saturate(200%);
+  border:.5px solid rgba(255,255,255,.55);
+  box-shadow:0 10px 34px rgba(0,0,0,.13), 0 1px 3px rgba(0,0,0,.06),
+             inset 0 .5px 0 rgba(255,255,255,.75)}
+nav button{position:relative;z-index:0;flex:1;border:0;background:transparent;color:var(--label3);
+  font:inherit;font-size:10.5px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;
+  align-items:center;gap:3px;padding:8px 0 9px;border-radius:24px;transition:color .2s;
+  touch-action:manipulation}
+nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;
+  stroke-linecap:round;stroke-linejoin:round;transition:stroke-width .2s,transform .22s cubic-bezier(.2,.8,.2,1)}
+nav button .lb{letter-spacing:.2px}
+nav button .tp{position:absolute;inset:3px;z-index:-1;border-radius:22px;opacity:0;
+  transform:scale(.9);pointer-events:none;
+  background:rgba(255,255,255,.62);
+  -webkit-backdrop-filter:blur(14px) saturate(210%);backdrop-filter:blur(14px) saturate(210%);
+  box-shadow:inset 0 .5px 0 rgba(255,255,255,.9), 0 1px 2px rgba(0,0,0,.05),
+             inset 0 0 0 .5px rgba(255,255,255,.5);
+  transition:opacity .22s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+nav button.on{color:var(--tint)}
+nav button.on svg{stroke-width:1.9;transform:translateY(-.5px)}
+nav button.on .tp{opacity:1;transform:none}
+@media (prefers-color-scheme: dark){
+  nav .in{background:rgba(28,28,30,.62);border-color:rgba(255,255,255,.08);
+    box-shadow:0 12px 36px rgba(0,0,0,.55), inset 0 .5px 0 rgba(255,255,255,.10)}
+  nav button .tp{background:rgba(120,120,128,.38);
+    box-shadow:inset 0 .5px 0 rgba(255,255,255,.14), inset 0 0 0 .5px rgba(255,255,255,.06)}
+}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--tint);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+  <!-- PWA -->
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="真我">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<div id="splash"><div class="t">你好 真我</div></div>
+<div id="app">
+  <header>
+    <div>
+      <div class="date" id="dateline">—</div>
+      <h1 id="daytitle">今天</h1>
+    </div>
+    <div class="cd">
+      <div class="ringwrap">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle class="track" cx="24" cy="24" r="20" fill="none" stroke-width="3"/>
+          <circle class="prog" id="ringProg" cx="24" cy="24" r="20" fill="none" stroke-width="3"
+                  stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="125.66"
+                  transform="rotate(-90 24 24)"/>
+        </svg>
+        <span id="dday">—</span>
+      </div>
+      <div class="cdcap" id="ddaysub">距初试</div>
+    </div>
+  </header>
+
+  <div id="bootWarn" class="warn" hidden></div>
+
+  <div class="sheet" id="planSheet" hidden>
+    <div class="sheetmask" id="planMask"></div>
+    <div class="sheetpanel">
+      <div class="sheethd">
+        <div><div class="sub" id="planSub">数学</div><div class="tt" id="planTitle">全部计划</div></div>
+        <div class="right">
+          <button class="shbtn" id="planJump">今天</button>
+          <button class="shbtn" id="planClose">完成</button>
+        </div>
+      </div>
+      <div class="sheetbody" id="planBody"></div>
+    </div>
+  </div>
+
+  <!-- 今日 -->
+  <section id="tab-today">
+    <div class="card">
+      <div class="seg" id="chips"></div>
+      <div class="clock" id="clock">00:00</div>
+      <div class="btnrow">
+        <button class="btn primary" id="btnGo">开始</button>
+        <button class="btn" id="btnDone">记录</button>
+        <button class="btn" id="btnManual">＋ 分钟</button>
+      </div>
+      <div class="sum" id="todaySum"></div>
+    </div>
+    <div id="gateBox"></div>
+    <div id="tasks"></div>
+
+    <details class="cardblock" id="gymCard">
+      <summary>今日训练<span class="st" id="gymSub">—</span><span class="cv">›</span></summary>
+      <div class="inner" id="gymBody"></div>
+    </details>
+
+    <details class="cardblock" id="skinCard">
+      <summary>护肤<span class="st" id="skinSub">—</span><span class="cv">›</span></summary>
+      <div class="inner" id="skinBody"></div>
+    </details>
+
+    <details class="cardblock" id="suppCard">
+      <summary>补剂<span class="st" id="suppSub">—</span><span class="cv">›</span></summary>
+      <div class="inner" id="suppBody"></div>
+    </details>
+
+
+  </section>
+
+  <!-- 时间轴 -->
+  <section id="tab-timeline" hidden>
+    <div class="tlhead">
+      <div>
+        <div class="tlm" id="tlMonth">—</div>
+        <div class="tld" id="tlDate">—</div>
+      </div>
+      <div class="tlnav">
+        <button id="tlPrev" aria-label="前一天">‹</button>
+        <button id="tlNext" aria-label="后一天">›</button>
+      </div>
+    </div>
+    <div class="strip" id="tlStrip"></div>
+    <div class="tlsum" id="tlSum"></div>
+    <div class="gwrap" id="tlWrap">
+      <div class="grid" id="tlGrid"></div>
+    </div>
+    <button class="todaybtn" id="tlToday">今天</button>
+  </section>
+
+  <!-- 统计 -->
+  <section id="tab-stats" hidden>
+    <div class="sectiontitle">今天</div>
+    <div class="card" id="statToday"></div>
+    <div class="sectiontitle">本周</div>
+    <div class="card">
+      <div class="week" id="statWeek"></div>
+      <div id="statWeekSum" style="margin-top:14px"></div>
+    </div>
+    <div class="sectiontitle">本月</div>
+    <div class="card"><div class="kpi" id="statMonth"></div></div>
+    <div class="sectiontitle">全部</div>
+    <div class="card"><div class="kpi" id="statAll"></div></div>
+    <div class="list" style="margin-top:14px">
+      <div class="row"><div class="txt"><div class="t" id="storeTitle">数据存储</div><div class="meta" id="storeSub">检测中…</div></div><button class="btn sm" id="btnConnect">连接目录</button></div>
+      <div class="row link" id="btnExport"><div class="txt"><div class="t">导出备份</div>
+        <div class="meta">JSON 存到下载文件夹</div></div><div class="chev">›</div></div>
+      <div class="row link" id="btnImport"><div class="txt"><div class="t">导入备份</div>
+        <div class="meta">从 JSON 恢复</div></div><div class="chev">›</div></div>
+      <div class="row link" id="btnMd"><div class="txt"><div class="t">复制本周复盘</div>
+        <div class="meta">Markdown 到剪贴板</div></div><div class="chev">›</div></div>
+    </div>
+    <input type="file" id="fileIn" accept=".json" hidden>
+    <div class="saved" id="dataNote" style="margin:12px 4px 0"></div>
+  </section>
+
+  <!-- 复盘 -->
+  <section id="tab-review" hidden>
+    <div class="sectiontitle">今日复盘</div>
+    <div class="field">
+      <label for="rvShow">今天留下了什么可展示的东西</label>
+      <input type="text" id="rvShow" placeholder="一句话；写不出来就写「没有」">
+    </div>
+    <div class="field">
+      <label for="rvStuck">卡住的地方</label>
+      <input type="text" id="rvStuck" placeholder="写具体，不要写「没学懂」">
+    </div>
+    <div class="field">
+      <label>状态</label>
+      <div class="mood" id="rvMood"></div>
+    </div>
+    <div class="field">
+      <label for="rvNext">明天第一件事</label>
+      <input type="text" id="rvNext" placeholder="起床后不看手机就做的那 25 分钟">
+    </div>
+    <div class="saved" id="rvSaved"></div>
+    <div class="sectiontitle">最近 14 天</div>
+    <div class="card hist" id="hist"></div>
+  </section>
+
+  <nav><div class="in">
+    <button class="on" data-tab="today">
+      <span class="tp"></span>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.4 12.3l2.4 2.4 4.7-5"/></svg>
+      <span class="lb">今日</span></button>
+    <button data-tab="timeline">
+      <span class="tp"></span>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6v4.6l3.1 1.9"/></svg>
+      <span class="lb">时间轴</span></button>
+    <button data-tab="stats">
+      <span class="tp"></span>
+      <svg viewBox="0 0 24 24"><path d="M5.5 19v-6.5M12 19V5.5M18.5 19v-9.5"/></svg>
+      <span class="lb">统计</span></button>
+    <button data-tab="review">
+      <span class="tp"></span>
+      <svg viewBox="0 0 24 24"><path d="M5 7.5h14M5 12h9.5M5 16.5h6.5"/></svg>
+      <span class="lb">复盘</span></button>
+  </div></nav>
+</div>
+
+<script>
+const DATA = {"start":"2026-12-12","exam":"2027-12-25","math":{"2026-12-12":{"m":"函数·基本初等函数图像与性质｜默画 8 张草图","a":"算力·综合 12 题（40 分）｜1000题 A组 15 题","h":"3 小时"},"2026-12-13":{"m":"周复盘 W1：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2026-12-14":{"m":"函数·复合函数、反函数、有界性与奇偶性｜30讲例题","a":"算力·极限 8 题（25 分）｜30讲例题二刷","h":"3 小时"},"2026-12-15":{"m":"极限·定义与性质（唯一性 / 有界性 / 保号性）","a":"算力·求导 10 题（25 分）｜错题重做 10 题","h":"3 小时"},"2026-12-16":{"m":"极限·0/0 型与 ∞/∞ 型基础计算｜12 题","a":"算力·不定积分 8 题（30 分）｜1000题 A组 15 题","h":"3 小时"},"2026-12-17":{"m":"极限·等价无穷小替换（含加减替换的禁忌）｜默写 12 组","a":"算力·定积分 8 题（30 分）｜30讲例题二刷","h":"3 小时"},"2026-12-18":{"m":"极限·洛必达法则的适用条件｜12 题","a":"算力·线代 10 题（25 分）｜错题重做 10 题","h":"3 小时"},"2026-12-19":{"m":"极限·泰勒展开求极限｜记 5 个常用展开","a":"算力·综合 12 题（40 分）｜1000题 A组 15 题","h":"3 小时"},"2026-12-20":{"m":"周复盘 W2：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2026-12-21":{"m":"极限·泰勒与洛必达混合题｜10 题","a":"算力·极限 8 题（25 分）｜30讲例题二刷","h":"3 小时"},"2026-12-22":{"m":"极限·夹逼准则｜8 题","a":"算力·求导 10 题（25 分）｜错题重做 10 题","h":"3 小时"},"2026-12-23":{"m":"极限·无穷小的比较与阶的估计","a":"算力·不定积分 8 题（30 分）｜1000题 A组 15 题","h":"3 小时"},"2026-12-24":{"m":"极限·含参数极限（反求 a、b）｜10 题","a":"算力·定积分 8 题（30 分）｜30讲例题二刷","h":"3 小时"},"2026-12-25":{"m":"连续·连续与间断点的分类｜10 题","a":"算力·线代 10 题（25 分）｜错题重做 10 题","h":"5 小时"},"2026-12-26":{"m":"连续·闭区间连续函数的性质（零点 / 介值 / 最值）","a":"算力·综合 12 题（40 分）｜1000题 A组 15 题","h":"5 小时"},"2026-12-27":{"m":"月测：150 分钟自组卷（25 题）+ 错题归因表","a":"","h":"3 小时"},"2026-12-28":{"m":"渐近线·水平 / 垂直 / 斜｜8 题","a":"算力·极限 8 题（25 分）｜30讲例题二刷","h":"5 小时"},"2026-12-29":{"m":"极限与连续·30讲本章例题二刷","a":"算力·求导 10 题（25 分）｜错题重做 10 题","h":"5 小时"},"2026-12-30":{"m":"限时小练：极限与连续 12 题（40 分钟）+ 归因","a":"算力·不定积分 8 题（30 分）｜1000题 A组 15 题","h":"5 小时"},"2026-12-31":{"m":"数列极限·定义与性质","a":"算力·定积分 8 题（30 分）｜30讲例题二刷","h":"5 小时"},"2027-01-01":{"m":"数列极限·单调有界准则｜10 题 ② 数列极限·递推数列 a(n+1)=f(a(n)) 的三种套路","a":"算力·线代 10 题（25 分）｜错题重做 10 题","h":"5 小时"},"2027-01-02":{"m":"缓冲日：补欠账；无欠账则错题重做 + 题型卡整理","a":"","h":"5 小时"},"2027-01-03":{"m":"周复盘 W4：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-01-04":{"m":"数列极限·递推 + 单调有界综合｜8 题","a":"算力·极限 8 题（25 分）｜1000题 A组 15 题","h":"5 小时"},"2027-01-05":{"m":"数列极限·夹逼准则｜8 题","a":"算力·求导 10 题（25 分）｜30讲例题二刷","h":"5 小时"},"2027-01-06":{"m":"数列极限·定积分定义求和式极限（数二考）","a":"算力·不定积分 8 题（30 分）｜错题重做 10 题","h":"5 小时"},"2027-01-07":{"m":"数列极限·n 项和与 n 项积｜8 题","a":"算力·定积分 8 题（30 分）｜1000题 A组 15 题","h":"5 小时"},"2027-01-08":{"m":"数列极限·综合 20 题","a":"算力·线代 10 题（25 分）｜30讲例题二刷","h":"5 小时"},"2027-01-09":{"m":"限时小练：数列极限 10 题（30 分钟）","a":"算力·综合 12 题（40 分）｜错题重做 10 题","h":"5 小时"},"2027-01-10":{"m":"周复盘 W5：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-01-11":{"m":"导数概念·定义与几何意义（三种写法）","a":"算力·极限 8 题（25 分）｜1000题 A组 15 题","h":"5 小时"},"2027-01-12":{"m":"导数概念·用定义求导｜8 题","a":"算力·求导 10 题（25 分）｜30讲例题二刷","h":"5 小时"},"2027-01-13":{"m":"导数概念·可导与连续、左右导数｜10 题","a":"算力·不定积分 8 题（30 分）｜错题重做 10 题","h":"5 小时"},"2027-01-14":{"m":"导数概念·绝对值函数与分段函数的可导性","a":"算力·定积分 8 题（30 分）｜1000题 A组 15 题","h":"5 小时"},"2027-01-15":{"m":"微分·概念、可微与可导的关系","a":"算力·线代 10 题（25 分）｜30讲例题二刷","h":"5 小时"},"2027-01-16":{"m":"导数概念·综合 15 题","a":"算力·综合 12 题（40 分）｜错题重做 10 题","h":"5 小时"},"2027-01-17":{"m":"周复盘 W6：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-01-18":{"m":"导数计算·四则与复合求导｜基础 20 题","a":"算力·极限 8 题（25 分）｜1000题 A组 15 题","h":"5 小时"},"2027-01-19":{"m":"导数计算·多层嵌套复合求导｜12 题","a":"算力·求导 10 题（25 分）｜30讲例题二刷","h":"5 小时"},"2027-01-20":{"m":"导数计算·隐函数求导｜10 题","a":"算力·不定积分 8 题（30 分）｜错题重做 10 题","h":"5 小时"},"2027-01-21":{"m":"导数计算·对数求导法（幂指函数）｜8 题","a":"算力·定积分 8 题（30 分）｜1000题 A组 15 题","h":"5 小时"},"2027-01-22":{"m":"导数计算·参数方程求导（一阶）｜10 题","a":"算力·线代 10 题（25 分）｜30讲例题二刷","h":"5 小时"},"2027-01-23":{"m":"导数计算·参数方程求导（二阶）｜8 题","a":"算力·综合 12 题（40 分）｜错题重做 10 题","h":"5 小时"},"2027-01-24":{"m":"周复盘 W7：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-01-25":{"m":"高阶导数·常用公式（e^x、sin、ln、1/x）","a":"算力·极限 8 题（25 分）｜1000题 A组 15 题","h":"5 小时"},"2027-01-26":{"m":"高阶导数·莱布尼茨公式｜8 题","a":"算力·求导 10 题（25 分）｜30讲例题二刷","h":"5 小时"},"2027-01-27":{"m":"高阶导数·综合 10 题","a":"算力·不定积分 8 题（30 分）｜错题重做 10 题","h":"5 小时"},"2027-01-28":{"m":"限时小练：求导 40 题（70 分钟）+ 归因","a":"算力·定积分 8 题（30 分）｜1000题 A组 15 题","h":"5 小时"},"2027-01-29":{"m":"错题重做：求导错题 20 题","a":"算力·线代 10 题（25 分）｜30讲例题二刷","h":"5 小时"},"2027-01-30":{"m":"缓冲日：补欠账；无欠账则错题重做 + 题型卡整理","a":"","h":"5 小时"},"2027-01-31":{"m":"月测：150 分钟自组卷（25 题）+ 错题归因表","a":"","h":"3 小时"},"2027-02-01":{"m":"中值定理·罗尔定理（条件与结论）","a":"算力·极限 8 题（25 分）｜1000题 A组 15 题","h":"5 小时"},"2027-02-02":{"m":"罗尔定理·构造辅助函数｜8 题","a":"算力·求导 10 题（25 分）｜错题重做 10 题","h":"5 小时"},"2027-02-03":{"m":"拉格朗日中值定理｜10 题","a":"算力·不定积分 8 题（30 分）｜讲义例题二刷","h":"5 小时"},"2027-02-04":{"m":"拉格朗日·用导数证明不等式｜6 题","a":"算力·定积分 8 题（30 分）｜1000题 A组 15 题","h":"5 小时"},"2027-02-05":{"m":"春节：公式卡 20 分钟 + 看 3 道错题（不学新内容）","a":"","h":"0.5 小时"},"2027-02-06":{"m":"春节：公式卡 20 分钟 + 看 3 道错题（不学新内容）","a":"","h":"0.5 小时"},"2027-02-07":{"m":"春节：公式卡 20 分钟 + 看 3 道错题（不学新内容）","a":"","h":"0.5 小时"},"2027-02-08":{"m":"柯西中值定理｜8 题 ② 中值定理·辅助函数 6 种构造套路（写总结卡）","a":"算力·极限 8 题（25 分）｜错题重做 10 题","h":"5 小时"},"2027-02-09":{"m":"泰勒公式·拉格朗日余项｜记 3 个展开","a":"算力·求导 10 题（25 分）｜讲义例题二刷","h":"5 小时"},"2027-02-10":{"m":"泰勒公式·用于极限与证明｜8 题","a":"算力·不定积分 8 题（30 分）｜1000题 A组 15 题","h":"5 小时"},"2027-02-11":{"m":"导数应用·单调性与极值｜12 题","a":"算力·定积分 8 题（30 分）｜错题重做 10 题","h":"5 小时"},"2027-02-12":{"m":"导数应用·凹凸性与拐点｜8 题","a":"算力·线代 10 题（25 分）｜讲义例题二刷","h":"5 小时"},"2027-02-13":{"m":"导数应用·最值与恒成立问题｜8 题","a":"算力·综合 12 题（40 分）｜1000题 A组 15 题","h":"5 小时"},"2027-02-14":{"m":"周复盘 W10：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-02-15":{"m":"导数应用·方程根的个数（含参数）｜10 题","a":"算力·极限 8 题（25 分）｜错题重做 10 题","h":"5 小时"},"2027-02-16":{"m":"导数应用·综合 20 题","a":"算力·求导 10 题（25 分）｜讲义例题二刷","h":"5 小时"},"2027-02-17":{"m":"限时小练：导数应用 12 题（45 分钟）","a":"算力·不定积分 8 题（30 分）｜1000题 A组 15 题","h":"5 小时"},"2027-02-18":{"m":"错题总清（第一轮）：基础段错题 30 题","a":"算力·定积分 8 题（30 分）｜错题重做 10 题","h":"5 小时"},"2027-02-19":{"m":"基础段验收：30讲高数前 6 章例题重做 + 错题归档","a":"算力·线代 10 题（25 分）｜讲义例题二刷","h":"5 小时"},"2027-02-20":{"m":"中值定理·单中值证明｜10 题","a":"算力·综合 12 题（40 分）｜1000题 A组 15 题","h":"5 小时"},"2027-02-21":{"m":"周复盘 W11：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-02-22":{"m":"中值定理·双中值（两个 ξ 或 η）｜6 题","a":"算力·极限 8 题（25 分）｜错题重做 10 题","h":"5 小时"},"2027-02-23":{"m":"中值定理·含参数的证明｜6 题","a":"算力·求导 10 题（25 分）｜讲义例题二刷","h":"5 小时"},"2027-02-24":{"m":"中值定理·用导数证不等式｜8 题 ② 中值定理·积分不等式（用中值 / 单调）｜8 题","a":"算力·不定积分 8 题（30 分）｜1000题 A组 15 题","h":"5 小时"},"2027-02-25":{"m":"中值定理·证明「存在 ξ」的六种套路复盘","a":"算力·定积分 8 题（30 分）｜错题重做 10 题","h":"5 小时"},"2027-02-26":{"m":"中值定理·综合 15 题限时（60 分钟）","a":"算力·线代 10 题（25 分）｜讲义例题二刷","h":"5 小时"},"2027-02-27":{"m":"缓冲日：补欠账；无欠账则错题重做 + 题型卡整理","a":"","h":"5 小时"},"2027-02-28":{"m":"月测：150 分钟自组卷（25 题）+ 错题归因表","a":"","h":"3 小时"},"2027-03-01":{"m":"错题重做：中值定理 15 题","a":"算力·极限 8 题（25 分）｜1000题 A组 15 题","h":"3.5 小时"},"2027-03-02":{"m":"不定积分·原函数概念 + 基本积分表（默写 20 条）","a":"算力·求导 10 题（25 分）｜错题重做 10 题","h":"3.5 小时"},"2027-03-03":{"m":"不定积分·基本积分表应用｜20 题","a":"算力·不定积分 8 题（30 分）｜讲义例题二刷","h":"3.5 小时"},"2027-03-04":{"m":"不定积分·第一类换元（凑微分）｜12 题","a":"算力·定积分 8 题（30 分）｜1000题 A组 15 题","h":"3.5 小时"},"2027-03-05":{"m":"不定积分·凑微分进阶（三角 / 指数 / 根式）｜10 题","a":"算力·线代 10 题（25 分）｜错题重做 10 题","h":"3.5 小时"},"2027-03-06":{"m":"不定积分·第二类换元·三角代换｜10 题","a":"算力·综合 12 题（40 分）｜讲义例题二刷","h":"3.5 小时"},"2027-03-07":{"m":"周复盘 W13：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-03-08":{"m":"不定积分·第二类换元·根式代换｜8 题","a":"算力·极限 8 题（25 分）｜1000题 A组 15 题","h":"3.5 小时"},"2027-03-09":{"m":"不定积分·倒代换与特殊代换｜8 题","a":"算力·求导 10 题（25 分）｜错题重做 10 题","h":"3.5 小时"},"2027-03-10":{"m":"不定积分·分部积分基础｜12 题","a":"算力·不定积分 8 题（30 分）｜讲义例题二刷","h":"3.5 小时"},"2027-03-11":{"m":"不定积分·分部积分·循环型与递推型｜8 题","a":"算力·定积分 8 题（30 分）｜1000题 A组 15 题","h":"3.5 小时"},"2027-03-12":{"m":"不定积分·有理函数积分（拆项）｜8 题 ② 不定积分·有理函数积分·综合｜6 题","a":"算力·线代 10 题（25 分）｜错题重做 10 题","h":"3.5 小时"},"2027-03-13":{"m":"不定积分·三角有理式积分｜8 题","a":"算力·综合 12 题（40 分）｜讲义例题二刷","h":"3.5 小时"},"2027-03-14":{"m":"周复盘 W14：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-03-15":{"m":"不定积分·综合 30 题限时（70 分钟）","a":"算力·极限 8 题（25 分）｜1000题 A组 15 题","h":"3.5 小时"},"2027-03-16":{"m":"错题重做：不定积分 15 题","a":"算力·求导 10 题（25 分）｜错题重做 10 题","h":"3.5 小时"},"2027-03-17":{"m":"定积分·定义与性质（含估值与比较）","a":"算力·不定积分 8 题（30 分）｜讲义例题二刷","h":"3.5 小时"},"2027-03-18":{"m":"定积分·牛顿—莱布尼茨公式与基本计算｜12 题","a":"算力·定积分 8 题（30 分）｜1000题 A组 15 题","h":"3.5 小时"},"2027-03-19":{"m":"定积分·换元法（上下限随之变化）｜10 题","a":"算力·线代 10 题（25 分）｜错题重做 10 题","h":"3.5 小时"},"2027-03-20":{"m":"定积分·分部积分｜8 题","a":"算力·综合 12 题（40 分）｜讲义例题二刷","h":"3.5 小时"},"2027-03-21":{"m":"周复盘 W15：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-03-22":{"m":"变限积分·求导的三类题型｜12 题","a":"算力·极限 8 题（25 分）｜1000题 A组 15 题","h":"3.5 小时"},"2027-03-23":{"m":"变限积分·极限与最值问题｜8 题","a":"算力·求导 10 题（25 分）｜错题重做 10 题","h":"3.5 小时"},"2027-03-24":{"m":"定积分·对称性与奇偶性｜10 题","a":"算力·不定积分 8 题（30 分）｜讲义例题二刷","h":"3.5 小时"},"2027-03-25":{"m":"定积分·周期性、区间再现公式｜10 题","a":"算力·定积分 8 题（30 分）｜1000题 A组 15 题","h":"3.5 小时"},"2027-03-26":{"m":"定积分·华里士（点火）公式｜默写并应用 6 题","a":"算力·线代 10 题（25 分）｜错题重做 10 题","h":"3.5 小时"},"2027-03-27":{"m":"缓冲日：补欠账；无欠账则错题重做 + 题型卡整理","a":"","h":"3.5 小时"},"2027-03-28":{"m":"月测：150 分钟自组卷（25 题）+ 错题归因表","a":"","h":"3 小时"},"2027-03-29":{"m":"定积分·分段函数与绝对值｜8 题","a":"算力·极限 8 题（25 分）｜讲义例题二刷","h":"3.5 小时"},"2027-03-30":{"m":"反常积分·无穷限与瑕积分｜12 题","a":"算力·求导 10 题（25 分）｜1000题 A组 15 题","h":"3.5 小时"},"2027-03-31":{"m":"P2 阶段验收：中值 + 积分 20 题（限时 40 分钟，目标 19 对）","a":"算力·不定积分 8 题（30 分）｜错题重做 10 题","h":"3.5 小时"},"2027-04-01":{"m":"定积分应用·面积（含参数与分段）｜10 题","a":"算力·定积分 8 题（30 分）｜1000题 A组 15 题","h":"3.5 小时"},"2027-04-02":{"m":"定积分应用·旋转体体积（绕 x / y 轴）｜10 题","a":"算力·线代 10 题（25 分）｜错题重做 10 题","h":"3.5 小时"},"2027-04-03":{"m":"定积分应用·绕任意直线的旋转体｜6 题","a":"算力·综合 12 题（40 分）｜1000题 A组 15 题","h":"3.5 小时"},"2027-04-04":{"m":"周复盘 W17：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-04-05":{"m":"定积分应用·弧长与旋转曲面面积｜8 题","a":"算力·极限 8 题（25 分）｜错题重做 10 题","h":"3.5 小时"},"2027-04-06":{"m":"定积分应用·物理应用（变力做功 / 液体压力 / 质心）｜8 题","a":"算力·求导 10 题（25 分）｜1000题 A组 15 题","h":"3.5 小时"},"2027-04-07":{"m":"本章综合：积分应用 15 题 + 错题重做","a":"算力·不定积分 8 题（30 分）｜错题重做 10 题","h":"3.5 小时"},"2027-04-08":{"m":"多元·二元函数概念、极限与连续","a":"算力·定积分 8 题（30 分）｜1000题 A组 15 题","h":"3.5 小时"},"2027-04-09":{"m":"多元·偏导数与全微分｜1000题 A组 12 题","a":"算力·线代 10 题（25 分）｜错题重做 10 题","h":"3.5 小时"},"2027-04-10":{"m":"多元·复合函数求导（链式法则）｜10 题","a":"算力·综合 12 题（40 分）｜1000题 A组 15 题","h":"3.5 小时"},"2027-04-11":{"m":"周复盘 W18：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-04-12":{"m":"多元·隐函数求导（一个方程 / 方程组）","a":"算力·极限 8 题（25 分）｜错题重做 10 题","h":"3.5 小时"},"2027-04-13":{"m":"多元·无条件极值｜10 题","a":"算力·求导 10 题（25 分）｜1000题 A组 15 题","h":"3.5 小时"},"2027-04-14":{"m":"多元·条件极值与拉格朗日乘数法｜8 题","a":"算力·不定积分 8 题（30 分）｜错题重做 10 题","h":"3.5 小时"},"2027-04-15":{"m":"本章综合：多元微分 20 题限时（60 分钟）","a":"算力·定积分 8 题（30 分）｜1000题 A组 15 题","h":"3.5 小时"},"2027-04-16":{"m":"二重积分·概念与性质、直角坐标计算｜10 题","a":"算力·线代 10 题（25 分）｜错题重做 10 题","h":"3.5 小时"},"2027-04-17":{"m":"二重积分·交换积分次序（重点）｜10 题","a":"算力·综合 12 题（40 分）｜1000题 A组 15 题","h":"3.5 小时"},"2027-04-18":{"m":"周复盘 W19：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-04-19":{"m":"二重积分·极坐标计算｜10 题","a":"算力·极限 8 题（25 分）｜错题重做 10 题","h":"3.5 小时"},"2027-04-20":{"m":"二重积分·对称性与奇偶性技巧","a":"算力·求导 10 题（25 分）｜1000题 A组 15 题","h":"3.5 小时"},"2027-04-21":{"m":"本章综合：二重积分 15 题 + 错题重做","a":"算力·不定积分 8 题（30 分）｜错题重做 10 题","h":"3.5 小时"},"2027-04-22":{"m":"微分方程·基本概念与可分离变量｜10 题","a":"算力·定积分 8 题（30 分）｜1000题 A组 15 题","h":"3.5 小时"},"2027-04-23":{"m":"微分方程·齐次方程与一阶线性方程｜12 题","a":"算力·线代 10 题（25 分）｜错题重做 10 题","h":"3.5 小时"},"2027-04-24":{"m":"缓冲日：补欠账；无欠账则错题重做 + 题型卡整理","a":"","h":"3.5 小时"},"2027-04-25":{"m":"月测：150 分钟自组卷（25 题）+ 错题归因表","a":"","h":"3 小时"},"2027-04-26":{"m":"微分方程·可降阶方程（y''=f(x,y') 型）","a":"算力·极限 8 题（25 分）｜1000题 A组 15 题","h":"3.5 小时"},"2027-04-27":{"m":"微分方程·二阶常系数齐次（三种特征根）｜默写通解表","a":"算力·求导 10 题（25 分）｜错题重做 10 题","h":"3.5 小时"},"2027-04-28":{"m":"微分方程·二阶常系数非齐次（待定系数法）","a":"算力·不定积分 8 题（30 分）｜1000题 A组 15 题","h":"3.5 小时"},"2027-04-29":{"m":"本章综合：微分方程 15 题 + 错题重做","a":"算力·定积分 8 题（30 分）｜错题重做 10 题","h":"3.5 小时"},"2027-04-30":{"m":"高数基础一轮总验收：自组卷 150 分钟（25 题），目标 115+","a":"算力·线代 10 题（25 分）｜1000题 A组 15 题","h":"3.5 小时"},"2027-05-01":{"m":"线代·李永乐讲义 第 1 章：行列式定义与性质｜例题全做","a":"算力·综合 12 题（40 分）｜线代 A组 15 题","h":"3.5 小时"},"2027-05-02":{"m":"周复盘 W21：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-05-03":{"m":"线代·行列式按行展开与特殊行列式（范德蒙德 / 爪型）","a":"算力·极限 8 题（25 分）｜高数错题 10 题","h":"3.5 小时"},"2027-05-04":{"m":"线代·行列式计算 12 题 + 错题重做","a":"算力·求导 10 题（25 分）｜线代 A组 15 题","h":"3.5 小时"},"2027-05-05":{"m":"高数维护：高数错题重做 20 题（防遗忘）","a":"算力·不定积分 8 题（30 分）｜高数错题 10 题","h":"3.5 小时"},"2027-05-06":{"m":"线代·李永乐讲义 第 2 章：矩阵运算｜例题全做","a":"算力·定积分 8 题（30 分）｜线代 A组 15 题","h":"3.5 小时"},"2027-05-07":{"m":"线代·逆矩阵（三种求法）与伴随矩阵｜12 题","a":"算力·线代 10 题（25 分）｜高数错题 10 题","h":"3.5 小时"},"2027-05-08":{"m":"线代·初等变换与初等矩阵｜10 题","a":"算力·综合 12 题（40 分）｜线代 A组 15 题","h":"3.5 小时"},"2027-05-09":{"m":"周复盘 W22：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-05-10":{"m":"高数维护：高数错题重做 20 题","a":"算力·极限 8 题（25 分）｜高数错题 10 题","h":"3.5 小时"},"2027-05-11":{"m":"线代·矩阵的秩（定义 + 计算 + 不等式）｜12 题","a":"算力·求导 10 题（25 分）｜线代 A组 15 题","h":"3.5 小时"},"2027-05-12":{"m":"线代·分块矩阵与矩阵方程｜8 题","a":"算力·不定积分 8 题（30 分）｜高数错题 10 题","h":"3.5 小时"},"2027-05-13":{"m":"线代·李永乐讲义 第 3 章：向量组线性相关性｜例题全做","a":"算力·定积分 8 题（30 分）｜线代 A组 15 题","h":"3.5 小时"},"2027-05-14":{"m":"高数维护：高数错题重做 20 题","a":"算力·线代 10 题（25 分）｜高数错题 10 题","h":"3.5 小时"},"2027-05-15":{"m":"线代·极大线性无关组与秩｜10 题","a":"算力·综合 12 题（40 分）｜线代 A组 15 题","h":"3.5 小时"},"2027-05-16":{"m":"周复盘 W23：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-05-17":{"m":"线代·向量组等价与秩的关系","a":"算力·极限 8 题（25 分）｜高数错题 10 题","h":"3.5 小时"},"2027-05-18":{"m":"线代·李永乐讲义 第 4 章：齐次方程组解的结构｜例题全做","a":"算力·求导 10 题（25 分）｜线代 A组 15 题","h":"3.5 小时"},"2027-05-19":{"m":"高数维护：高数错题重做 20 题","a":"算力·不定积分 8 题（30 分）｜高数错题 10 题","h":"3.5 小时"},"2027-05-20":{"m":"线代·非齐次方程组解的结构｜12 题","a":"算力·定积分 8 题（30 分）｜线代 A组 15 题","h":"3.5 小时"},"2027-05-21":{"m":"线代·含参数方程组讨论（重点题型）｜10 题","a":"算力·线代 10 题（25 分）｜高数错题 10 题","h":"3.5 小时"},"2027-05-22":{"m":"缓冲日：补欠账；无欠账则错题重做 + 题型卡整理","a":"","h":"3.5 小时"},"2027-05-23":{"m":"周复盘 W24：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-05-24":{"m":"线代·方程组解的综合（同解 / 公共解）｜8 题","a":"算力·极限 8 题（25 分）｜线代 A组 15 题","h":"3.5 小时"},"2027-05-25":{"m":"高数维护：高数错题重做 20 题","a":"算力·求导 10 题（25 分）｜高数错题 10 题","h":"3.5 小时"},"2027-05-26":{"m":"线代·李永乐讲义 第 5 章：特征值与特征向量｜例题全做","a":"算力·不定积分 8 题（30 分）｜线代 A组 15 题","h":"3.5 小时"},"2027-05-27":{"m":"线代·相似对角化判定与计算｜10 题","a":"算力·定积分 8 题（30 分）｜高数错题 10 题","h":"3.5 小时"},"2027-05-28":{"m":"线代·实对称矩阵的正交对角化","a":"算力·线代 10 题（25 分）｜线代 A组 15 题","h":"3.5 小时"},"2027-05-29":{"m":"高数维护：高数错题重做 20 题","a":"算力·综合 12 题（40 分）｜高数错题 10 题","h":"3.5 小时"},"2027-05-30":{"m":"月测：150 分钟自组卷（25 题）+ 错题归因表","a":"","h":"3 小时"},"2027-05-31":{"m":"线代·李永乐讲义 第 6 章：二次型与标准形（配方法）","a":"算力·极限 8 题（25 分）｜线代 A组 15 题","h":"3.5 小时"},"2027-06-01":{"m":"线代·正交变换化标准形｜8 题","a":"算力·求导 10 题（25 分）｜高数错题 10 题","h":"3.5 小时"},"2027-06-02":{"m":"线代·正定二次型判定｜10 题","a":"算力·不定积分 8 题（30 分）｜线代 A组 15 题","h":"3.5 小时"},"2027-06-03":{"m":"线代·合同与相似的关系（易混点梳理）","a":"算力·定积分 8 题（30 分）｜高数错题 10 题","h":"3.5 小时"},"2027-06-04":{"m":"高数维护：高数错题重做 20 题","a":"算力·线代 10 题（25 分）｜线代 A组 15 题","h":"3.5 小时"},"2027-06-05":{"m":"线代·660 题（线代部分）｜选择填空 40 题","a":"算力·综合 12 题（40 分）｜高数错题 10 题","h":"3.5 小时"},"2027-06-06":{"m":"周复盘 W26：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-06-07":{"m":"线代·660 题（线代部分）｜错题重做","a":"算力·极限 8 题（25 分）｜线代 A组 15 题","h":"3.5 小时"},"2027-06-08":{"m":"线代·二次型强化（李永乐强化课对应章节）｜10 题","a":"算力·求导 10 题（25 分）｜高数错题 10 题","h":"3.5 小时"},"2027-06-09":{"m":"高数维护：高数综合 20 题（含积分与多元）","a":"算力·不定积分 8 题（30 分）｜线代 A组 15 题","h":"3.5 小时"},"2027-06-10":{"m":"线代·限时小卷 12 题（40 分钟）+ 归因","a":"算力·定积分 8 题（30 分）｜高数错题 10 题","h":"3.5 小时"},"2027-06-11":{"m":"线代·限时小卷 15 题（50 分钟）+ 归因","a":"算力·线代 10 题（25 分）｜线代 A组 15 题","h":"3.5 小时"},"2027-06-12":{"m":"线代·错题总清：把 6 章错题重做一遍","a":"算力·综合 12 题（40 分）｜高数错题 10 题","h":"3.5 小时"},"2027-06-13":{"m":"周复盘 W27：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-06-14":{"m":"线代·错题重做：6 章错题第二轮 20 题","a":"算力·极限 8 题（25 分）｜线代 A组 15 题","h":"3.5 小时"},"2027-06-15":{"m":"线代总验收：线代 30 题限时（70 分钟），目标 28+","a":"算力·求导 10 题（25 分）｜高数错题 10 题","h":"3.5 小时"},"2027-06-16":{"m":"强化·极限（一）：泰勒 + 洛必达综合｜18讲例题 1—20","a":"算力·线代 10 题（25 分）｜1000题 B组 20 题","h":"3.5 小时"},"2027-06-17":{"m":"强化·极限（二）：七种未定式强化 20 题","a":"算力·多元/二重/方程 6 题（30 分）｜660 题 15 题","h":"3.5 小时"},"2027-06-18":{"m":"强化·连续与间断点强化｜12 题","a":"算力·错题重做 10 题（25 分）｜错题重做 15 题","h":"3.5 小时"},"2027-06-19":{"m":"缓冲日：补欠账；无欠账则错题重做 + 题型卡整理","a":"","h":"3.5 小时"},"2027-06-20":{"m":"周复盘 W28：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-06-21":{"m":"强化·数列极限强化｜15 题","a":"算力·极限与导数 8 题（25 分）｜1000题 B组 20 题","h":"3.5 小时"},"2027-06-22":{"m":"强化·导数概念与计算：抽象函数与高阶导｜20 题","a":"算力·积分 8 题（30 分）｜660 题 15 题","h":"3.5 小时"},"2027-06-23":{"m":"武忠祥·中值定理证明 专题（一）：定理条件与辅助函数","a":"算力·线代 10 题（25 分）｜错题重做 15 题","h":"3.5 小时"},"2027-06-24":{"m":"武忠祥·中值定理证明 专题（二）：单中值与双中值","a":"算力·多元/二重/方程 6 题（30 分）｜1000题 B组 20 题","h":"3.5 小时"},"2027-06-25":{"m":"武忠祥·中值定理证明 专题（三）：泰勒与不等式","a":"算力·错题重做 10 题（25 分）｜660 题 15 题","h":"3.5 小时"},"2027-06-26":{"m":"强化·中值定理证明（四）：综合 20 题","a":"算力·限时半卷（45 分）｜错题重做 15 题","h":"3.5 小时"},"2027-06-27":{"m":"月测：150 分钟自组卷（25 题）+ 错题归因表","a":"","h":"3 小时"},"2027-06-28":{"m":"强化·导数应用：极值与最值｜20 题","a":"算力·极限与导数 8 题（25 分）｜1000题 B组 20 题","h":"3.5 小时"},"2027-06-29":{"m":"强化·导数应用：方程根的个数与参数讨论｜15 题","a":"算力·积分 8 题（30 分）｜660 题 15 题","h":"3.5 小时"},"2027-06-30":{"m":"强化·导数应用：不等式与恒成立强化｜12 题","a":"算力·线代 10 题（25 分）｜错题重做 15 题","h":"3.5 小时"},"2027-07-01":{"m":"武忠祥·积分计算 专题（一）：凑微分与换元体系","a":"算力·多元/二重/方程 6 题（30 分）｜1000题 B组 20 题","h":"5 小时"},"2027-07-02":{"m":"武忠祥·积分计算 专题（二）：分部与有理函数","a":"算力·错题重做 10 题（25 分）｜660 题 15 题","h":"5 小时"},"2027-07-03":{"m":"武忠祥·积分计算 专题（三）：三角有理式与根式","a":"算力·限时半卷（45 分）｜错题重做 15 题","h":"5 小时"},"2027-07-04":{"m":"周复盘 W30：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-07-05":{"m":"强化·积分计算（四）：综合 25 题","a":"算力·极限与导数 8 题（25 分）｜1000题 B组 20 题","h":"5 小时"},"2027-07-06":{"m":"强化·变限积分与积分方程｜15 题","a":"算力·积分 8 题（30 分）｜660 题 15 题","h":"5 小时"},"2027-07-07":{"m":"强化·积分不等式与积分中值定理","a":"算力·线代 10 题（25 分）｜错题重做 15 题","h":"5 小时"},"2027-07-08":{"m":"强化·定积分应用综合｜12 题","a":"算力·多元/二重/方程 6 题（30 分）｜1000题 B组 20 题","h":"5 小时"},"2027-07-09":{"m":"强化·多元微分：复合 / 隐函数 / 极值综合｜15 题","a":"算力·错题重做 10 题（25 分）｜660 题 15 题","h":"5 小时"},"2027-07-10":{"m":"强化·多元微分：全微分与近似计算｜10 题","a":"算力·限时半卷（45 分）｜错题重做 15 题","h":"5 小时"},"2027-07-11":{"m":"周复盘 W31：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-07-12":{"m":"强化·二重积分：换序与极坐标综合｜15 题","a":"算力·极限与导数 8 题（25 分）｜1000题 B组 20 题","h":"5 小时"},"2027-07-13":{"m":"强化·二重积分：对称性与奇偶性强化｜10 题","a":"算力·积分 8 题（30 分）｜660 题 15 题","h":"5 小时"},"2027-07-14":{"m":"强化·微分方程：综合与几何应用｜12 题","a":"算力·线代 10 题（25 分）｜错题重做 15 题","h":"5 小时"},"2027-07-15":{"m":"强化·线代：行列式与矩阵综合｜15 题","a":"算力·多元/二重/方程 6 题（30 分）｜1000题 B组 20 题","h":"5 小时"},"2027-07-16":{"m":"强化·线代：向量与秩的证明题｜12 题","a":"算力·错题重做 10 题（25 分）｜660 题 15 题","h":"5 小时"},"2027-07-17":{"m":"缓冲日：补欠账；无欠账则错题重做 + 题型卡整理","a":"","h":"5 小时"},"2027-07-18":{"m":"周复盘 W32：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-07-19":{"m":"强化·线代：方程组（含参数）大题训练｜10 题","a":"算力·极限与导数 8 题（25 分）｜错题重做 15 题","h":"5 小时"},"2027-07-20":{"m":"强化·线代：特征值与对角化大题｜10 题","a":"算力·积分 8 题（30 分）｜1000题 B组 20 题","h":"5 小时"},"2027-07-21":{"m":"强化·线代：相似与合同辨析 + 二次型大题｜12 题","a":"算力·线代 10 题（25 分）｜660 题 15 题","h":"5 小时"},"2027-07-22":{"m":"660题·高数选择填空（一）：极限与导数｜40 题","a":"算力·多元/二重/方程 6 题（30 分）｜错题重做 15 题","h":"5 小时"},"2027-07-23":{"m":"660题·高数选择填空（二）：中值定理与应用｜40 题","a":"算力·错题重做 10 题（25 分）｜1000题 B组 20 题","h":"5 小时"},"2027-07-24":{"m":"660题·高数选择填空（三）：积分｜40 题","a":"算力·限时半卷（45 分）｜660 题 15 题","h":"5 小时"},"2027-07-25":{"m":"月测：150 分钟自组卷（25 题）+ 错题归因表","a":"","h":"3 小时"},"2027-07-26":{"m":"660题·高数选择填空（四）：多元与二重积分｜30 题","a":"算力·极限与导数 8 题（25 分）｜错题重做 15 题","h":"5 小时"},"2027-07-27":{"m":"660题·错题重做 + 概念辨析清单","a":"算力·积分 8 题（30 分）｜1000题 B组 20 题","h":"5 小时"},"2027-07-28":{"m":"1000题·高数 B 组（一）：极限与导数｜30 题","a":"算力·线代 10 题（25 分）｜660 题 15 题","h":"5 小时"},"2027-07-29":{"m":"1000题·高数 B 组（二）：中值定理与应用｜30 题","a":"算力·多元/二重/方程 6 题（30 分）｜错题重做 15 题","h":"5 小时"},"2027-07-30":{"m":"1000题·高数 B 组（三）：积分｜30 题","a":"算力·错题重做 10 题（25 分）｜1000题 B组 20 题","h":"5 小时"},"2027-07-31":{"m":"1000题·高数 B 组（四）：多元与二重积分｜25 题","a":"算力·限时半卷（45 分）｜660 题 15 题","h":"5 小时"},"2027-08-01":{"m":"周复盘 W34：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-08-02":{"m":"1000题·高数 B 组（五）：微分方程｜15 题","a":"算力·极限与导数 8 题（25 分）｜错题重做 15 题","h":"5 小时"},"2027-08-03":{"m":"1000题·高数 B 组（六）：综合小卷 20 题（限时 90 分钟）","a":"算力·积分 8 题（30 分）｜1000题 B组 20 题","h":"5 小时"},"2027-08-04":{"m":"1000题·线代 B 组：全章｜30 题","a":"算力·线代 10 题（25 分）｜660 题 15 题","h":"5 小时"},"2027-08-05":{"m":"1000题·线代 B 组：二刷错题","a":"算力·多元/二重/方程 6 题（30 分）｜错题重做 15 题","h":"5 小时"},"2027-08-06":{"m":"1000题·C 组选做（只做能看懂的，不硬啃）","a":"算力·错题重做 10 题（25 分）｜1000题 B组 20 题","h":"5 小时"},"2027-08-07":{"m":"压轴专项（一）：数列与递推（每周 1 道，讲透 3 种思路）","a":"算力·限时半卷（45 分）｜660 题 15 题","h":"5 小时"},"2027-08-08":{"m":"周复盘 W35：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-08-09":{"m":"压轴专项（二）：中值定理压轴（构造辅助函数）","a":"算力·极限与导数 8 题（25 分）｜错题重做 15 题","h":"5 小时"},"2027-08-10":{"m":"压轴专项（三）：二重积分压轴（换序 + 对称）","a":"算力·积分 8 题（30 分）｜1000题 B组 20 题","h":"5 小时"},"2027-08-11":{"m":"压轴专项（四）：微分方程压轴（几何应用）","a":"算力·线代 10 题（25 分）｜660 题 15 题","h":"5 小时"},"2027-08-12":{"m":"限时整卷（自组 1）：150 分钟全真 + 当天粗改","a":"算力·多元/二重/方程 6 题（30 分）｜错题重做 15 题","h":"5 小时"},"2027-08-13":{"m":"限时整卷（自组 1）：精析 + 回补对应章","a":"算力·错题重做 10 题（25 分）｜1000题 B组 20 题","h":"5 小时"},"2027-08-14":{"m":"缓冲日：补欠账；无欠账则错题重做 + 题型卡整理","a":"","h":"5 小时"},"2027-08-15":{"m":"周复盘 W36：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-08-16":{"m":"限时整卷（自组 2）：150 分钟全真 + 当天粗改","a":"算力·极限与导数 8 题（25 分）｜660 题 15 题","h":"5 小时"},"2027-08-17":{"m":"限时整卷（自组 2）：精析 + 回补对应章","a":"算力·积分 8 题（30 分）｜错题重做 15 题","h":"5 小时"},"2027-08-18":{"m":"题型卡：高数「题型—方法」对照卡汇总","a":"算力·线代 10 题（25 分）｜1000题 B组 20 题","h":"5 小时"},"2027-08-19":{"m":"题型卡：线代「题型—方法」对照卡汇总","a":"算力·多元/二重/方程 6 题（30 分）｜660 题 15 题","h":"5 小时"},"2027-08-20":{"m":"易错清单：整理 50 条（定义域 / 符号 / 绝对值 / 参数范围）","a":"算力·错题重做 10 题（25 分）｜错题重做 15 题","h":"5 小时"},"2027-08-21":{"m":"易错清单：把 50 条贴到桌前，每天读 1 遍（本周执行）","a":"算力·限时半卷（45 分）｜1000题 B组 20 题","h":"5 小时"},"2027-08-22":{"m":"周复盘 W37：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-08-23":{"m":"强化·错题重做：7—8 月错题 30 题","a":"算力·极限与导数 8 题（25 分）｜660 题 15 题","h":"5 小时"},"2027-08-24":{"m":"强化·错题重做：第二遍 25 题","a":"算力·积分 8 题（30 分）｜错题重做 15 题","h":"5 小时"},"2027-08-25":{"m":"限时小练：高数 15 题（60 分钟）","a":"算力·线代 10 题（25 分）｜1000题 B组 20 题","h":"5 小时"},"2027-08-26":{"m":"限时小练：线代 10 题（40 分钟）","a":"算力·多元/二重/方程 6 题（30 分）｜660 题 15 题","h":"5 小时"},"2027-08-27":{"m":"错题总清：1—8 月错题按题型重排，标出「必会 30 题」","a":"算力·错题重做 10 题（25 分）｜错题重做 15 题","h":"5 小时"},"2027-08-28":{"m":"强化阶段总验收：自组卷 150 分钟，目标 125+","a":"算力·限时半卷（45 分）｜1000题 B组 20 题","h":"5 小时"},"2027-08-29":{"m":"月测：150 分钟自组卷（25 题）+ 错题归因表","a":"","h":"3 小时"},"2027-08-30":{"m":"武忠祥·高数辅导讲义：选做 20 题（挑没做过的题型）","a":"算力·极限与导数 8 题（25 分）｜660 题 15 题","h":"5 小时"},"2027-08-31":{"m":"P5 收尾：把强化阶段的 12 张题型卡 + 50 条易错清单装订成册","a":"算力·积分 8 题（30 分）｜错题重做 15 题","h":"5 小时"},"2027-09-01":{"m":"真题 2008：上午 8:30—11:30 限时整卷（不查书、不看答案）","a":"算力·线代 10 题（25 分）｜错题重做 15 题","h":"4.5 小时"},"2027-09-02":{"m":"真题 2008：精析——错题归因 + 回补对应章 + 二刷错题","a":"算力·多元/二重/方程 6 题（30 分）｜同类题 5 道","h":"4.5 小时"},"2027-09-03":{"m":"真题 2009：上午 8:30—11:30 限时整卷（不查书、不看答案）","a":"算力·错题重做 10 题（25 分）｜错题重做 15 题","h":"4.5 小时"},"2027-09-04":{"m":"真题 2009：精析——错题归因 + 回补对应章 + 二刷错题","a":"算力·限时半卷（45 分）｜同类题 5 道","h":"4.5 小时"},"2027-09-05":{"m":"周复盘 W39：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-09-06":{"m":"真题 2010：上午 8:30—11:30 限时整卷（不查书、不看答案）","a":"算力·极限与导数 8 题（25 分）｜错题重做 15 题","h":"4.5 小时"},"2027-09-07":{"m":"真题 2010：精析——错题归因 + 回补对应章 + 二刷错题","a":"算力·积分 8 题（30 分）｜同类题 5 道","h":"4.5 小时"},"2027-09-08":{"m":"真题 2011：上午 8:30—11:30 限时整卷（不查书、不看答案）","a":"算力·线代 10 题（25 分）｜错题重做 15 题","h":"4.5 小时"},"2027-09-09":{"m":"真题 2011：精析——错题归因 + 回补对应章 + 二刷错题","a":"算力·多元/二重/方程 6 题（30 分）｜同类题 5 道","h":"4.5 小时"},"2027-09-10":{"m":"真题 2012：上午 8:30—11:30 限时整卷（不查书、不看答案）","a":"算力·错题重做 10 题（25 分）｜错题重做 15 题","h":"4.5 小时"},"2027-09-11":{"m":"缓冲日：补欠账；无欠账则错题重做 + 题型卡整理","a":"","h":"4.5 小时"},"2027-09-12":{"m":"周复盘 W40：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-09-13":{"m":"真题 2012：精析——错题归因 + 回补对应章 + 二刷错题","a":"算力·极限与导数 8 题（25 分）｜同类题 5 道","h":"4.5 小时"},"2027-09-14":{"m":"真题 2013：上午 8:30—11:30 限时整卷（不查书、不看答案）","a":"算力·积分 8 题（30 分）｜错题重做 15 题","h":"4.5 小时"},"2027-09-15":{"m":"真题 2013：精析——错题归因 + 回补对应章 + 二刷错题","a":"算力·线代 10 题（25 分）｜同类题 5 道","h":"4.5 小时"},"2027-09-16":{"m":"真题 2014：上午 8:30—11:30 限时整卷（不查书、不看答案）","a":"算力·多元/二重/方程 6 题（30 分）｜错题重做 15 题","h":"4.5 小时"},"2027-09-17":{"m":"真题 2014：精析——错题归因 + 回补对应章 + 二刷错题","a":"算力·错题重做 10 题（25 分）｜同类题 5 道","h":"4.5 小时"},"2027-09-18":{"m":"真题 2015：上午 8:30—11:30 限时整卷（不查书、不看答案）","a":"算力·限时半卷（45 分）｜错题重做 15 题","h":"4.5 小时"},"2027-09-19":{"m":"周复盘 W41：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-09-20":{"m":"真题 2015：精析——错题归因 + 回补对应章 + 二刷错题","a":"算力·极限与导数 8 题（25 分）｜同类题 5 道","h":"4.5 小时"},"2027-09-21":{"m":"真题 2016：上午 8:30—11:30 限时整卷（不查书、不看答案）","a":"算力·积分 8 题（30 分）｜错题重做 15 题","h":"4.5 小时"},"2027-09-22":{"m":"真题 2016：精析——错题归因 + 回补对应章 + 二刷错题","a":"算力·线代 10 题（25 分）｜同类题 5 道","h":"4.5 小时"},"2027-09-23":{"m":"真题 2017：上午 8:30—11:30 限时整卷（不查书、不看答案）","a":"算力·多元/二重/方程 6 题（30 分）｜错题重做 15 题","h":"4.5 小时"},"2027-09-24":{"m":"真题 2017：精析——错题归因 + 回补对应章 + 二刷错题","a":"算力·错题重做 10 题（25 分）｜同类题 5 道","h":"4.5 小时"},"2027-09-25":{"m":"真题 2018：上午 8:30—11:30 限时整卷（不查书、不看答案）","a":"算力·限时半卷（45 分）｜错题重做 15 题","h":"4.5 小时"},"2027-09-26":{"m":"月测：150 分钟自组卷（25 题）+ 错题归因表","a":"","h":"3 小时"},"2027-09-27":{"m":"真题 2018：精析——错题归因 + 回补对应章 + 二刷错题","a":"算力·极限与导数 8 题（25 分）｜同类题 5 道","h":"4.5 小时"},"2027-09-28":{"m":"真题 2019：上午 8:30—11:30 限时整卷（不查书、不看答案）","a":"算力·积分 8 题（30 分）｜错题重做 15 题","h":"4.5 小时"},"2027-09-29":{"m":"真题 2019：精析——错题归因 + 回补对应章 + 二刷错题","a":"算力·线代 10 题（25 分）｜同类题 5 道","h":"4.5 小时"},"2027-09-30":{"m":"真题 2020：上午 8:30—11:30 限时整卷（不查书、不看答案）","a":"算力·多元/二重/方程 6 题（30 分）｜错题重做 15 题","h":"4.5 小时"},"2027-10-01":{"m":"真题 2020：精析——错题归因 + 回补对应章 + 二刷错题","a":"算力·错题重做 10 题（25 分）｜同类题 5 道","h":"4.5 小时"},"2027-10-02":{"m":"真题 2021：上午 8:30—11:30 限时整卷（不查书、不看答案）","a":"算力·限时半卷（45 分）｜错题重做 15 题","h":"4.5 小时"},"2027-10-03":{"m":"周复盘 W43：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-10-04":{"m":"真题 2021：精析——错题归因 + 回补对应章 + 二刷错题","a":"算力·极限与导数 8 题（25 分）｜同类题 5 道","h":"4.5 小时"},"2027-10-05":{"m":"真题 2022：上午 8:30—11:30 限时整卷（不查书、不看答案）","a":"算力·积分 8 题（30 分）｜错题重做 15 题","h":"4.5 小时"},"2027-10-06":{"m":"真题 2022：精析——错题归因 + 回补对应章 + 二刷错题","a":"算力·线代 10 题（25 分）｜同类题 5 道","h":"4.5 小时"},"2027-10-07":{"m":"分章真题·极限与连续（2005—2012）｜20 题","a":"算力·多元/二重/方程 6 题（30 分）｜错题重做 15 题","h":"4.5 小时"},"2027-10-08":{"m":"分章真题·导数与微分｜20 题","a":"算力·错题重做 10 题（25 分）｜同类题 5 道","h":"4.5 小时"},"2027-10-09":{"m":"缓冲日：补欠账；无欠账则错题重做 + 题型卡整理","a":"","h":"4.5 小时"},"2027-10-10":{"m":"周复盘 W44：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-10-11":{"m":"分章真题·中值定理与导数应用｜15 题","a":"算力·极限与导数 8 题（25 分）｜错题重做 15 题","h":"4.5 小时"},"2027-10-12":{"m":"分章真题·不定积分｜15 题","a":"算力·积分 8 题（30 分）｜同类题 5 道","h":"4.5 小时"},"2027-10-13":{"m":"分章真题·定积分及其应用｜20 题","a":"算力·线代 10 题（25 分）｜错题重做 15 题","h":"4.5 小时"},"2027-10-14":{"m":"分章真题·多元微分与二重积分｜15 题","a":"算力·多元/二重/方程 6 题（30 分）｜同类题 5 道","h":"4.5 小时"},"2027-10-15":{"m":"分章真题·微分方程｜10 题","a":"算力·错题重做 10 题（25 分）｜错题重做 15 题","h":"4.5 小时"},"2027-10-16":{"m":"分章真题·线代全章｜选 30 题","a":"算力·限时半卷（45 分）｜同类题 5 道","h":"4.5 小时"},"2027-10-17":{"m":"周复盘 W45：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-10-18":{"m":"限时半卷（选择 + 填空）45 分钟｜第一组","a":"算力·极限与导数 8 题（25 分）｜错题重做 15 题","h":"4.5 小时"},"2027-10-19":{"m":"限时半卷（选择 + 填空）45 分钟｜第二组","a":"算力·积分 8 题（30 分）｜同类题 5 道","h":"4.5 小时"},"2027-10-20":{"m":"二刷：真题 2008—2012 的错题","a":"算力·线代 10 题（25 分）｜错题重做 15 题","h":"4.5 小时"},"2027-10-21":{"m":"二刷：真题 2013—2017 的错题","a":"算力·多元/二重/方程 6 题（30 分）｜同类题 5 道","h":"4.5 小时"},"2027-10-22":{"m":"二刷：真题 2018—2022 的错题","a":"算力·错题重做 10 题（25 分）｜错题重做 15 题","h":"4.5 小时"},"2027-10-23":{"m":"归纳：20 套真题的考点分布表（手绘频率表）","a":"算力·限时半卷（45 分）｜同类题 5 道","h":"4.5 小时"},"2027-10-24":{"m":"周复盘 W46：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-10-25":{"m":"限时半卷（选择 + 填空）45 分钟｜第三组","a":"算力·极限与导数 8 题（25 分）｜错题重做 15 题","h":"4.5 小时"},"2027-10-26":{"m":"限时半卷（解答题前 4 题）70 分钟｜练规范","a":"算力·积分 8 题（30 分）｜同类题 5 道","h":"4.5 小时"},"2027-10-27":{"m":"易错 50 条：逐条对照自己在真题里的犯错记录","a":"算力·线代 10 题（25 分）｜错题重做 15 题","h":"4.5 小时"},"2027-10-28":{"m":"真题 2008—2012：错题第三轮（只做标记过的）","a":"算力·多元/二重/方程 6 题（30 分）｜同类题 5 道","h":"4.5 小时"},"2027-10-29":{"m":"真题 2013—2017：错题第三轮（只做标记过的）","a":"算力·错题重做 10 题（25 分）｜错题重做 15 题","h":"4.5 小时"},"2027-10-30":{"m":"P6 阶段验收：用 2022 卷模拟，目标 125+","a":"算力·限时半卷（45 分）｜同类题 5 道","h":"4.5 小时"},"2027-10-31":{"m":"月测：150 分钟自组卷（25 题）+ 错题归因表","a":"","h":"3 小时"},"2027-11-01":{"m":"真题 2023：限时整卷（目标 130 分钟内 120+）","a":"算力·极限与导数 8 题（25 分）｜错题重做 15 题","h":"4.5 小时"},"2027-11-02":{"m":"真题 2023：精析 + 与 2020—2022 同类题对比","a":"算力·积分 8 题（30 分）｜必会 30 题 5 道","h":"4.5 小时"},"2027-11-03":{"m":"真题 2024：限时整卷（目标 130 分钟内 120+）","a":"算力·线代 10 题（25 分）｜错题重做 15 题","h":"4.5 小时"},"2027-11-04":{"m":"真题 2024：精析 + 与 2021—2023 同类题对比","a":"算力·多元/二重/方程 6 题（30 分）｜必会 30 题 5 道","h":"4.5 小时"},"2027-11-05":{"m":"真题 2025：限时整卷（目标 130 分钟内 120+）","a":"算力·错题重做 10 题（25 分）｜错题重做 15 题","h":"4.5 小时"},"2027-11-06":{"m":"缓冲日：补欠账；无欠账则错题重做 + 题型卡整理","a":"","h":"4.5 小时"},"2027-11-07":{"m":"周复盘 W48：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-11-08":{"m":"真题 2025：精析 + 与 2022—2024 同类题对比","a":"算力·极限与导数 8 题（25 分）｜必会 30 题 5 道","h":"4.5 小时"},"2027-11-09":{"m":"真题 2026：限时整卷（目标 130 分钟内 120+）","a":"算力·积分 8 题（30 分）｜错题重做 15 题","h":"4.5 小时"},"2027-11-10":{"m":"真题 2026：精析 + 与 2023—2025 同类题对比","a":"算力·线代 10 题（25 分）｜必会 30 题 5 道","h":"4.5 小时"},"2027-11-11":{"m":"真题 2027：限时整卷（目标 130 分钟内 120+）","a":"算力·多元/二重/方程 6 题（30 分）｜错题重做 15 题","h":"4.5 小时"},"2027-11-12":{"m":"真题 2027：精析 + 与 2024—2026 同类题对比","a":"算力·错题重做 10 题（25 分）｜必会 30 题 5 道","h":"4.5 小时"},"2027-11-13":{"m":"模拟卷 1（张宇 8 套卷）：限时 3 小时 + 当天粗改 ② 模拟卷 1：精析——只精析错题与前 3 道大题","a":"算力·限时半卷（45 分）｜错题重做 15 题","h":"4.5 小时"},"2027-11-14":{"m":"周复盘 W49：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-11-15":{"m":"模拟卷 2（张宇 8 套卷）：限时 3 小时 + 当天粗改","a":"算力·极限与导数 8 题（25 分）｜必会 30 题 5 道","h":"4.5 小时"},"2027-11-16":{"m":"模拟卷 2：精析——只精析错题与前 3 道大题","a":"算力·积分 8 题（30 分）｜错题重做 15 题","h":"4.5 小时"},"2027-11-17":{"m":"模拟卷 3（张宇 8 套卷）：限时 3 小时 + 当天粗改","a":"算力·线代 10 题（25 分）｜必会 30 题 5 道","h":"4.5 小时"},"2027-11-18":{"m":"模拟卷 3：精析——只精析错题与前 3 道大题","a":"算力·多元/二重/方程 6 题（30 分）｜错题重做 15 题","h":"4.5 小时"},"2027-11-19":{"m":"模拟卷 4（张宇 8 套卷）：限时 3 小时 + 当天粗改","a":"算力·错题重做 10 题（25 分）｜必会 30 题 5 道","h":"4.5 小时"},"2027-11-20":{"m":"模拟卷 4：精析——只精析错题与前 3 道大题","a":"算力·限时半卷（45 分）｜错题重做 15 题","h":"4.5 小时"},"2027-11-21":{"m":"周复盘 W50：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-11-22":{"m":"模拟卷 5（张宇 8 套卷）：限时 3 小时 + 当天粗改","a":"算力·极限与导数 8 题（25 分）｜必会 30 题 5 道","h":"4.5 小时"},"2027-11-23":{"m":"模拟卷 5：精析——只精析错题与前 3 道大题","a":"算力·积分 8 题（30 分）｜错题重做 15 题","h":"4.5 小时"},"2027-11-24":{"m":"模拟卷 6（张宇 8 套卷）：限时 3 小时 + 当天粗改","a":"算力·线代 10 题（25 分）｜必会 30 题 5 道","h":"4.5 小时"},"2027-11-25":{"m":"模拟卷 6：精析——只精析错题与前 3 道大题","a":"算力·多元/二重/方程 6 题（30 分）｜错题重做 15 题","h":"4.5 小时"},"2027-11-26":{"m":"模拟卷 7（张宇 8 套卷）：限时 3 小时 + 当天粗改","a":"算力·错题重做 10 题（25 分）｜必会 30 题 5 道","h":"4.5 小时"},"2027-11-27":{"m":"模拟卷 7：精析——只精析错题与前 3 道大题","a":"算力·限时半卷（45 分）｜错题重做 15 题","h":"4.5 小时"},"2027-11-28":{"m":"月测：150 分钟自组卷（25 题）+ 错题归因表","a":"","h":"3 小时"},"2027-11-29":{"m":"模拟卷 8（张宇 8 套卷）：限时 3 小时 + 当天粗改","a":"算力·极限与导数 8 题（25 分）｜必会 30 题 5 道","h":"4.5 小时"},"2027-11-30":{"m":"模拟卷 8：精析——只精析错题与前 3 道大题","a":"算力·积分 8 题（30 分）｜错题重做 15 题","h":"4.5 小时"},"2027-12-01":{"m":"冲刺·4 套卷 第 1 套：限时 3 小时，完全按考场流程","a":"算力·线代 10 题（25 分）｜错题重做 10 题","h":"4.5 小时"},"2027-12-02":{"m":"冲刺·第 1 套精析 + 公式卡默写（第一轮）","a":"算力·多元/二重/方程 6 题（30 分）｜公式卡默写 10 分钟","h":"4.5 小时"},"2027-12-03":{"m":"冲刺·4 套卷 第 2 套：限时 3 小时","a":"算力·错题重做 10 题（25 分）｜错题重做 10 题","h":"4.5 小时"},"2027-12-04":{"m":"缓冲日：补欠账；无欠账则错题重做 + 题型卡整理","a":"","h":"4.5 小时"},"2027-12-05":{"m":"周复盘 W52：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-12-06":{"m":"冲刺·第 2 套精析 + 必会 30 题（第一轮）","a":"算力·极限与导数 8 题（25 分）｜公式卡默写 10 分钟","h":"4.5 小时"},"2027-12-07":{"m":"错题总清（第二轮）：只做「必会 30 题」","a":"算力·积分 8 题（30 分）｜错题重做 10 题","h":"4.5 小时"},"2027-12-08":{"m":"冲刺·4 套卷 第 3 套：限时 3 小时","a":"算力·线代 10 题（25 分）｜公式卡默写 10 分钟","h":"4.5 小时"},"2027-12-09":{"m":"冲刺·第 3 套精析 + 公式卡默写（第二轮）","a":"算力·多元/二重/方程 6 题（30 分）｜错题重做 10 题","h":"4.5 小时"},"2027-12-10":{"m":"回归讲义：30讲 / 18讲 的定理与结论通读（不做新题）","a":"算力·错题重做 10 题（25 分）｜公式卡默写 10 分钟","h":"4.5 小时"},"2027-12-11":{"m":"冲刺·4 套卷 第 4 套：限时 3 小时 ② 冲刺·第 4 套精析 + 错题重做","a":"算力·限时半卷（45 分）｜错题重做 10 题","h":"4.5 小时"},"2027-12-12":{"m":"周复盘 W53：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-12-13":{"m":"限时小测：选择 + 填空 16 题（45 分钟，练速度）","a":"算力·极限与导数 8 题（25 分）｜公式卡默写 10 分钟","h":"4.5 小时"},"2027-12-14":{"m":"限时小测：解答题前 4 题（60 分钟，练规范步骤）","a":"算力·积分 8 题（30 分）｜错题重做 10 题","h":"4.5 小时"},"2027-12-15":{"m":"错题总清（第三轮）：只看不做，标记「还会错」的","a":"算力·线代 10 题（25 分）｜公式卡默写 10 分钟","h":"4.5 小时"},"2027-12-16":{"m":"公式卡总默写（第三轮）：高数 + 线代全部公式一次写完","a":"算力·多元/二重/方程 6 题（30 分）｜错题重做 10 题","h":"4.5 小时"},"2027-12-17":{"m":"限时小测：整卷 150 分钟（用最简单的真题找手感）","a":"算力·错题重做 10 题（25 分）｜公式卡默写 10 分钟","h":"4.5 小时"},"2027-12-18":{"m":"线代专项：方程组与特征值 20 题（保持手感）","a":"算力·限时半卷（45 分）｜错题重做 10 题","h":"4.5 小时"},"2027-12-19":{"m":"周复盘 W54：本周错题重做 15 题 + 公式默写 + 抄下周 7 行到便签","a":"","h":"2 小时"},"2027-12-20":{"m":"高数专项：积分与多元 15 题（保持手感）","a":"算力·极限与导数 8 题（25 分）｜公式卡默写 10 分钟","h":"4.5 小时"},"2027-12-21":{"m":"必会 30 题（第二轮）+ 只做错题","a":"算力·积分 8 题（30 分）｜错题重做 10 题","h":"4.5 小时"},"2027-12-22":{"m":"考场流程演练：按 8:30—11:30 做一套旧卷","a":"算力·线代 10 题（25 分）｜公式卡默写 10 分钟","h":"4.5 小时"},"2027-12-23":{"m":"回归错题本：四个月错题翻一遍，只看错因标签","a":"算力·多元/二重/方程 6 题（30 分）｜错题重做 10 题","h":"4.5 小时"},"2027-12-24":{"m":"考前半天：物品清单 + 作息调整 + 只看易错 50 条","a":"算力·错题重做 10 题（25 分）｜公式卡默写 10 分钟","h":"4.5 小时"}},"weeks":{"1":{"en":"六级考试周：只做 1 套六级阅读 + 1 套听力找手感，不做考研精读","ec":"找真题：2010—2027 回忆版/解析版；做 2026 卷（开卷、不计时）看差距","or":"一页纸方案：问题 / 用户 / 3 条规则 / 怎么验证"},"2":{"en":"六级阅读 2 篇 + 建错因四分类表；词库开库 10 组","ec":"做分值地图：把 180 道题按主题归类，统计每个主题出现次数","or":"定义冲动消费：3 条可判定规则（阈值、时间窗、例外）"},"3":{"en":"考研 2005 Text1：盲做 → 原位批注 → 遮三秒分流；词库 20 组","ec":"数理工具包：拉格朗日 + 包络定理（各 3 道经济学应用题）","or":"装环境 + 跑通一次 LLM 调用并解析 JSON；建 SQLite 四张表"},"4":{"en":"2005 Text1—2：盲做 → 批注 → 分流；回译 2 句","ec":"微观·经济模型与最优化：约束最优化、二阶条件：拉格朗日 → 一阶条件 → 二阶条件走通 3 遍","or":"期末周：30 分钟——把前三周文档合并成 Origin v3 一页纸"},"5":{"en":"2005 Text3—4 + 完型（7 分钟限时）；锚点复述 60 秒（录音）","ec":"微观·效用与选择：效用函数、无差异曲线、MRS：推导需求函数","or":"期末周：30 分钟——列出最小链路的 10 个函数名"},"6":{"en":"2006 Text1—2：盲做 → 批注 → 分流；回译 2 句","ec":"微观·需求理论（一）：收入效应与替代效应、斯卢茨基方程：符号分析","or":"写 rules.py（3 条规则 + 10 条单测）+ oli.py（人设 + 结构化输出 + 兜底）"},"7":{"en":"2006 Text3—4 + 新题型（段落匹配）；锚点复述 60 秒（录音）","ec":"微观·需求理论（二）：补偿需求（希克斯需求）、对偶性、支出函数","or":"写 pipeline.py：记账 → 落库 → 判定 → 调 Oli → 打印干预"},"8":{"en":"2007 Text1—2：盲做 → 批注 → 分流；回译 2 句","ec":"微观·不确定性：期望效用、风险厌恶度量、风险资产投资","or":"修 bug + 干预日志；写 README + 5 分钟录屏"},"9":{"en":"2007 Text3—4 + 翻译（5 句对照）；锚点复述 60 秒（录音）","ec":"微观·复习周（一）：前 5 主题推导卡重写 + 课后计算题错题","or":"春节：只做素材整理 30 分钟 ×2"},"10":{"en":"2008 Text1—2：盲做 → 批注 → 分流；回译 2 句","ec":"微观·生产函数：规模报酬、边际技术替代率、要素需求","or":"冷却期逻辑（24h）；造 200 条模拟数据压测"},"11":{"en":"2008 Text3—4 + 完型（7 分钟限时）；锚点复述 60 秒（录音）","ec":"微观·成本函数：长短期成本曲线、长短期 AC 关系","or":"写 eval.py 骨架；把 pipeline 重构成可被页面调用的函数"},"12":{"en":"2009 Text1—2：盲做 → 批注 → 分流；回译 2 句","ec":"微观·利润最大化与完全竞争：一阶条件、短期供给、长期均衡、比较静态","or":"写 3 分钟演示脚本；阶段验收：命令行 Demo 连续演示 5 分钟"},"13":{"en":"2009 Text3—4 + 新题型（段落匹配）；锚点复述 60 秒（录音）","ec":"微观·竞争性市场均衡：均衡、剩余、税收与补贴的福利分析","or":"Streamlit 骨架：今日 / 星球 / 复盘 三个页面"},"14":{"en":"2010 Text1—2：盲做 → 批注 → 分流；回译 2 句","ec":"微观·垄断与价格歧视：垄断定价、三级价格歧视、两部定价","or":"干预卡片组件 + 复盘页周统计图"},"15":{"en":"2010 Text3—4 + 翻译（5 句对照）；锚点复述 60 秒（录音）","ec":"微观·寡头与博弈：古诺、斯塔克尔伯格、伯特兰","or":"星球可视化 v1（静态三状态）+ Oli 三个表情素材"},"16":{"en":"基础段总测：2009 卷阅读 4 篇限时 72 分钟 + 高频词 300 盲测","ec":"微观·复习周（二）：第 7—12 主题推导卡重写 + 吴汉洪 10 题","or":"干预接受度埋点 + 前测问卷设计"},"17":{"en":"2011 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","ec":"微观·一般均衡与福利：交换经济、帕累托最优、两个基本定理","or":"问卷上线 + 知情同意书 + 招募文案"},"18":{"en":"2011 Text3—4 + 新题型；回译 3 句（挑最长的句子）","ec":"微观·外部性与公共品：外部性内部化、共有资源、公共品最优供给","or":"全流程彩排：自己当用户走 7 天（dogfooding）"},"19":{"en":"2012 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","ec":"微观·信息不对称：逆向选择、道德风险、信号与筛选（直通风控）","or":"修卡点；演示版本冻结 v0.9（只修 bug 不加功能）"},"20":{"en":"2012 Text3—4 + 翻译；回译 3 句（挑最长的句子）","ec":"微观·微观总测：自组 5 题限时 75 分钟 + 逐题归因","or":"招募第一波：3 个群 + 找 10 个同学；确认名单"},"21":{"en":"2013 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","ec":"宏观·数据与核算：GDP、CPI、失业率口径；三个恒等式","or":"前测处理 + 开营说明会 15 分钟；内测 Day1—3"},"22":{"en":"2013 Text3—4 + 新题型；回译 3 句（挑最长的句子）","ec":"宏观·古典理论：生产与分配、货币数量论、通胀的成因与成本","or":"内测 Day4—6；第 1 次周问卷"},"23":{"en":"2014 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","ec":"宏观·增长（一）：Solow 模型：资本积累、稳态、黄金律","or":"内测 Day7—9；干预语料抽查 20 条"},"24":{"en":"2014 Text3—4 + 翻译；回译 3 句（挑最长的句子）","ec":"宏观·增长（二）：技术进步、内生增长、含自然资源的 Solow","or":"内测 Day10—12；第 2 次周问卷 + 访谈 2 人"},"25":{"en":"2015 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","ec":"宏观·经济周期（一）：AD-AS：总需求与总供给的推导","or":"内测 Day13—15；数据完整性检查"},"26":{"en":"2015 Text3—4 + 新题型；回译 3 句（挑最长的句子）","ec":"宏观·经济周期（二）：IS-LM（含通胀预期）、政策传导","or":"内测 Day16—18；发后测"},"27":{"en":"2016 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","ec":"宏观·开放经济：Mundell-Fleming、固定 vs 浮动汇率下的政策","or":"内测 Day19—21；回收后测 + 关营"},"28":{"en":"2016 Text3—4 + 翻译；回译 3 句（挑最长的句子）","ec":"宏观·消费投资与菲利普斯：永久收入假说、投资理论、菲利普斯曲线","or":"数据清洗（导出 CSV → 宽表）；描述统计 + 配对 t 检验"},"29":{"en":"2017 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","ec":"宏观·稳定政策与总测：财政乘数（含平衡预算）、债务、货币政策规则；总测","or":"画 4 张核心图；写「结果」初稿 800 字"},"30":{"en":"2017 Text3—4 + 新题型；回译 3 句（挑最长的句子）","ec":"微观二轮·消费 + 真题：补偿需求/斯卢茨基二轮；真题 6 题","or":"写「讨论」+「引言 + 相关工作」"},"31":{"en":"2018 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","ec":"微观二轮·不确定性 + 真题：期望效用二轮；真题 6 题","or":"写「方法」1500 字；全文合并标漏洞"},"32":{"en":"2018 Text3—4 + 翻译；回译 3 句（挑最长的句子）","ec":"微观二轮·生产与成本 + 真题：长短期成本二轮；真题 6 题","or":"补漏洞；找 1 位老师/学长读一遍"},"33":{"en":"2019 整卷限时 150 分钟（不含作文）","ec":"微观二轮·竞争与垄断 + 真题：完全竞争/垄断二轮；真题 6 题","or":"按意见修改；摘要 + 图表定稿"},"34":{"en":"2019 精析：逐题错因 + 翻译逐句对照；大作文 1 篇（第 2 稿）","ec":"微观二轮·寡头与博弈 + 真题：古诺/斯塔克尔伯格二轮；真题 6 题","or":"格式与引用规范；查重自查 + 润色"},"35":{"en":"2020 整卷限时 150 分钟（不含作文）","ec":"微观二轮·福利与外部性 + 真题：帕累托与外部性二轮；真题 6 题","or":"定稿 v1 + 一页纸摘要图"},"36":{"en":"2020 精析：逐题错因 + 翻译逐句对照；大作文 1 篇（第 2 稿）","ec":"微观二轮·信息不对称 + 微观总测：逆向选择/道德风险；总测 5 题 75 分钟","or":"定稿 v2（终稿）；论文冻结"},"37":{"en":"2021 整卷限时 150 分钟（不含作文）","ec":"宏观二轮·增长 + 真题：Solow/内生增长二轮；真题 6 题","or":"作品集 3 页 PDF + 复试 3 页 PPT 初稿"},"38":{"en":"2021 精析：逐题错因 + 翻译逐句对照；大作文 1 篇（第 2 稿）","ec":"宏观二轮·IS-LM/AD-AS + 真题：模型二轮；真题 6 题","or":"PPT 演练 3 遍并录屏；8/31 全部冻结"},"39":{"en":"2022 整卷限时 150 分钟（不含作文）","ec":"宏观二轮·开放经济 + 真题：Mundell-Fleming 二轮；真题 6 题","or":""},"40":{"en":"2022 精析：逐题错因 + 翻译逐句对照；大作文 1 篇（第 2 稿）","ec":"宏观二轮·消费投资菲利普斯 + 真题：二轮；真题 6 题","or":""},"41":{"en":"2023 整卷限时 150 分钟（不含作文）","ec":"宏观二轮·宏观总测 + 论述框架：总测 5 题；先写 4 个论述框架","or":""},"42":{"en":"2023 精析：逐题错因 + 翻译逐句对照；大作文 1 篇（第 2 稿）","ec":"真题 2010 + 2011：各 150 分钟限时（一天一套），次日精析","or":""},"43":{"en":"2024 整卷限时 150 分钟（不含作文）","ec":"真题 2012 + 2013：各 150 分钟限时（一天一套），次日精析","or":""},"44":{"en":"2024 精析：逐题错因 + 翻译逐句对照；大作文 1 篇（第 2 稿）","ec":"真题 2014 + 2015：各 150 分钟限时（一天一套），次日精析","or":""},"45":{"en":"作文定型周：把 20 篇里的高频句式筛成 3 个模板，定稿不再改","ec":"真题 2016 + 2017：各 150 分钟限时（一天一套），次日精析","or":""},"46":{"en":"2025 整卷模考 180 分钟（含作文），完全按考场流程","ec":"真题 2018 + 2019：各 150 分钟限时（一天一套），次日精析","or":""},"47":{"en":"2025 精析 + 重写作文（第 3 稿）；复盘时间分配","ec":"真题 2020 + 2021：各 150 分钟限时（一天一套），次日精析","or":""},"48":{"en":"2026 整卷模考 180 分钟（含作文），完全按考场流程","ec":"真题 2022 + 2023：各 150 分钟限时（一天一套），次日精析","or":""},"49":{"en":"2026 精析 + 重写作文（第 3 稿）；复盘时间分配","ec":"真题 2024 + 2025：各 150 分钟限时（一天一套），次日精析","or":""},"50":{"en":"2027 整卷模考 180 分钟（含作文），完全按考场流程","ec":"真题 2026 + 2027：各 150 分钟限时（一天一套），次日精析","or":""},"51":{"en":"2027 精析 + 重写作文（第 3 稿）；复盘时间分配","ec":"论述冲刺：12 个论述框架各写一遍（背模型名 + 3 条结论 + 1 条局限）","or":""},"52":{"en":"每天 1 篇旧题阅读 + 作文模板默写 3 遍","ec":"热点素材：金融科技 / 风控 / 平台经济 各 2 个案例，套进三个框架","or":""},"53":{"en":"翻译 5 句 + 完型错题回看；小作文模板默写 3 遍","ec":"全真模考 2 套（按 14:00—17:00）+ 错题重做","or":""},"54":{"en":"考前一周：只看错因表 + 模板 + 每天 1 篇阅读保持手感","ec":"考前一周：推导卡通读 + 框架默写 + 每天 1 道计算保持手速","or":""}},"gates":[{"d":"2027-01-31","label":"数学 P1 结束：极限→高阶导必须过完"},{"d":"2027-03-05","label":"Origin 闸门：命令行走通"},{"d":"2027-05-15","label":"Origin 闸门：Demo 可演示"},{"d":"2027-08-31","label":"全部冻结：论文定稿、项目停手"},{"d":"2027-09-01","label":"项目时间清零，只做初试"},{"d":"2027-10-31","label":"报名确认（以官方通知为准）"},{"d":"2027-12-25","label":"初试第 1 天"}]};
+const SUBJ = [["math","数学"],["en","英语"],["ec","经济"],["or","Origin"],["po","政治"],["ot","其他"]];
+const SUBJ_COLOR = {math:"#0a84ff", en:"#34c759", ec:"#ff9f0a", or:"#bf5af2", po:"#ff375f", ot:"#8e8e93", gym:"#ff375f"};
+
+/* KY_V3 数据层：训练 / 护肤 / 补剂 */
+const GYM = {
+  1:{day:"Day 1", title:"胸 + 三头", tip:"卧推留 1—2 次余力；夹胸顶峰停 1 秒。热身不算正式组。", ex:[
+    {id:"d1e1", n:"哑铃上斜卧推", s:4, t:"8—10"},
+    {id:"d1e2", n:"平板杠铃 / 器械平推", s:4, t:"6—8"},
+    {id:"d1e3", n:"蝴蝶机夹胸", s:3, t:"10—12"},
+    {id:"d1e4", n:"绳索臂屈伸 / 双杠", s:3, t:"10—12"}]},
+  2:{day:"Day 2", title:"背 + 二头", tip:"手掌当挂钩，用手肘往后下部拉；宁可少 2 次也别借惯性。", ex:[
+    {id:"d2e1", n:"高位下拉 / 辅助引体", s:4, t:"8—10"},
+    {id:"d2e2", n:"单臂哑铃划船 / 坐姿划船", s:4, t:"8—10"},
+    {id:"d2e3", n:"绳索面拉", s:3, t:"12—15"},
+    {id:"d2e4", n:"绳索弯举 / 上斜哑铃弯举", s:3, t:"10—12"}]},
+  3:{rest:true, day:"休息", title:"完全休息", tip:"睡足 8 小时，给中枢神经回血；可做 10 分钟轻度拉伸。"},
+  4:{day:"Day 3", title:"腿 + 臀 + 腹", tip:"臀桥顶点收紧停顿 1—2 秒；卷腹靠脊柱卷曲，屁股别后坐。", ex:[
+    {id:"d4e1", n:"杠铃 / 高脚杯深蹲", s:4, t:"8—10"},
+    {id:"d4e2", n:"壶铃摇摆 / 罗马尼亚硬拉", s:4, t:"10—12"},
+    {id:"d4e3", n:"负重臀桥", s:3, t:"12—15"},
+    {id:"d4e4", n:"龙门架磕头（跪姿卷腹）", s:3, t:"15—20"}]},
+  5:{day:"Day 4", title:"肩 + 下腹", tip:"推肩敢上重量；侧平举下沉肩胛，最后两组练到力竭。", ex:[
+    {id:"d5e1", n:"史密斯 / 哑铃推肩", s:4, t:"8—10"},
+    {id:"d5e2", n:"哑铃侧平举", s:4, t:"12—15 力竭"},
+    {id:"d5e3", n:"俯身飞鸟 / 反向蝴蝶机", s:4, t:"12—15"},
+    {id:"d5e4", n:"悬挂举腿", s:3, t:"12—15"}]},
+  6:{day:"Day 5", title:"手臂 + 3km（可选）", tip:"精力充沛才做；本周疲劳或嗜睡就直接跳过。超级组组间休 60 秒。", ex:[
+    {id:"d6e1", n:"超级组 A：弯举 + 颈后臂屈伸", s:3, t:"10—12"},
+    {id:"d6e2", n:"超级组 B：锤式弯举 + 直杆下压", s:3, t:"12—15"},
+    {id:"d6e3", n:"跑步机 3km", s:1, t:"18—20 分钟", unit:"分钟"}]},
+  0:{rest:true, day:"休息", title:"完全休息", tip:"周日休息。想动就散步或拉伸，不安排力量训练。"}
+};
+const SUPP = [
+  {id:"sp1", n:"肌酸 5g（练后 / 随餐）"},
+  {id:"sp2", n:"鱼油 1—2 粒（随午 / 晚餐）"},
+  {id:"sp3", n:"蛋白粉（视当天肉蛋摄入补足）"}];
+
+const SKIN = {
+  am:[{id:"am1", n:"洁面（周中欧莱雅黄豆大小·温水 10 秒；脸颊可只用清水；紧绷就全脸清水）"},
+      {id:"am2", n:"爽肤（金盏花水棉片轻拍，T 区 1—2 次、脸颊 1 次；刺痛就跳过）"},
+      {id:"am3", n:"保湿（B5 霜绿豆大小，T 区薄涂、脸颊薄到中等，起皮处点厚）"},
+      {id:"am4", n:"防晒（两指长用量，冬天也涂；外出补涂）"}],
+  pm:[{id:"pm1", n:"洁面（同晨间；没防晒 / 没出门可清水；洗脸巾轻按吸干）"},
+      {id:"pm2", n:"爽肤（手拍全脸；湿敷不超过 1 分钟，不每天湿敷）"},
+      {id:"pm3", n:"功能（按周计划，见下方今日安排）"},
+      {id:"pm4", n:"保湿（B5 霜薄涂全脸，T 区极薄；起皮处点厚）"}],
+  w1:{0:"周日：科颜氏白膜 15 分钟 → 洗掉/擦掉多余精华 → B5 薄涂",
+      1:"休息：洁面 + 金盏花水 + B5 薄涂",
+      2:"2% 水杨酸 1 滴，仅点涂 / 薄涂 T 区闭口与出油区，等 3—5 分钟再 B5",
+      3:"休息舒缓",
+      4:"同周二：水杨酸局部",
+      5:"休息",
+      6:"休息（不碰 30% 果酸）"},
+  w2:{0:"周日：白膜 15 分钟 + B5 薄涂",
+      1:"水杨酸局部 T 区",
+      2:"美白精华（烟酰胺 2—5% 或传明酸）全脸薄涂，痘印区可叠加",
+      3:"美白精华或休息；冬天干就休息",
+      4:"水杨酸局部 T 区",
+      5:"美白精华",
+      6:"水杨酸局部 T 区（只局部，不每晚全脸）"},
+  phaseStart:"2026-12-13"
+};""
+
+/* ---------- storage ---------- */
+let MEM = {}, STORE_OK = true;
+function load(){
+  try{ const s = localStorage.getItem("ky_workbench_v1"); if(s){ const o=JSON.parse(s);
+    o.sessions=o.sessions||[]; o.done=o.done||{}; o.review=o.review||{};
+    o.gym=o.gym||{}; o.gymName=o.gymName||{}; o.skin=o.skin||{}; o.supp=o.supp||{};
+    o.planEdit=o.planEdit||{}; return o; } }
+  catch(e){ STORE_OK = false; }
+  return MEM.db || {sessions:[],done:{},review:{},gym:{},gymName:{},skin:{},supp:{},planEdit:{}};
+}
+function save(){
+  try{ localStorage.setItem("ky_workbench_v1", JSON.stringify(DB)); }
+  catch(e){ STORE_OK = false; MEM.db = DB; }
+  if(!STORE_OK) showStoreWarn();
+}
+let DB = load();
+function showStoreWarn(){
+  const el = document.getElementById("dataNote");
+  if(el && !document.getElementById("__sw")){
+    const d = document.createElement("div"); d.id="__sw"; d.className="warn";
+    d.textContent = "这个浏览器不允许本文件写本地存储，数据只在当前页面有效。请用 Chrome / Edge 打开，并每周导出一次备份。";
+    el.parentNode.insertBefore(d, el);
+  }
+}
+
+/* ---------- 数据目录（长期 + 多端） ---------- */
+/* 设计：事件日志（append-only）。每台设备只追加自己的 jsonl，永不覆盖别人的。
+   OneDrive 负责把文件夹同步到各处；文件本身就是备份，不需要"每周导出"。 */
+
+const IDB_NAME = "ky_wb", IDB_STORE = "h";
+let DEV = "dflt";
+try{ DEV = localStorage.getItem("ky_dev") || ("d" + Math.random().toString(36).slice(2, 7));
+     localStorage.setItem("ky_dev", DEV); }catch(e){}
+const JOURNAL = "log-" + DEV + ".jsonl";
+
+let DIR = null;
+const ST = {mode:"local", msg:"仅本机（浏览器缓存）"};   // local | dir | need-perm | err | unsupported
+
+function idbOpen(){
+  return new Promise(function(res, rej){
+    if(typeof indexedDB === "undefined"){ rej(new Error("IndexedDB 不可用")); return; }
+    let req;
+    try{ req = indexedDB.open(IDB_NAME, 1); }catch(e){ rej(e); return; }
+    req.onupgradeneeded = function(){ try{ req.result.createObjectStore(IDB_STORE); }catch(e){} };
+    req.onsuccess = function(){ res(req.result); };
+    req.onerror = function(){ rej(req.error); };
+  });
+}
+function idbSet(k, v){
+  return idbOpen().then(function(db){
+    return new Promise(function(res, rej){
+      const tx = db.transaction(IDB_STORE, "readwrite");
+      tx.objectStore(IDB_STORE).put(v, k);
+      tx.oncomplete = function(){ res(); };
+      tx.onerror = function(){ rej(tx.error); };
+    });
+  });
+}
+function idbGet(k){
+  return idbOpen().then(function(db){
+    return new Promise(function(res, rej){
+      const tx = db.transaction(IDB_STORE, "readonly");
+      const rq = tx.objectStore(IDB_STORE).get(k);
+      rq.onsuccess = function(){ res(rq.result); };
+      rq.onerror = function(){ rej(rq.error); };
+    });
+  });
+}
+
+function renderStore(){
+  const t = document.getElementById("storeTitle");
+  const s = document.getElementById("storeSub");
+  const b = document.getElementById("btnConnect");
+  if(!t || !s || !b) return;
+  if(ST.mode === "dir"){
+    t.textContent = "已连接数据目录";
+    s.textContent = "每次记录自动写入 " + JOURNAL + "（OneDrive 负责同步，无需导出）";
+    b.textContent = "更换目录";
+  } else if(ST.mode === "need-perm"){
+    t.textContent = "需要重新授权";
+    s.textContent = "浏览器重启后需要点一下恢复写入权限";
+    b.textContent = "恢复授权";
+  } else if(ST.mode === "err"){
+    t.textContent = "目录写入失败";
+    s.textContent = "记录已存在浏览器里，但没写进文件。点右边重连。";
+    b.textContent = "重连";
+  } else if(ST.mode === "unsupported"){
+    t.textContent = "本机模式";
+    s.textContent = "这个浏览器不支持文件目录写入，请用 Chrome / Edge 打开";
+    b.textContent = "不可用";
+    b.disabled = true;
+  } else {
+    t.textContent = "本机模式";
+    s.textContent = "数据只在浏览器缓存里。连一次目录，就能长期保存并跨设备。";
+    b.textContent = "连接目录";
+  }
+}
+
+async function journal(ev){
+  if(!DIR) return;
+  ev.ts = ev.ts || Date.now();
+  try{
+    const fh = await DIR.getFileHandle(JOURNAL, {create:true});
+    let prev = "";
+    try{ const f = await fh.getFile(); if(f.size < 8*1024*1024) prev = await f.text(); }catch(e){}
+    if(prev && !prev.endsWith("\n")) prev += "\n";
+    const w = await fh.createWritable();
+    await w.write(prev + JSON.stringify(ev) + "\n");
+    await w.close();
+    if(ST.mode !== "dir"){ ST.mode = "dir"; renderStore(); }
+  }catch(e){
+    ST.mode = "err"; ST.msg = e.message; renderStore();
+    if(typeof console !== "undefined") console.error("[journal]", e);
+  }
+}
+
+function applyEvents(events){
+  const db = {sessions:[], done:{}, review:{}, gym:{}, gymName:{}, skin:{}, supp:{}, planEdit:{}};
+  events.forEach(function(ev){
+    if(!ev || !ev.k) return;
+    if(ev.k === "sec" && typeof ev.sec === "number"){ db.sessions.push({d:ev.d, s:ev.s, sec:ev.sec, t:ev.ts}); }
+    else if(ev.k === "done"){ (db.done[ev.d] = db.done[ev.d] || {})[ev.id] = !!ev.v; }
+    else if(ev.k === "gym"){ (db.gym[ev.d] = db.gym[ev.d] || {})[ev.ex] = ev.sets; }
+    else if(ev.k === "gymName"){ (db.gymName[ev.d] = db.gymName[ev.d] || {})[ev.ex] = ev.n; }
+    else if(ev.k === "skin"){ (db.skin[ev.d] = db.skin[ev.d] || {})[ev.id] = !!ev.v; }
+    else if(ev.k === "supp"){ (db.supp[ev.d] = db.supp[ev.d] || {})[ev.id] = !!ev.v; }
+    else if(ev.k === "plan"){
+      const s = db.planEdit[ev.subj] = db.planEdit[ev.subj] || {};
+      const cell = s[ev.key] = s[ev.key] || {};
+      if(ev.del){ delete cell[ev.f]; } else { cell[ev.f] = ev.v; }
+    }
+    else if(ev.k === "rv"){
+      const r = db.review[ev.d] = db.review[ev.d] || {};
+      ["show","stuck","next"].forEach(function(k){ if(ev[k] !== undefined) r[k] = ev[k]; });
+      if(ev.mood !== undefined) r.mood = ev.mood;
+      r.ts = ev.ts;
+    }
+  });
+  return db;
+}
+
+function mergeDB(a, b){
+  const seen = {};
+  const sessions = [];
+  (a.sessions||[]).concat(b.sessions||[]).forEach(function(x){
+    const k = x.d + "|" + x.s + "|" + x.sec + "|" + (x.t||0);
+    if(seen[k]) return; seen[k] = 1; sessions.push(x);
+  });
+  sessions.sort(function(p,q){ return (p.t||0) - (q.t||0); });
+  const done = {};
+  [a.done||{}, b.done||{}].forEach(function(src){
+    Object.keys(src).forEach(function(d){
+      done[d] = done[d] || {};
+      Object.keys(src[d]).forEach(function(id){ done[d][id] = done[d][id] || src[d][id]; });
+    });
+  });
+  const review = {};
+  [a.review||{}, b.review||{}].forEach(function(src){
+    Object.keys(src).forEach(function(d){
+      const old = review[d], neu = src[d];
+      if(!old){ review[d] = neu; return; }
+      review[d] = ((neu.ts||0) >= (old.ts||0)) ? Object.assign({}, old, neu) : Object.assign({}, neu, old);
+    });
+  });
+  const pick = function(keyA, keyB, fileWins){
+    const out = {};
+    const first = fileWins ? keyA : keyB, second = fileWins ? keyB : keyA;
+    [first, second].forEach(function(src){ Object.keys(src||{}).forEach(function(d){
+      out[d] = Object.assign({}, out[d]||{}, src[d]);
+    }); });
+    return out;
+  };
+  const planEdit = {};
+  [a.planEdit||{}, b.planEdit||{}].forEach(function(src){
+    Object.keys(src).forEach(function(sub){
+      planEdit[sub] = Object.assign({}, planEdit[sub]||{}, src[sub]);
+    });
+  });
+  return {sessions:sessions, done:done, review:review,
+          gym:pick(b.gym, a.gym, true), gymName:pick(b.gymName, a.gymName, true),
+          skin:pick(b.skin, a.skin, true), supp:pick(b.supp, a.supp, true),
+          planEdit:planEdit};
+}
+
+async function readAllJournal(){
+  const events = [];
+  if(!DIR) return events;
+  try{
+    for await (const entry of DIR.values()){
+      if(!entry || entry.kind !== "file" || !/\.jsonl$/i.test(entry.name)) continue;
+      try{
+        const f = await entry.getFile();
+        const txt = await f.text();
+        txt.split("\n").forEach(function(line){
+          line = line.trim(); if(!line) return;
+          try{ events.push(JSON.parse(line)); }catch(e){}
+        });
+      }catch(e){}
+    }
+  }catch(e){}
+  events.sort(function(p,q){ return (p.ts||0) - (q.ts||0); });
+  return events;
+}
+
+async function syncFromDir(){
+  const events = await readAllJournal();
+  if(!events.length) return 0;
+  const fromFile = applyEvents(events);
+  DB = mergeDB(DB, fromFile);
+  save();
+  return events.length;
+}
+
+async function attachDir(handle){
+  DIR = handle;
+  try{ await idbSet("dir", handle); }catch(e){}
+  const n = await syncFromDir();
+  ST.mode = "dir"; renderStore(); renderAll();
+  if(n && typeof console !== "undefined") console.log("[data] 从目录回放了 " + n + " 条记录");
+}
+
+async function connectDir(){
+  if(!window.showDirectoryPicker){
+    ST.mode = "unsupported"; renderStore(); return;
+  }
+  try{
+    const h = await window.showDirectoryPicker({mode:"readwrite", id:"ky-workbench"});
+    let p = "granted";
+    if(h.requestPermission){ p = await h.requestPermission({mode:"readwrite"}); }
+    if(p !== "granted"){ alert("没有拿到写入权限，记录仍保存在浏览器里。"); return; }
+    await attachDir(h);
+  }catch(e){
+    if(e && e.name === "AbortError") return;
+    ST.mode = "err"; ST.msg = e && e.message; renderStore();
+    alert("连接失败：" + (e && e.message));
+  }
+}
+
+async function restoreDir(){
+  if(!window.showDirectoryPicker){ ST.mode = "unsupported"; renderStore(); return; }
+  try{
+    const h = await idbGet("dir");
+    if(!h){ ST.mode = "local"; renderStore(); return; }
+    let p = "granted";
+    if(h.queryPermission){ p = await h.queryPermission({mode:"readwrite"}); }
+    if(p === "granted"){ await attachDir(h); }
+    else { DIR = h; ST.mode = "need-perm"; renderStore(); }
+  }catch(e){ ST.mode = "local"; renderStore(); }
+}
+
+async function resumeDir(){
+  if(!DIR) return connectDir();
+  try{
+    let p = "granted";
+    if(DIR.requestPermission){ p = await DIR.requestPermission({mode:"readwrite"}); }
+    if(p === "granted"){ await attachDir(DIR); } else { alert("授权被拒绝"); }
+  }catch(e){ alert("恢复失败：" + (e && e.message)); }
+}
+
+/* ---------- 日期 ---------- */
+const D0 = new Date(DATA.start + "T00:00:00");
+const EXAM = new Date(DATA.exam + "T00:00:00");
+const WD = ["日","一","二","三","四","五","六"];
+function key(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function parseKey(s){ return new Date(s+"T00:00:00"); }
+function today(){ const n=new Date(); return new Date(n.getFullYear(),n.getMonth(),n.getDate()); }
+function daysBetween(a,b){ return Math.round((b-a)/86400000); }
+function weekNo(d){ return Math.floor(daysBetween(D0,d)/7)+1; }
+function fmtMin(min){
+  min = Math.round(min);
+  if(min<60) return min+" 分";
+  const h=Math.floor(min/60), m=min%60;
+  return m? h+" 时 "+m+" 分" : h+" 时";
+}
+function fmtShort(min){
+  min = Math.round(min);
+  if(min<60) return min+"′";
+  const h=Math.floor(min/60), m=min%60;
+  return h+"′"+String(m).padStart(2,"0")+"″";
+}
+
+/* ---------- 计时器 ---------- */
+let cur="math", running=false, startedAt=0, elapsed=0, tick=null;
+function renderChips(){
+  const box=document.getElementById("chips"); box.innerHTML="";
+  SUBJ.forEach(([k,label])=>{
+    const b=document.createElement("button");
+    b.textContent=label; b.className=(k===cur?"on":"");
+    b.onclick=()=>{ cur=k; renderChips(); };
+    b.ondblclick=function(ev){ ev.preventDefault(); openPlan(k); };
+    let lp = null;
+    b.addEventListener("pointerdown", function(){ clearTimeout(lp); lp=setTimeout(function(){ openPlan(k); }, 620); });
+    ["pointerup","pointerleave","pointercancel","pointermove"].forEach(function(t){
+      b.addEventListener(t, function(){ clearTimeout(lp); });
+    });
+    box.appendChild(b);
+  });
+}
+function renderClock(){
+  const sec=Math.floor(elapsed/1000);
+  const h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), s=sec%60;
+  document.getElementById("clock").textContent =
+    (h? h+":"+String(m).padStart(2,"0") : String(m).padStart(2,"0"))+":"+String(s).padStart(2,"0");
+}
+function updateGoBtn(){
+  const b=document.getElementById("btnGo");
+  if(running){ b.textContent="暂停"; b.className="btn primary stop"; }
+  else if(elapsed>0){ b.textContent="继续"; b.className="btn primary"; }
+  else { b.textContent="开始"; b.className="btn primary"; }
+}
+function startTimer(){
+  if(running) return;
+  running=true; startedAt=Date.now()-elapsed;
+  updateGoBtn();
+  tick=setInterval(()=>{ elapsed=Date.now()-startedAt; renderClock(); },250);
+}
+function pauseTimer(){
+  if(!running) return;
+  running=false; clearInterval(tick); tick=null; updateGoBtn();
+}
+function commitTimer(){
+  const sec=Math.floor(elapsed/1000);
+  if(sec>=30){
+    const rec={d:key(today()), s:cur, sec:sec, t:Date.now()};
+    DB.sessions.push(rec); save();
+    journal({k:"sec", d:rec.d, s:rec.s, sec:rec.sec, ts:rec.t});
+  }
+  elapsed=0; running=false; clearInterval(tick); tick=null;
+  updateGoBtn(); renderClock(); renderAll();
+}
+
+/* ---------- 任务 ---------- */
+function taskList(){
+  const d=today(), k=key(d), wn=weekNo(d), out=[];
+  const m=DATA.math[k];
+  if(m){
+    const mm=ovVal("math",k,"m",m.m), ma=ovVal("math",k,"a",m.a);
+    if(mm) out.push({id:"m1", subj:"math", tag:"数学 · 主任务", text:mm, meta:"预计 "+m.h});
+    if(ma) out.push({id:"m2", subj:"math", tag:"数学 · 加练", text:ma, meta:"算力 + 刷题"});
+  }
+  const w=DATA.weeks[String(wn)];
+  if(w){
+    const we=ovVal("en",String(wn),"t",w.en), wc=ovVal("ec",String(wn),"t",w.ec), wo=ovVal("or",String(wn),"t",w.or);
+    if(we) out.push({id:"en", subj:"en", tag:"英语 · 第 "+wn+" 周", text:we, meta:"每天 30—90 分钟"});
+    if(wc) out.push({id:"ec", subj:"ec", tag:"经济学 · 第 "+wn+" 周", text:wc, meta:"读 + 推 + 算"});
+    if(wo) out.push({id:"or", subj:"or", tag:"Origin · 第 "+wn+" 周", text:wo, meta:"周三 / 周日 两个时段"});
+  }
+  return out;
+}
+function esc(s){ return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+
+function renderTasks(){
+  const box=document.getElementById("tasks");
+  const list=taskList();
+  if(!list.length){
+    box.innerHTML='<div class="sectiontitle">今日任务</div><div class="card"><div class="hint">今天没有预置任务（可能在考试或空档期）。任务内容见计划文档。</div></div>';
+    return;
+  }
+  const dk=key(today());
+  const done=DB.done[dk]||{};
+  let html='<div class="sectiontitle">今日任务</div>'+
+    '<div class="tip" style="margin:-2px 2px 8px">计划按日期固定，不自动顺延：昨天没做的不补到今天，用缓冲日补或直接跳过。</div>'+
+    '<div class="list">';
+  list.forEach(t=>{
+    const isDone=!!done[t.id];
+    html+='<div class="row'+(isDone?" done":"")+'" data-id="'+t.id+'">'+
+      '<button class="tick" aria-label="完成">✓</button>'+
+      '<div class="txt"><div class="t">'+esc(t.text)+'</div>'+
+      '<div class="meta"><span class="dot" style="background:'+SUBJ_COLOR[t.subj]+'"></span>'+
+      esc(t.tag)+(t.meta?' · '+esc(t.meta):'')+'</div></div>'+
+      '<button class="play" aria-label="开始计时">▶</button></div>';
+  });
+  html+='</div>';
+  box.innerHTML=html;
+  box.querySelectorAll(".row").forEach(row=>{
+    const id=row.dataset.id;
+    row.querySelector(".tick").onclick=()=>{
+      DB.done[dk]=DB.done[dk]||{};
+      DB.done[dk][id]=!DB.done[dk][id];
+      save(); journal({k:"done", d:dk, id:id, v:!!DB.done[dk][id]});
+      renderTasks(); renderAll();
+    };
+    row.querySelector(".play").onclick=()=>{
+      const t=list.find(x=>x.id===id);
+      if(t){ cur=t.subj; renderChips(); if(!running) startTimer(); }
+    };
+  });
+}
+
+/* ---------- 头部 / 闸门 ---------- */
+function renderHeader(){
+  const d=today();
+  document.getElementById("dateline").textContent =
+    d.getFullYear()+" 年 "+(d.getMonth()+1)+" 月 "+d.getDate()+" 日 · 周"+WD[d.getDay()];
+  const dn=daysBetween(d,EXAM);
+  document.getElementById("dday").textContent = dn>=0 ? dn : -dn;
+  document.getElementById("ddaysub").textContent = dn>=0 ? "天后初试" : "天前考完";
+  const total=Math.max(1,daysBetween(D0,EXAM));
+  const passed=Math.min(total,Math.max(0,daysBetween(D0,d)));
+  const C=125.66;
+  const pct=Math.min(1, Math.max(0.02, passed/total));
+  document.getElementById("ringProg").setAttribute("stroke-dashoffset", (C*(1-pct)).toFixed(2));
+  const wn=weekNo(d);
+  document.getElementById("daytitle").textContent = dn>=0 ? "第 "+wn+" 周" : "已结束";
+}
+function renderGate(){
+  const box=document.getElementById("gateBox"); box.innerHTML="";
+  const d=today();
+  const g=(DATA.gates||[]).filter(x=>parseKey(x.d)>=d).sort((a,b)=>parseKey(a.d)-parseKey(b.d))[0];
+  if(!g) return;
+  const n=daysBetween(d,parseKey(g.d));
+  const el=document.createElement("div");
+  el.className="gate";
+  el.innerHTML='<span class="dot2"></span><div>'+(n===0?"<em>今天</em> · ":"")+esc(g.label)+
+    '<div style="color:inherit;opacity:.75;font-size:12px;margin-top:2px">'+g.d+' · '+
+    (n===0?"就是今天":"还有 "+n+" 天")+'</div></div>';
+  box.appendChild(el);
+}
+
+/* ---------- 统计 ---------- */
+function minOf(sessions, fn){ return sessions.filter(fn).reduce((a,x)=>a+x.sec,0)/60; }
+function renderStats(){
+  const t=today(), tk=key(t), S=DB.sessions||[];
+  const byS={};
+  S.filter(x=>x.d===tk).forEach(x=>{ byS[x.s]=(byS[x.s]||0)+x.sec; });
+  const tot=Object.values(byS).reduce((a,b)=>a+b,0)/60;
+  const mx=Math.max(60,...Object.values(byS))/60;
+  const keys=SUBJ.map(x=>x[0]).filter(k=>byS[k]||["math","en","ec"].includes(k));
+  let html=keys.map(k=>{
+    const label=SUBJ.find(x=>x[0]===k)[1], m=(byS[k]||0)/60;
+    return '<div class="statrow"><div class="k">'+label+'</div><div class="bar"><i style="width:'+
+      Math.min(100,m/mx*100)+'%"></i></div><div class="v">'+fmtMin(m)+'</div></div>';
+  }).join("");
+  html+= tot>0 ? '' : '<div class="hint">还没有记录。选科目，点「开始」，学完点「记录」。</div>';
+  document.getElementById("statToday").innerHTML=html;
+
+  const dow=(t.getDay()+6)%7;
+  const mon=new Date(t); mon.setDate(t.getDate()-dow);
+  const cols=[]; let wkTot=0; const wkS={};
+  for(let i=0;i<7;i++){
+    const dd=new Date(mon); dd.setDate(mon.getDate()+i); const k=key(dd);
+    const m=minOf(S,x=>x.d===k);
+    S.filter(x=>x.d===k).forEach(x=>{ wkS[x.s]=(wkS[x.s]||0)+x.sec; });
+    wkTot+=m; cols.push({m:m,label:WD[dd.getDay()],today:k===tk});
+  }
+  const wmx=Math.max(60,...cols.map(c=>c.m));
+  document.getElementById("statWeek").innerHTML = cols.map(c=>
+    '<div class="col'+(c.today?" today":"")+'"><i style="height:'+Math.max(3,c.m/wmx*78)+'px"></i>'+
+    '<span>'+c.label+'</span></div>').join("");
+  let wsum=SUBJ.map(x=>x[0]).filter(k=>wkS[k]).map(k=>{
+    const label=SUBJ.find(x=>x[0]===k)[1], m=(wkS[k]||0)/60;
+    return '<div class="statrow"><div class="k">'+label+'</div><div class="bar"><i style="width:'+
+      Math.min(100,m/Math.max(60,wkTot)*100)+'%"></i></div><div class="v">'+fmtMin(m)+'</div></div>';
+  }).join("");
+  document.getElementById("statWeekSum").innerHTML =
+    wsum + '<div class="saved" style="margin-top:6px">本周合计 '+fmtMin(wkTot)+'</div>';
+
+  const ym=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0");
+  const mS=S.filter(x=>x.d.startsWith(ym));
+  document.getElementById("statMonth").innerHTML =
+    '<div><b>'+(mS.reduce((a,x)=>a+x.sec,0)/3600).toFixed(1)+'</b><span>小时</span></div>'+
+    '<div><b>'+new Set(mS.map(x=>x.d)).size+'</b><span>天有记录</span></div>'+
+    '<div><b>'+streak()+'</b><span>连续打卡</span></div>';
+
+  document.getElementById("statAll").innerHTML =
+    '<div><b>'+(S.reduce((a,x)=>a+x.sec,0)/3600).toFixed(1)+'</b><span>小时</span></div>'+
+    '<div><b>'+new Set(S.map(x=>x.d)).size+'</b><span>天有记录</span></div>'+
+    '<div><b>'+S.length+'</b><span>段计时</span></div>';
+
+  document.getElementById("dataNote").textContent =
+    STORE_OK ? "数据只存在本机浏览器。换浏览器或清缓存会丢，建议每周导出一次备份。"
+             : "当前浏览器不允许本地存储，数据只在本次打开有效。";
+}
+function streak(){
+  const set=new Set((DB.sessions||[]).map(x=>x.d));
+  Object.keys(DB.done||{}).forEach(k=>{ if(Object.values(DB.done[k]).some(Boolean)) set.add(k); });
+  let n=0, d=today();
+  if(!set.has(key(d))) d.setDate(d.getDate()-1);
+  while(set.has(key(d))){ n++; d.setDate(d.getDate()-1); }
+  return n;
+}
+function renderTodaySum(){
+  const tk=key(today()); const by={};
+  (DB.sessions||[]).filter(x=>x.d===tk).forEach(x=>{ by[x.s]=(by[x.s]||0)+x.sec; });
+  const parts=SUBJ.filter(([k])=>by[k]).map(([k,label])=>
+    '<span><span class="dot" style="display:inline-block;vertical-align:1px;margin-right:5px;background:'+
+    SUBJ_COLOR[k]+'"></span>'+label+' <b>'+fmtShort(by[k]/60)+'</b></span>');
+  const tot=Object.values(by).reduce((a,b)=>a+b,0)/60000;
+  document.getElementById("todaySum").innerHTML = tot>0
+    ? parts.join("") + '<span>合计 <b>'+fmtShort(tot)+'</b></span>'
+    : '<span style="color:var(--label3)">今天还没有记录 · 0 分</span>';
+}
+
+/* ---------- 复盘 ---------- */
+let rvTimer=null;
+function rvKey(){ return key(today()); }
+function renderMood(v){
+  const box=document.getElementById("rvMood"); box.innerHTML="";
+  ["💤","😐","🙂","💪","🔥"].forEach((e,i)=>{
+    const b=document.createElement("button");
+    b.type="button"; b.textContent=e; b.className=(v===i+1?"on":"");
+    b.onclick=()=>{
+      DB.review=DB.review||{}; DB.review[rvKey()]=DB.review[rvKey()]||{};
+      DB.review[rvKey()].mood=i+1; DB.review[rvKey()].ts=Date.now();
+      save(); journal({k:"rv", d:rvKey(), mood:i+1, ts:DB.review[rvKey()].ts});
+      renderMood(i+1); loadReview();
+    };
+    box.appendChild(b);
+  });
+}
+function loadReview(){
+  const r=(DB.review||{})[rvKey()]||{};
+  document.getElementById("rvShow").value=r.show||"";
+  document.getElementById("rvStuck").value=r.stuck||"";
+  document.getElementById("rvNext").value=r.next||"";
+  renderMood(r.mood||0);
+  document.getElementById("rvSaved").textContent =
+    r.ts? ("已保存 · "+new Date(r.ts).toLocaleTimeString()) : "自动保存";
+}
+function bindReview(){
+  ["rvShow","rvStuck","rvNext"].forEach(id=>{
+    document.getElementById(id).addEventListener("input",()=>{
+      clearTimeout(rvTimer);
+      rvTimer=setTimeout(()=>{
+        const r=DB.review[rvKey()]=DB.review[rvKey()]||{};
+        r.show=document.getElementById("rvShow").value;
+        r.stuck=document.getElementById("rvStuck").value;
+        r.next=document.getElementById("rvNext").value;
+        r.ts=Date.now(); save();
+        journal({k:"rv", d:rvKey(), show:r.show, stuck:r.stuck, next:r.next, mood:r.mood, ts:r.ts});
+        loadReview();
+      },500);
+    });
+  });
+}
+function renderHist(){
+  const box=document.getElementById("hist"); const S=DB.sessions||[]; const items=[];
+  for(let i=0;i<14;i++){
+    const d=new Date(today()); d.setDate(d.getDate()-i); const k=key(d);
+    const m=minOf(S,x=>x.d===k); const r=(DB.review||{})[k]||{};
+    if(!m && !r.show && !r.stuck) continue;
+    items.push('<div class="it"><b>'+k+' · 周'+WD[d.getDay()]+' · '+fmtMin(m)+'</b><p>'+
+      (r.show? esc(r.show) : '<span style="color:var(--label3)">无复盘</span>')+'</p>'+
+      (r.stuck?'<p style="color:var(--label3);font-size:13px;margin-top:2px">卡住：'+esc(r.stuck)+'</p>':'')+
+      '</div>');
+  }
+  box.innerHTML = items.length? items.join("") : '<div class="hint">还没有记录。</div>';
+}
+
+/* ---------- 训练 ---------- */
+function gymPlan(){ return GYM[new Date(today()).getDay()] || GYM[0]; }
+function renderGym(){
+  const plan = gymPlan(), dk = key(today());
+  const sub = document.getElementById("gymSub");
+  const box = document.getElementById("gymBody");
+  if(!sub || !box) return;
+  sub.textContent = plan.day + " · " + plan.title;
+
+  if(plan.rest){
+    box.innerHTML = '<div class="tip">' + esc(plan.tip) + '</div>';
+    return;
+  }
+  const store = DB.gym[dk] = DB.gym[dk] || {};
+  const names = DB.gymName[dk] = DB.gymName[dk] || {};
+  let html = '<div class="tip">' + esc(plan.tip) + '</div>';
+  plan.ex.forEach(function(ex){
+    const sets = store[ex.id] || [];
+    const nm = names[ex.id] || ex.n;
+    html += '<div class="ex" data-ex="' + ex.id + '">';
+    html += '<div class="exh"><b>' + esc(nm) + '</b><span class="tg">' + ex.s + ' × ' + esc(ex.t) + '</span>';
+    html += '<button class="ed" data-ed="' + ex.id + '">改动作</button></div>';
+    for(let i=0;i<Math.max(ex.s, sets.length);i++){
+      const v = sets[i] || ["",""];
+      if(ex.unit){
+        html += '<div class="setrow"><span class="idx">' + (i+1) + '</span>' +
+          '<input type="number" inputmode="decimal" data-ex="' + ex.id + '" data-i="' + i + '" data-k="0" value="' + (v[0]===""?"":v[0]) + '" placeholder="' + ex.unit + '">' +
+          '<span class="x">分钟</span></div>';
+      } else {
+        html += '<div class="setrow"><span class="idx">' + (i+1) + '</span>' +
+          '<input type="number" inputmode="decimal" data-ex="' + ex.id + '" data-i="' + i + '" data-k="0" value="' + (v[0]===""?"":v[0]) + '" placeholder="kg">' +
+          '<span class="x">×</span>' +
+          '<input type="number" inputmode="numeric" data-ex="' + ex.id + '" data-i="' + i + '" data-k="1" value="' + (v[1]===""?"":v[1]) + '" placeholder="次">' +
+          '</div>';
+      }
+    }
+    html += '<button class="addset" data-add="' + ex.id + '">＋ 加一组</button></div>';
+  });
+  box.innerHTML = html;
+
+  box.querySelectorAll("input").forEach(function(inp){
+    inp.addEventListener("change", function(){
+      const ex = inp.dataset.ex, i = +inp.dataset.i, k = +inp.dataset.k;
+      const arr = DB.gym[dk][ex] = (DB.gym[dk][ex] || []).map(function(r){ return r.slice(); });
+      while(arr.length <= i) arr.push(["",""]);
+      arr[i][k] = inp.value === "" ? "" : Number(inp.value);
+      save(); journal({k:"gym", d:dk, ex:ex, sets:arr});
+    });
+  });
+  box.querySelectorAll(".addset").forEach(function(b){
+    b.onclick = function(){ const ex=b.dataset.add;
+      const arr = DB.gym[dk][ex] = (DB.gym[dk][ex] || []).map(function(r){ return r.slice(); });
+      arr.push(["",""]); save(); journal({k:"gym", d:dk, ex:ex, sets:arr}); renderGym(); };
+  });
+  box.querySelectorAll(".ed").forEach(function(b){
+    b.onclick = function(){ const ex=b.dataset.ed;
+      const cur = DB.gymName[dk][ex] || (plan.ex.filter(function(e){return e.id===ex;})[0]||{}).n || "";
+      const v = prompt("动作名称", cur); if(v===null) return;
+      DB.gymName[dk][ex] = v.trim() || cur; save();
+      journal({k:"gymName", d:dk, ex:ex, n:DB.gymName[dk][ex]}); renderGym(); };
+  });
+}
+
+/* ---------- 护肤 ---------- */
+function skinPhase(){
+  const start = new Date(SKIN.phaseStart + "T00:00:00");
+  const days = Math.max(0, Math.round((today() - start)/86400000));
+  if(DB.skinPhase) return DB.skinPhase;
+  return days >= 14 ? 2 : 1;
+}
+function renderSkin(){
+  const dk = key(today()), w = new Date(today()).getDay();
+  const sub = document.getElementById("skinSub");
+  const box = document.getElementById("skinBody");
+  if(!sub || !box) return;
+  const ph = skinPhase();
+  const plan = ph === 2 ? SKIN.w2 : SKIN.w1;
+  const store = DB.skin[dk] = DB.skin[dk] || {};
+  const done = SKIN.am.concat(SKIN.pm).filter(function(x){ return store[x.id]; }).length;
+  sub.textContent = (ph===2?"第 3—4 周":"第 1—2 周") + " · " + done + "/" + (SKIN.am.length+SKIN.pm.length);
+
+  let html = '<div class="sect">晨间</div>';
+  SKIN.am.forEach(function(x){ html += chkHtml(x, store[x.id]); });
+  html += '<div class="sect">晚间</div>';
+  SKIN.pm.forEach(function(x){ html += chkHtml(x, store[x.id]); });
+  html += '<div class="sect">今晚的功能安排（' + ph + ' 阶段）</div>';
+  html += '<div class="tip" style="margin:0 0 8px">' + esc(plan[w]) + '</div>';
+  html += '<div class="tip">' + (ph===2
+      ? '进入第 3—4 周前确认：无持续刺痛、脱皮、泛红。有 → 先回到第 1—2 周。'
+      : '两周后（' + '12-27' + '起）若无刺激，可进第 3—4 周。') + '</div>';
+  box.innerHTML = html;
+
+  box.querySelectorAll(".chk").forEach(function(row){
+    row.querySelector(".sq").onclick = function(){
+      const id = row.dataset.id;
+      DB.skin[dk][id] = !DB.skin[dk][id];
+      save(); journal({k:"skin", d:dk, id:id, v:!!DB.skin[dk][id]}); renderSkin();
+    };
+  });
+}
+function chkHtml(x, on){
+  return '<div class="chk' + (on?" on":"") + '" data-id="' + x.id + '">' +
+    '<button class="sq">✓</button><span class="lb">' + esc(x.n) + '</span></div>';
+}
+
+/* ---------- 补剂 ---------- */
+function renderSupp(){
+  const dk = key(today());
+  const sub = document.getElementById("suppSub");
+  const box = document.getElementById("suppBody");
+  if(!sub || !box) return;
+  const store = DB.supp[dk] = DB.supp[dk] || {};
+  const done = SUPP.filter(function(x){ return store[x.id]; }).length;
+  sub.textContent = done + "/" + SUPP.length;
+  box.innerHTML = SUPP.map(function(x){ return chkHtml(x, store[x.id]); }).join("");
+  box.querySelectorAll(".chk").forEach(function(row){
+    row.querySelector(".sq").onclick = function(){
+      const id = row.dataset.id;
+      DB.supp[dk][id] = !DB.supp[dk][id];
+      save(); journal({k:"supp", d:dk, id:id, v:!!DB.supp[dk][id]}); renderSupp();
+    };
+  });
+}
+
+/* ---------- 时间轴（KY_V4：独立页面 + 历史） ---------- */
+let TL_DAY = key(today());
+const PXH = 54;            // 每小时像素
+function tlSet(k){ TL_DAY = k; renderTimeline(); }
+
+function renderTimeline(){
+  const grid = document.getElementById("tlGrid");
+  const strip = document.getElementById("tlStrip");
+  const sum = document.getElementById("tlSum");
+  if(!grid || !strip || !sum) return;
+
+  const day = parseKey(TL_DAY);
+  const tk = key(day);
+  const dt = new Date(day);
+  const WD2 = ["周日","周一","周二","周三","周四","周五","周六"];
+  document.getElementById("tlMonth").textContent = dt.getFullYear() + " 年 " + (dt.getMonth()+1) + " 月";
+  document.getElementById("tlDate").textContent = tk + " · " + WD2[dt.getDay()];
+
+  const S = (DB.sessions||[]).filter(function(x){ return x.d===tk && x.sec>=60; })
+    .map(function(x){
+      const end = new Date(x.t || 0);
+      const start = new Date(end.getTime() - x.sec*1000);
+      return {s:x.s, start:start, end:end, sec:x.sec};
+    }).sort(function(p,q){ return p.start - q.start; });
+
+  /* 周条 */
+  const dow = (dt.getDay()+6)%7;                 // 周一为 0
+  const mon = new Date(dt); mon.setDate(dt.getDate()-dow);
+  const todayK = key(today());
+  let html = "";
+  for(let i=0;i<7;i++){
+    const d = new Date(mon); d.setDate(mon.getDate()+i);
+    const k = key(d);
+    const has = (DB.sessions||[]).some(function(x){ return x.d===k; });
+    html += '<div class="d' + (k===tk?" sel":"") + (k===todayK?" today":"") + (has?" has":"") +
+      '" data-k="' + k + '"><span class="w">' + ["一","二","三","四","五","六","日"][i] + '</span>' +
+      '<span class="n">' + d.getDate() + '</span><span class="dot"></span></div>';
+  }
+  strip.innerHTML = html;
+  strip.querySelectorAll(".d").forEach(function(el){
+    el.onclick = function(){ tlSet(el.dataset.k); };
+  });
+
+  /* 汇总 */
+  const by = {};
+  S.forEach(function(r){ by[r.s] = (by[r.s]||0) + r.sec; });
+  const tot = S.reduce(function(a,r){ return a + r.sec; }, 0);
+  const fmt = function(sec){ const m=Math.round(sec/60);
+    return m>=60 ? Math.floor(m/60)+" 时 "+(m%60)+" 分" : m+" 分"; };
+  sum.innerHTML = tot
+    ? '<span>合计 <b>' + fmt(tot) + '</b></span>' + SUBJ.filter(function(x){ return by[x[0]]; })
+        .map(function(x){ return '<span><span class="dot" style="display:inline-block;vertical-align:1px;' +
+          'margin-right:5px;background:' + SUBJ_COLOR[x[0]] + '"></span>' + x[1] + ' <b>' +
+          fmt(by[x[0]]) + '</b></span>'; }).join("")
+    : '<span class="hint">这一天还没有计时记录</span>';
+
+  /* 网格 */
+  const H = 24 * PXH;
+  let g = '<div style="position:relative;height:' + H + 'px">';
+  for(let h=0; h<=24; h++){
+    g += '<div class="hl" style="top:' + (h*PXH) + 'px"></div>';
+    g += '<div class="hn" style="top:' + (h*PXH) + 'px">' + String(h).padStart(2,"0") + ':00</div>';
+  }
+  const hm = function(x){ return String(x.getHours()).padStart(2,"0") + ":" + String(x.getMinutes()).padStart(2,"0"); };
+  S.forEach(function(r){
+    const s0 = r.start.getHours()*60 + r.start.getMinutes();
+    let dur = Math.max(6, Math.round(r.sec/60));
+    const top = s0/60*PXH;
+    const h = Math.max(18, dur/60*PXH - 2);
+    const c = SUBJ_COLOR[r.s] || "#8e8e93";
+    const label = (SUBJ.find(function(x){ return x[0]===r.s; })||["","其他"])[1];
+    g += '<div class="blk" style="top:' + top.toFixed(1) + 'px;height:' + h.toFixed(1) +
+      'px;background:' + c + '24;border-left:3px solid ' + c + '">' +
+      '<div class="bn">' + esc(label) + '</div>' +
+      (h > 34 ? '<div class="bd">' + fmt(r.sec) + " · " + hm(r.start) + "—" + hm(r.end) + '</div>' : '') +
+      '</div>';
+  });
+  if(tk === todayK){
+    const n = new Date();
+    const nowTop = (n.getHours()*60 + n.getMinutes())/60*PXH;
+    g += '<div class="now" style="top:' + nowTop.toFixed(1) + 'px"></div>';
+  }
+  if(!S.length) g += '<div class="empty">这天没有记录</div>';
+  g += '</div>';
+  grid.innerHTML = g;
+
+  /* 打开时滚到第一个记录附近 */
+  const wrap = document.getElementById("tlWrap");
+  if(wrap){
+    const first = S.length ? (S[0].start.getHours()*60 + S[0].start.getMinutes())/60*PXH : 8*PXH;
+    wrap.scrollTop = Math.max(0, first - 70);
+  }
+}
+
+/* ---------- 计划弹层（KY_V5） ---------- */
+const PLAN_SUBJ = {math:"数学", en:"英语", ec:"经济学", or:"Origin", po:"政治", ot:"其他"};
+let PLAN_OPEN = null;
+
+function ovCell(subj, key){ return ((DB.planEdit||{})[subj]||{})[key] || {}; }
+function ovVal(subj, key, f, def){
+  const c = ovCell(subj, key);
+  return (c[f] === undefined) ? def : c[f];
+}
+function ovSet(subj, key, f, v){
+  DB.planEdit[subj] = DB.planEdit[subj] || {};
+  DB.planEdit[subj][key] = Object.assign({}, DB.planEdit[subj][key]||{});
+  DB.planEdit[subj][key][f] = v;
+  save(); journal({k:"plan", subj:subj, key:key, f:f, v:v});
+  renderTasks(); renderAll();
+}
+function ovDel(subj, key, f){
+  const c = (DB.planEdit[subj]||{})[key];
+  if(!c) return;
+  delete c[f];
+  save(); journal({k:"plan", subj:subj, key:key, f:f, del:true});
+  renderTasks(); renderAll();
+}
+function fmtDay(k){
+  const d = parseKey(k);
+  return k.slice(5).replace("-","/") + " · 周" + "日一二三四五六".charAt(d.getDay());
+}
+
+function openPlan(subj){
+  PLAN_OPEN = subj;
+  document.getElementById("planSub").textContent = PLAN_SUBJ[subj] || subj;
+  document.getElementById("planTitle").textContent = "全部计划（可编辑）";
+  document.getElementById("planSheet").hidden = false;
+  document.body.style.overflow = "hidden";
+  renderPlan();
+}
+function closePlan(){
+  PLAN_OPEN = null;
+  document.getElementById("planSheet").hidden = true;
+  document.body.style.overflow = "";
+}
+
+function renderPlan(){
+  const subj = PLAN_OPEN;
+  const box = document.getElementById("planBody");
+  if(!subj || !box) return;
+  let html = "";
+  const changed = [];
+
+  if(subj === "math"){
+    const keys = Object.keys(DATA.math).sort();
+    keys.forEach(function(k){
+      const row = DATA.math[k];
+      const c = ovCell("math", k);
+      const mark = (c.m !== undefined || c.a !== undefined);
+      if(mark) changed.push(k);
+      html += '<div class="prow" data-k="' + k + '"><div class="pd">' + fmtDay(k) +
+        (mark ? '　<span style="color:var(--tint)">已改</span>' : '') + '</div>' +
+        fieldHtml("math", k, "m", "主任务", ovVal("math",k,"m",row.m), row.m) +
+        fieldHtml("math", k, "a", "加练", ovVal("math",k,"a",row.a), row.a) +
+        '</div>';
+    });
+  } else if(subj === "en" || subj === "ec" || subj === "or"){
+    const label = {en:"英语", ec:"经济学", or:"Origin"}[subj];
+    for(let i=1;i<=54;i++){
+      const w = DATA.weeks[String(i)] || {};
+      const def = w[subj] || "";
+      const c = ovCell(subj, String(i));
+      const mark = c.t !== undefined;
+      if(mark) changed.push(String(i));
+      const start = new Date(D0); start.setDate(D0.getDate() + 7*(i-1));
+      const end = new Date(start); end.setDate(start.getDate()+6);
+      const range = (start.getMonth()+1) + "/" + start.getDate() + "—" + (end.getMonth()+1) + "/" + end.getDate();
+      html += '<div class="prow" data-k="' + i + '"><div class="pd">第 ' + i + ' 周　' + range +
+        (mark ? '　<span style="color:var(--tint)">已改</span>' : '') + '</div>' +
+        fieldHtml(subj, String(i), "t", label, ovVal(subj,String(i),"t",def), def) +
+        '</div>';
+    }
+  } else {
+    html = '<div class="sheettip">这一科还没有预置计划。等政治开始（2027 年 9 月）我再往里填。</div>';
+  }
+
+  if(subj === "math" || subj === "en" || subj === "ec" || subj === "or"){
+    html += '<div class="sheettip">点「改」可以修改某一条；改过的条目会标「已改」，可以「恢复默认」。修改只影响工作台显示，不改动计划文档。</div>';
+  }
+  box.innerHTML = html;
+
+  box.querySelectorAll(".pe").forEach(function(b){
+    b.onclick = function(){ startEdit(b); };
+  });
+  const jump = document.getElementById("planJump");
+  if(jump) jump.style.display = (subj === "math") ? "" : "none";
+}
+
+function fieldHtml(subj, key, f, label, val, def){
+  const mut = (val === "" || val === undefined) ? " mut" : "";
+  const isEdited = (ovCell(subj, key)[f] !== undefined);
+  return '<div class="pf" data-f="' + f + '">' +
+    '<div class="pl">' + label + '</div>' +
+    '<div class="pv' + mut + '">' + (val ? esc(val) : "—") +
+      (isEdited ? '<span class="ed">已改</span>' : '') + '</div>' +
+    '<button class="pe" data-key="' + key + '" data-f="' + f + '">改</button></div>';
+}
+
+function startEdit(btn){
+  const wrap = btn.parentNode;
+  const pv = wrap.querySelector(".pv");
+  const key = btn.dataset.key, f = btn.dataset.f;
+  const cur = pv.textContent.replace(/已改$/, "").trim();
+  const val = (cur === "—") ? "" : cur;
+  wrap.innerHTML = '<div class="pl"></div><div class="pedit" style="flex:1">' +
+    '<textarea></textarea><div class="pbtns">' +
+    '<button class="pbtn ok">保存</button>' +
+    '<button class="pbtn warn">恢复默认</button>' +
+    '<button class="pbtn">取消</button></div></div>';
+  const ta = wrap.querySelector("textarea");
+  ta.value = val;
+  ta.focus();
+  const btns = wrap.querySelectorAll(".pbtn");
+  btns[0].onclick = function(){ ovSet(PLAN_OPEN, key, f, ta.value.trim()); renderPlan(); };
+  btns[1].onclick = function(){ ovDel(PLAN_OPEN, key, f); renderPlan(); };
+  btns[2].onclick = function(){ renderPlan(); };
+}
+
+/* ---------- 主流程（逐步容错：单个模块出错不影响其他模块） ---------- */
+const RENDER_STEPS = [
+  ["renderHeader",   () => renderHeader()],
+  ["renderGate",     () => renderGate()],
+  ["renderTasks",    () => renderTasks()],
+  ["renderTodaySum", () => renderTodaySum()],
+  ["renderStats",    () => renderStats()],
+  ["renderHist",     () => renderHist()],
+  ["renderGym",      () => renderGym()],
+  ["renderSkin",     () => renderSkin()],
+  ["renderSupp",     () => renderSupp()],
+  ["renderTimeline", () => renderTimeline()]
+];
+function renderAll(){
+  const failed = [];
+  RENDER_STEPS.forEach(function(step){
+    try{ step[1](); }
+    catch(e){
+      failed.push(step[0]);
+      if(typeof console !== "undefined") console.error("[render] " + step[0], e);
+    }
+  });
+  const bar = document.getElementById("bootWarn");
+  if(bar){
+    if(failed.length){
+      bar.hidden = false;
+      bar.textContent = "部分内容渲染失败：" + failed.join("、") + "（按 F12 查看控制台）";
+    } else {
+      bar.hidden = true; bar.textContent = "";
+    }
+  }
+}
+
+/* ---------- 导出 ---------- */
+function download(name, text){
+  const blob=new Blob([text],{type:"application/json;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download=name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+function exportMd(){
+  const t=today(), dow=(t.getDay()+6)%7;
+  const mon=new Date(t); mon.setDate(t.getDate()-dow);
+  let out="## 本周复盘（"+key(mon)+" 起）\n\n";
+  for(let i=0;i<7;i++){
+    const d=new Date(mon); d.setDate(mon.getDate()+i); const k=key(d);
+    const m=minOf(DB.sessions||[],x=>x.d===k); const r=(DB.review||{})[k]||{};
+    if(!m && !r.show) continue;
+    out+="### "+k+"　"+fmtMin(m)+"\n"+(r.show? "- 留下："+r.show+"\n":"")+
+      (r.stuck? "- 卡住："+r.stuck+"\n":"")+(r.next? "- 明天第一件："+r.next+"\n":"")+"\n";
+  }
+  const done=DB.done||{}; let dn=0,dt=0;
+  Object.keys(done).forEach(k=>Object.values(done[k]).forEach(v=>{dt++; if(v)dn++;}));
+  out+="任务完成： "+dn+"/"+dt+"\n";
+  const ta=document.createElement("textarea"); ta.value=out;
+  ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand("copy"); alert("本周复盘已复制"); }
+  catch(e){ alert("复制失败，请手动选择：\n\n"+out.slice(0,400)); }
+  ta.remove();
+}
+
+/* ---------- 事件 ---------- */
+document.getElementById("btnGo").onclick=()=>{ if(running) pauseTimer(); else startTimer(); };
+document.getElementById("btnDone").onclick=commitTimer;
+document.getElementById("btnManual").onclick=()=>{
+  const label=SUBJ.find(x=>x[0]===cur)[1];
+  const v=prompt("补记多少分钟？（"+label+"）","30");
+  if(!v) return; const n=parseFloat(v); if(!(n>0)) return;
+  const rec={d:key(today()),s:cur,sec:Math.round(n*60),t:Date.now()};
+  DB.sessions.push(rec); save();
+  journal({k:"sec", d:rec.d, s:rec.s, sec:rec.sec, ts:rec.t});
+  renderAll();
+};
+document.getElementById("btnConnect").onclick=function(){
+  if(ST.mode === "need-perm") resumeDir(); else connectDir();
+};
+document.getElementById("btnExport").onclick=()=>download("workbench-"+key(today())+".json", JSON.stringify(DB,null,1));
+document.getElementById("btnImport").onclick=()=>document.getElementById("fileIn").click();
+document.getElementById("fileIn").onchange=(e)=>{
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{ try{ const o=JSON.parse(r.result);
+    if(o && o.sessions){ o.done=o.done||{}; o.review=o.review||{}; DB=o; save(); renderAll(); loadReview(); alert("导入成功"); }
+    else alert("文件格式不对"); }catch(err){ alert("解析失败"); } };
+  r.readAsText(f);
+};
+document.getElementById("btnMd").onclick=exportMd;
+document.getElementById("tlPrev").onclick=function(){ const d=parseKey(TL_DAY); d.setDate(d.getDate()-1); tlSet(key(d)); };
+document.getElementById("tlNext").onclick=function(){ const d=parseKey(TL_DAY); d.setDate(d.getDate()+1); tlSet(key(d)); };
+document.getElementById("tlToday").onclick=function(){ tlSet(key(today())); };
+document.getElementById("planClose").onclick=closePlan;
+document.getElementById("planMask").onclick=closePlan;
+document.getElementById("planJump").onclick=function(){
+  const k = key(today());
+  const el = document.querySelector('#planBody .prow[data-k="' + k + '"]');
+  if(el) el.scrollIntoView({block:"center",behavior:"smooth"});
+};
+document.addEventListener("keydown", function(e){
+  if(e.key==="Escape" && PLAN_OPEN) closePlan();
+});
+
+document.querySelectorAll("nav button").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll("nav button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");
+    ["today","timeline","stats","review"].forEach(k=>{
+      document.getElementById("tab-"+k).hidden = (k!==b.dataset.tab);
+    });
+    if(b.dataset.tab==="review"){ loadReview(); renderHist(); }
+    if(b.dataset.tab==="timeline"){ renderTimeline(); }
+    window.scrollTo({top:0,behavior:"smooth"});
+  };
+});
+document.addEventListener("keydown",(e)=>{
+  const tag=(e.target.tagName||"").toLowerCase();
+  if(tag==="input"||tag==="textarea") return;
+  if(e.code==="Space"){ e.preventDefault(); running? pauseTimer() : startTimer(); }
+  if(e.key==="Enter" && (running||elapsed>0)){ e.preventDefault(); commitTimer(); }
+  if(e.key>="1"&&e.key<="6"){ const i=+e.key-1; if(SUBJ[i]){ cur=SUBJ[i][0]; renderChips(); } }
+});
+
+/* ---------- 启动 ---------- */
+if(!STORE_OK) showStoreWarn();
+renderChips(); renderClock(); updateGoBtn(); loadReview(); bindReview(); renderAll();
+renderStore(); restoreDir();
+let LAST_DAY = key(today());
+function checkRollover(){
+  const k = key(today());
+  if(k !== LAST_DAY){ LAST_DAY = k; loadReview(); renderAll(); }
+}
+setInterval(function(){ renderHeader(); checkRollover(); }, 30000);
+document.addEventListener("visibilitychange", function(){ if(!document.hidden) checkRollover(); });
+window.addEventListener("focus", checkRollover);
+window.addEventListener("pageshow", checkRollover);
+
+/* ---------- 启动动画（每天只放一次，不拖慢第二次打开） ---------- */
+(function(){
+  const sp = document.getElementById("splash");
+  if(!sp) return;
+  let seen = null;
+  try{ seen = localStorage.getItem("ky_splash"); }catch(e){}
+  const k = key(today());
+  let reduce = false;
+  try{ reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+  const drop = function(){ sp.classList.add("out"); setTimeout(function(){ if(sp.parentNode) sp.parentNode.removeChild(sp); }, 650); };
+  if(seen === k || reduce){ drop(); return; }
+  try{ localStorage.setItem("ky_splash", k); }catch(e){}
+  setTimeout(drop, 900);
+})();
+</script>
+</body>
+</html>
