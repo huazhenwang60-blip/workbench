@@ -68,7 +68,7 @@ h1{margin:1px 0 0;font-size:32px;font-weight:700;letter-spacing:-.03em;line-heig
 
 /* ---------- cards ---------- */
 .card{background:var(--card);border-radius:var(--rad);box-shadow:var(--sh);padding:18px;margin:14px 0}
-.sectiontitle{font-size:13px;font-weight:600;color:var(--label2);margin:22px 2px 7px;letter-spacing:.3px}
+.sectiontitle{font-size:13px;font-weight:600;color:var(--label2);margin:22px 0 7px;letter-spacing:.3px}
 .hint{font-size:13.5px;color:var(--label3);line-height:1.5}
 
 /* ---------- timer ---------- */
@@ -148,18 +148,18 @@ h1{margin:1px 0 0;font-size:32px;font-weight:700;letter-spacing:-.03em;line-heig
 .kpi span{font-size:11.5px;color:var(--label2)}
 
 /* ---------- review ---------- */
-.field{background:var(--card);border-radius:var(--rad2);box-shadow:var(--sh);padding:12px 15px;margin-bottom:11px}
+.field{background:var(--card);border-radius:var(--rad2);box-shadow:var(--sh);padding:12px 15px;margin-bottom:10px}
 .field label{display:block;font-size:12px;color:var(--label2);margin-bottom:5px;letter-spacing:.2px}
 .field input{width:100%;border:0;background:transparent;color:var(--label);font:inherit;
   font-size:15.5px;padding:1px 0;outline:none}
 .field input::placeholder{color:var(--label3)}
-.mood{display:flex;gap:10px;justify-content:space-between}
-.mood button{flex:0 0 46px;width:46px;height:46px;border:1.5px solid transparent;background:var(--fill);
+.mood{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.mood button{justify-self:center;width:46px;height:46px;border:1.5px solid transparent;background:var(--fill);
   border-radius:50%;font-size:19px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;
   transition:transform .14s,border-color .16s,background .16s}
 .mood button.on{border-color:var(--tint);background:rgba(0,122,255,.12);transform:scale(1.04)}
 @media (prefers-color-scheme: dark){.mood button.on{background:rgba(10,132,255,.22)}}
-.saved{font-size:12px;color:var(--label3);margin:2px 2px 0}
+.saved{font-size:12px;color:var(--label3);margin:2px 0 0;padding-left:16px}
 .hist .it{padding:12px 2px;position:relative}
 .hist .it + .it::before{content:"";position:absolute;left:0;right:0;top:0;height:.5px;background:var(--sep)}
 .hist .it b{display:block;font-size:12px;color:var(--label3);font-weight:500;
@@ -293,7 +293,7 @@ details[open] summary .cv{transform:rotate(90deg)}
 .pbtn.warn{color:var(--warn)}
 .sheettip{font-size:12px;color:var(--label3);padding:10px 2px 2px;line-height:1.5}
 
-/* ---------- tab bar ---------- */
+/* KY_V7 ---------- tab bar ---------- */
 /* KY_V6 悬浮胶囊式标签栏 */
 nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:transparent;border:0;
   padding:0 16px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
@@ -338,8 +338,8 @@ nav button.on .tp{opacity:1;transform:none}
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="真我">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" href="icon-180.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-180.png?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
   <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
@@ -461,7 +461,7 @@ nav button.on .tp{opacity:1;transform:none}
 
   <!-- 复盘 -->
   <section id="tab-review" hidden>
-    <div class="sectiontitle">今日复盘</div>
+    <div class="sectiontitle" style="margin-top:16px">今日复盘</div>
     <div class="field">
       <label for="rvShow">今天留下了什么可展示的东西</label>
       <input type="text" id="rvShow" placeholder="一句话；写不出来就写「没有」">
