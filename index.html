@@ -496,13 +496,13 @@ nav button.on svg{stroke-width:2}
   animation:kyup .4s cubic-bezier(.2,.8,.2,1) .14s both}
 @keyframes kyup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes spglow{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:scale(1)}}
-#app > header, #app > section{opacity:0;animation:appin .38s ease .85s forwards}
+#app.intro > header, #app.intro > #tab-today{opacity:0;animation:appin .38s ease .85s forwards}
 @keyframes appin{from{opacity:0}to{opacity:1}}
 :focus{outline:none}
 :focus-visible{outline:2px solid var(--tint);outline-offset:3px;border-radius:6px}
 @media (prefers-reduced-motion: reduce){
   *{transition:none!important;animation:none!important}
-  #app > header, #app > section{opacity:1;animation:none}
+  #app.intro > header, #app.intro > #tab-today{opacity:1;animation:none}
 }
 </style>
   <!-- PWA -->
@@ -543,7 +543,7 @@ nav button.on svg{stroke-width:2}
     <div class="sub">Personal Workbench</div>
   </div>
 </div>
-<div id="app">
+<div id="app" class="intro">
   <header>
     <div>
       <div class="date" id="dateline">—</div>
@@ -741,7 +741,8 @@ nav button.on svg{stroke-width:2}
 
   <!-- 复盘 -->
   <section id="tab-review" hidden>
-    <div class="sectiontitle">今日复盘</div>
+    <div class="sectiontitle">今日日复盘</div>
+    <div class="hint" style="margin:-4px 0 14px">这里写今天一整天；单科复盘请在时间轴点时间块查看、修改。</div>
     <div class="field">
       <label for="rvShow">今天留下了什么可展示的东西</label>
       <textarea id="rvShow" rows="2" placeholder="一句话；写不出来就写「没有」"></textarea>
@@ -783,7 +784,7 @@ nav button.on svg{stroke-width:2}
 
 <script>
 const DATA = {"start":"2026-12-12","exam":"2027-12-25","mathUnits":[{"n":"函数·极限·连续","book":"基础30讲·高数 第1讲","t":"例题 + 1000题 A组","d":"你已学一半，本周收尾"},{"n":"数列极限","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"导数与微分 · 概念","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"导数与微分 · 计算","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"导数的几何应用","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"中值定理","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"中值定理综合应用","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"不定积分","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"定积分与反常积分","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"定积分的应用","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"多元函数微分学","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"二重积分","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"微分方程","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"线代 · 行列式","book":"基础30讲·线代","t":"例题 + 1000题 A组"},{"n":"线代 · 矩阵","book":"基础30讲·线代","t":"例题 + 1000题 A组"},{"n":"线代 · 向量组","book":"基础30讲·线代","t":"例题 + 1000题 A组"},{"n":"线代 · 线性方程组","book":"基础30讲·线代","t":"例题 + 1000题 A组"},{"n":"线代 · 特征值与特征向量","book":"基础30讲·线代","t":"例题 + 1000题 A组"},{"n":"线代 · 二次型","book":"基础30讲·线代","t":"例题 + 1000题 A组"}],"econMacro":[{"n":"国民收入核算","t":"课后习题"},{"n":"古典理论：货币与通胀","t":"课后习题"},{"n":"经济增长（Solow）","t":"课后习题"},{"n":"短期波动：IS-LM / AD-AS","t":"课后习题"},{"n":"开放经济（蒙代尔-弗莱明）","t":"课后习题"},{"n":"消费、投资与菲利普斯曲线","t":"课后习题"}],"econMicro":[{"n":"消费者理论","t":"课后习题 + 推导卡"},{"n":"需求与对偶","t":"课后习题 + 推导卡"},{"n":"不确定性","t":"课后习题 + 推导卡"},{"n":"生产与成本","t":"课后习题 + 推导卡"},{"n":"完全竞争","t":"课后习题 + 推导卡"},{"n":"垄断","t":"课后习题 + 推导卡"},{"n":"寡头博弈","t":"课后习题 + 推导卡"},{"n":"一般均衡、外部性与信息不对称","t":"课后习题 + 推导卡"}],"anchor":[{"id":"a1","t":"看网课 30–40 分钟"},{"id":"a2","t":"讲义例题 + 1000题 A组 15 题"},{"id":"a3","t":"算力 30 分钟（核心计算讲义）"}],"en":["六级考试周：只做 1 套六级阅读 + 1 套听力找手感，不做考研精读","六级阅读 2 篇 + 建错因四分类表；词库开库 10 组","考研 2005 Text1：盲做 → 原位批注 → 遮三秒分流；词库 20 组","2005 Text1—2：盲做 → 批注 → 分流；回译 2 句","2005 Text3—4 + 完型（7 分钟限时）；锚点复述 60 秒（录音）","2006 Text1—2：盲做 → 批注 → 分流；回译 2 句","2006 Text3—4 + 新题型（段落匹配）；锚点复述 60 秒（录音）","2007 Text1—2：盲做 → 批注 → 分流；回译 2 句","2007 Text3—4 + 翻译（5 句对照）；锚点复述 60 秒（录音）","2008 Text1—2：盲做 → 批注 → 分流；回译 2 句","2008 Text3—4 + 完型（7 分钟限时）；锚点复述 60 秒（录音）","2009 Text1—2：盲做 → 批注 → 分流；回译 2 句","2009 Text3—4 + 新题型（段落匹配）；锚点复述 60 秒（录音）","2010 Text1—2：盲做 → 批注 → 分流；回译 2 句","2010 Text3—4 + 翻译（5 句对照）；锚点复述 60 秒（录音）","基础段总测：2009 卷阅读 4 篇限时 72 分钟 + 高频词 300 盲测","2011 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","2011 Text3—4 + 新题型；回译 3 句（挑最长的句子）","2012 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","2012 Text3—4 + 翻译；回译 3 句（挑最长的句子）","2013 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","2013 Text3—4 + 新题型；回译 3 句（挑最长的句子）","2014 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","2014 Text3—4 + 翻译；回译 3 句（挑最长的句子）","2015 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","2015 Text3—4 + 新题型；回译 3 句（挑最长的句子）","2016 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","2016 Text3—4 + 翻译；回译 3 句（挑最长的句子）","2017 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","2017 Text3—4 + 新题型；回译 3 句（挑最长的句子）","2018 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","2018 Text3—4 + 翻译；回译 3 句（挑最长的句子）","2019 整卷限时 150 分钟（不含作文）","2019 精析：逐题错因 + 翻译逐句对照；大作文 1 篇（第 2 稿）","2020 整卷限时 150 分钟（不含作文）","2020 精析：逐题错因 + 翻译逐句对照；大作文 1 篇（第 2 稿）","2021 整卷限时 150 分钟（不含作文）","2021 精析：逐题错因 + 翻译逐句对照；大作文 1 篇（第 2 稿）","2022 整卷限时 150 分钟（不含作文）","2022 精析：逐题错因 + 翻译逐句对照；大作文 1 篇（第 2 稿）","2023 整卷限时 150 分钟（不含作文）","2023 精析：逐题错因 + 翻译逐句对照；大作文 1 篇（第 2 稿）","2024 整卷限时 150 分钟（不含作文）","2024 精析：逐题错因 + 翻译逐句对照；大作文 1 篇（第 2 稿）","作文定型周：把 20 篇里的高频句式筛成 3 个模板，定稿不再改","2025 整卷模考 180 分钟（含作文），完全按考场流程","2025 精析 + 重写作文（第 3 稿）；复盘时间分配","2026 整卷模考 180 分钟（含作文），完全按考场流程","2026 精析 + 重写作文（第 3 稿）；复盘时间分配","2027 整卷模考 180 分钟（含作文），完全按考场流程","2027 精析 + 重写作文（第 3 稿）；复盘时间分配","每天 1 篇旧题阅读 + 作文模板默写 3 遍","翻译 5 句 + 完型错题回看；小作文模板默写 3 遍","考前一周：只看错因表 + 模板 + 每天 1 篇阅读保持手感"],"or":["一页纸方案：问题 / 用户 / 3 条规则 / 怎么验证","定义冲动消费：3 条可判定规则（阈值、时间窗、例外）","装环境 + 跑通一次 LLM 调用并解析 JSON；建 SQLite 四张表","期末周：30 分钟——把前三周文档合并成 Origin v3 一页纸","期末周：30 分钟——列出最小链路的 10 个函数名","写 rules.py（3 条规则 + 10 条单测）+ oli.py（人设 + 结构化输出 + 兜底）","写 pipeline.py：记账 → 落库 → 判定 → 调 Oli → 打印干预","修 bug + 干预日志；写 README + 5 分钟录屏","春节：只做素材整理 30 分钟 ×2","冷却期逻辑（24h）；造 200 条模拟数据压测","写 eval.py 骨架；把 pipeline 重构成可被页面调用的函数","写 3 分钟演示脚本；阶段验收：命令行 Demo 连续演示 5 分钟","Streamlit 骨架：今日 / 星球 / 复盘 三个页面","干预卡片组件 + 复盘页周统计图","星球可视化 v1（静态三状态）+ Oli 三个表情素材","干预接受度埋点 + 前测问卷设计","问卷上线 + 知情同意书 + 招募文案","全流程彩排：自己当用户走 7 天（dogfooding）","修卡点；演示版本冻结 v0.9（只修 bug 不加功能）","招募第一波：3 个群 + 找 10 个同学；确认名单","前测处理 + 开营说明会 15 分钟；内测 Day1—3","内测 Day4—6；第 1 次周问卷","内测 Day7—9；干预语料抽查 20 条","内测 Day10—12；第 2 次周问卷 + 访谈 2 人","内测 Day13—15；数据完整性检查","内测 Day16—18；发后测","内测 Day19—21；回收后测 + 关营","数据清洗（导出 CSV → 宽表）；描述统计 + 配对 t 检验","画 4 张核心图；写「结果」初稿 800 字","写「讨论」+「引言 + 相关工作」","写「方法」1500 字；全文合并标漏洞","补漏洞；找 1 位老师/学长读一遍","按意见修改；摘要 + 图表定稿","格式与引用规范；查重自查 + 润色","定稿 v1 + 一页纸摘要图","定稿 v2（终稿）；论文冻结","作品集 3 页 PDF + 复试 3 页 PPT 初稿","PPT 演练 3 遍并录屏；8/31 全部冻结","","","","","","","","","","","","","","","",""],"gates":[{"d":"2027-04-15","label":"数学基础一轮（19 单元）宽松截止"},{"d":"2027-05-15","label":"Origin：Demo 可演示"},{"d":"2027-08-31","label":"Origin：论文定稿、项目冻结"},{"d":"2027-10-31","label":"报名确认（以官方通知为准）"},{"d":"2027-12-25","label":"初试第 1 天"}]};
-const APP_VERSION = "2.3.1";
+const APP_VERSION = "2.4.0";
 const APP_BUILD = "2026-12-15";
 const DEFAULT_SUBJ = [
   {k:"math", label:"数学", color:"#0a84ff"},
@@ -966,6 +967,7 @@ function normDB(o){
     sessions: Array.isArray(o.sessions) ? o.sessions : [],
     done: o.done || {},
     review: o.review || {},
+    subjReviews: o.subjReviews || {},
     gym: o.gym || {},
     gymName: o.gymName || {},
     skin: o.skin || {},
@@ -1155,6 +1157,13 @@ function applyEvents(events){
       if(ev.mood !== undefined) r.mood = ev.mood;
       r.ts = ev.ts;
     }
+    else if(ev.k === "srv"){
+      const dr = db.subjReviews[ev.d] = db.subjReviews[ev.d] || {};
+      const r = dr[ev.s] = dr[ev.s] || {};
+      ["show","stuck"].forEach(function(k){ if(ev[k] !== undefined) r[k] = ev[k]; });
+      if(ev.mood !== undefined) r.mood = ev.mood;
+      r.ts = ev.ts;
+    }
   });
   return db;
 }
@@ -1180,6 +1189,16 @@ function mergeDB(a, b){
       const old = review[d], neu = src[d];
       if(!old){ review[d] = neu; return; }
       review[d] = ((neu.ts||0) >= (old.ts||0)) ? Object.assign({}, old, neu) : Object.assign({}, neu, old);
+    });
+  });
+  const subjReviews = {};
+  [a.subjReviews||{}, b.subjReviews||{}].forEach(function(src){
+    Object.keys(src).forEach(function(d){
+      subjReviews[d] = subjReviews[d] || {};
+      Object.keys(src[d]||{}).forEach(function(subj){
+        const old = subjReviews[d][subj], neu = src[d][subj];
+        subjReviews[d][subj] = (!old || (neu.ts||0) >= (old.ts||0)) ? neu : old;
+      });
     });
   });
   const pick = function(keyA, keyB, fileWins){
@@ -1208,7 +1227,7 @@ function mergeDB(a, b){
     Object.keys(src).forEach(function(d){ anchorDone[d] = Object.assign({}, anchorDone[d]||{}, src[d]); });
   });
   const todos = Object.assign({}, a.todos||{}, b.todos||{});
-  return {sessions:sessions, done:done, review:review,
+  return {sessions:sessions, done:done, review:review, subjReviews:subjReviews,
           gym:pick(b.gym, a.gym, true), gymName:pick(b.gymName, a.gymName, true),
           skin:pick(b.skin, a.skin, true), supp:pick(b.supp, a.supp, true),
           planEdit:planEdit, goals:goals, subjPlans:subjPlans, progress:progress, anchorDone:anchorDone, todos:todos,
@@ -1555,17 +1574,32 @@ function commitTimer(){
 }
 
 /* ---------- 专注中快捷写复盘 / 选学科 ---------- */
+function subjReviewOf(dk, subj){
+  return (((DB.subjReviews||{})[dk]||{})[subj]) || {};
+}
+function saveSubjReview(dk, subj, show, stuck, mood){
+  DB.subjReviews = DB.subjReviews || {};
+  DB.subjReviews[dk] = DB.subjReviews[dk] || {};
+  const r = DB.subjReviews[dk][subj] = DB.subjReviews[dk][subj] || {};
+  r.show = show; r.stuck = stuck;
+  if(mood) r.mood = mood;
+  r.ts = Date.now();
+  save();
+  journal({k:"srv", d:dk, s:subj, show:r.show, stuck:r.stuck, mood:r.mood, ts:r.ts});
+  return r;
+}
 function openFocusReview(){
   const dk = rvKey();
-  const r = DB.review[dk] || {};
-  openModal("专注中复盘", "随手记下当下的进展与卡点", function(body){
+  const subj = cur;
+  const r = subjReviewOf(dk, subj);
+  openModal("单科复盘", subjLabel(subj) + " · 专注中", function(body){
     const w = document.createElement("div"); w.className = "mform";
     const moods = ["💤","😐","🙂","💪","🔥"].map(function(e, i){
       return '<button type="button" class="mpill'+(r.mood===i+1?" on":"")+'" data-m="'+(i+1)+'">'+e+'</button>';
     }).join("");
     w.innerHTML =
-      '<div><span class="mlabel">留下了什么可展示的东西</span><textarea class="minp" id="frShow" rows="2" placeholder="一句话；或当前做了什么"></textarea></div>' +
-      '<div><span class="mlabel">卡住的地方</span><textarea class="minp" id="frStuck" rows="2" placeholder="写具体卡点"></textarea></div>' +
+      '<div><span class="mlabel">这一科留下了什么可展示的东西</span><textarea class="minp" id="frShow" rows="2" placeholder="与这科相关的一句话"></textarea></div>' +
+      '<div><span class="mlabel">这一科卡住的地方</span><textarea class="minp" id="frStuck" rows="2" placeholder="写具体卡点"></textarea></div>' +
       '<div><span class="mlabel">状态</span><div class="mpills" id="frMood">'+moods+'</div></div>' +
       '<div class="mactions"><button type="button" class="cancel">取消</button><button type="button" class="ok">保存并继续专注</button></div>';
     body.appendChild(w);
@@ -1580,16 +1614,9 @@ function openFocusReview(){
     });
     w.querySelector(".cancel").onclick = closeModal;
     w.querySelector(".ok").onclick = function(){
-      const curR = DB.review[dk] = DB.review[dk] || {};
-      curR.show = w.querySelector("#frShow").value;
-      curR.stuck = w.querySelector("#frStuck").value;
-      if(selMood) curR.mood = selMood;
-      curR.ts = Date.now();
-      save();
-      journal({k:"rv", d:dk, show:curR.show, stuck:curR.stuck, next:curR.next, mood:curR.mood, ts:curR.ts});
-      DIRTY.review = true;
+      saveSubjReview(dk, subj, w.querySelector("#frShow").value, w.querySelector("#frStuck").value, selMood);
       closeModal();
-      toast("复盘已保存，继续专注");
+      toast("已保存到 " + subjLabel(subj) + " · 单科复盘");
     };
   });
 }
@@ -1719,6 +1746,48 @@ function openSessionSheet(idx, presetDay, presetStartMin){
         toast("已更新记录");
       }
       closeModal(); markAllDirty(); renderActive();
+    };
+  });
+}
+
+/* ---------- 时间轴：查看 / 修改单科复盘（按 日期+学科 存） ---------- */
+function openSubjectReviewSheet(idx){
+  const item = DB.sessions[idx]; if(!item) return;
+  const dk = item.d, subj = item.s;
+  const r = subjReviewOf(dk, subj);
+  const end = new Date(item.t || 0);
+  const start = new Date(end.getTime() - item.sec * 1000);
+  const hm = function(x){
+    return String(x.getHours()).padStart(2,"0") + ":" + String(x.getMinutes()).padStart(2,"0");
+  };
+  openModal("单科复盘", subjLabel(subj) + " · " + dk + " " + hm(start) + "—" + hm(end), function(body){
+    const w = document.createElement("div"); w.className = "mform";
+    const moods = ["💤","😐","🙂","💪","🔥"].map(function(e, i){
+      return '<button type="button" class="mpill'+(r.mood===i+1?" on":"")+'" data-m="'+(i+1)+'">'+e+'</button>';
+    }).join("");
+    w.innerHTML =
+      '<div><span class="mlabel">这一科留下了什么可展示的东西</span><textarea class="minp" id="srShow" rows="2" placeholder="与这科相关的一句话"></textarea></div>' +
+      '<div><span class="mlabel">这一科卡住的地方</span><textarea class="minp" id="srStuck" rows="2" placeholder="写具体卡点"></textarea></div>' +
+      '<div><span class="mlabel">状态</span><div class="mpills" id="srMood">'+moods+'</div></div>' +
+      '<div class="mactions"><button type="button" class="cancel" id="srAdjust">调整时间</button><button type="button" class="ok">保存</button></div>';
+    body.appendChild(w);
+    w.querySelector("#srShow").value = r.show || "";
+    w.querySelector("#srStuck").value = r.stuck || "";
+    let selMood = r.mood || 0;
+    w.querySelectorAll("#srMood .mpill").forEach(function(b){
+      b.onclick = function(){
+        selMood = +b.dataset.m;
+        w.querySelectorAll("#srMood .mpill").forEach(function(x){ x.classList[+x.dataset.m===selMood?"add":"remove"]("on"); });
+      };
+    });
+    w.querySelector("#srAdjust").onclick = function(){
+      closeModal();
+      openSessionSheet(idx);
+    };
+    w.querySelector(".ok").onclick = function(){
+      saveSubjReview(dk, subj, w.querySelector("#srShow").value, w.querySelector("#srStuck").value, selMood);
+      closeModal();
+      toast("单科复盘已保存");
     };
   });
 }
@@ -2713,7 +2782,7 @@ function renderTimeline(){
     el.className = "blk" + (h>=18 && h<42 ? " compact" : "") + (h<18 ? " tiny" : "");
     el.style.cssText = "top:"+top.toFixed(1)+"px;height:"+h.toFixed(1)+"px;background:"+c+"2e;border-left:3.5px solid "+c;
     el.innerHTML = '<div class="bn">'+esc(label)+'</div><div class="bd">'+fmtBlockDur(r.sec)+rateTag+' · '+hm(r.start)+'–'+hm(r.end)+'</div>';
-    el.onclick = function(ev){ ev.stopPropagation(); openSessionSheet(r.idx); };
+    el.onclick = function(ev){ ev.stopPropagation(); openSubjectReviewSheet(r.idx); };
     inner.appendChild(el);
     blocks.push({el:el, s0:s0, dur:dur});
   });
@@ -3091,16 +3160,7 @@ initDialTicks();
 renderChips(); positionNavThumb(); renderClock();
 const BOOT_STEPS = [
   ["renderHeader",   () => renderHeader()],
-  ["renderGate",     () => renderGate()],
-  ["renderTaskPage", () => renderTaskPage()],
-  ["renderTodaySum", () => renderTodaySum()],
-  ["renderStats",    () => renderStats()],
-  ["loadReview",     () => loadReview()],
-  ["renderHist",     () => renderHist()],
-  ["renderGym",      () => renderGym()],
-  ["renderSkin",     () => renderSkin()],
-  ["renderSupp",     () => renderSupp()],
-  ["renderTimeline", () => renderTimeline()]
+  ["renderTodaySum", () => renderTodaySum()]
 ];
 (function(){
   const failed = [];
@@ -3113,7 +3173,6 @@ const BOOT_STEPS = [
     else { bar.hidden = true; bar.textContent = ""; }
   }
 })();
-Object.keys(DIRTY).forEach(function(k){ DIRTY[k] = false; });
 renderStore(); restoreDir(); snapshotOnOpen(); checkPending(); bindReview();
 
 document.getElementById("taskClose").onclick=closeTask;
@@ -3142,14 +3201,19 @@ window.addEventListener("pageshow", checkRollover);
 (function(){
   const sp = document.getElementById("splash");
   if(!sp) return;
+  const app = document.getElementById("app");
   let reduce = false;
   try{ reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
   const drop = function(){
+    if(app) app.classList.remove("intro");
     sp.classList.add("out");
     setTimeout(function(){ if(sp.parentNode) sp.parentNode.removeChild(sp); }, 700);
   };
   if(reduce){ drop(); return; }
-  setTimeout(drop, 1400);
+  const raf = window.requestAnimationFrame
+    ? window.requestAnimationFrame.bind(window)
+    : function(fn){ return setTimeout(fn, 16); };
+  raf(function(){ raf(function(){ setTimeout(drop, 1400); }); });
 })();
 </script>
 </body>
