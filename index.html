@@ -504,6 +504,69 @@ nav button.on svg{stroke-width:2}
   *{transition:none!important;animation:none!important}
   #app.intro > header, #app.intro > #tab-today{opacity:1;animation:none}
 }
+/* ---------- v2.5.0 周计划 / 周复盘闭环 ---------- */
+.reviewtabs{display:flex;gap:3px;background:var(--fill);border-radius:14px;padding:3px;margin:14px 0 12px}
+.reviewtabs button{flex:1;border:0;border-radius:11px;background:transparent;color:var(--label2);font:inherit;font-size:13.5px;font-weight:600;padding:9px 10px;cursor:pointer;min-height:38px}
+.reviewtabs button.on{background:var(--card);color:var(--label);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+@media (prefers-color-scheme: dark){.reviewtabs button.on{background:var(--card2);box-shadow:none}}
+.reviewtabs button:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+.field .reviewcheck{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;font-weight:500;color:var(--label);margin:0;cursor:pointer;line-height:1.45}
+.field .reviewcheck input[type="checkbox"]{flex:0 0 auto;width:18px;height:18px;min-width:18px;padding:0;margin:2px 0 0;background:transparent;border-radius:5px;accent-color:var(--tint)}
+.field .reviewcheck span{flex:1;min-width:0}
+
+.weekmain,.ynext{flex:0 0 auto;margin:10px 0 0;padding:13px 15px}
+.weekmain .wm-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.weekmain .wm-title{font-size:13px;font-weight:650;color:var(--label)}
+.weekmain .wm-count{font-size:12px;color:var(--label3);font-variant-numeric:tabular-nums}
+.weekmain .wm-action{font-size:12.5px;color:var(--label2);margin-top:6px;line-height:1.45}
+.weekmain .wm-list{margin-top:4px}
+.weekmain .woutcome{padding:6px 0}
+.weekmain .wkexpand{margin-top:6px;border:0;border-radius:100px;background:var(--fill);color:var(--tint);font:inherit;font-size:11.5px;font-weight:600;padding:7px 12px;cursor:pointer;min-height:34px}
+.ynext .ynext-k{font-size:12px;color:var(--label3);font-weight:600;letter-spacing:.2px}
+.ynext .ynext-t{font-size:15px;font-weight:590;line-height:1.45;margin:6px 0 10px;word-break:break-word}
+
+.wkoutlist{margin-top:2px}
+.woutcome{display:flex;align-items:flex-start;gap:9px;padding:7px 0;border-bottom:.5px solid var(--sep)}
+.woutcome:last-child{border-bottom:0}
+.wcheck{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--sep);background:transparent;color:transparent;font:inherit;font-size:14px;font-weight:700;display:grid;place-items:center;cursor:pointer;padding:0;line-height:1;margin-top:1px}
+.wcheck.on{background:var(--green);border-color:var(--green);color:#fff}
+.wcheck:disabled{opacity:.6;cursor:default}
+.wotext{flex:1;min-width:0;font-size:14px;line-height:1.45;word-break:break-word;color:var(--label)}
+.woutcome.done .wotext,.woutcome.dropped .wotext{color:var(--label3);text-decoration:line-through}
+.wdel{flex:0 0 auto;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--label3);font-size:18px;line-height:1;cursor:pointer;padding:0}
+.wtag{flex:0 0 auto;font-size:11px;color:var(--label3);border:1px solid var(--sep);border-radius:100px;padding:1px 7px;white-space:nowrap;margin-top:2px}
+.waddrow{display:flex;gap:8px;align-items:center;margin-top:4px}
+.waddrow .minp{flex:1;min-width:0}
+.waddrow .btn{flex:0 0 auto}
+
+.weekhead,.wkplan,.wkreview,.wkstats,.wkunfinished,.wkempty{padding:16px}
+.weekbar{display:flex;gap:6px}
+.weeknav-btn{flex:1;border:0;border-radius:11px;background:var(--fill);color:var(--label2);font:inherit;font-size:12px;font-weight:600;padding:9px 4px;cursor:pointer;min-height:38px}
+.weekrange{text-align:center;font-size:18px;font-weight:650;letter-spacing:-.01em;margin:12px 0 4px}
+.weekmeta{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;text-align:center;font-size:12px;color:var(--label2);line-height:1.5;margin-top:2px}
+.originwarn{font-size:11.5px;line-height:1.45;color:var(--label2);background:rgba(201,162,39,.11);border:1px solid rgba(201,162,39,.22);border-radius:12px;padding:8px 10px;margin-top:9px;text-align:left}
+.wktitle{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.wktitle b{font-size:15.5px;font-weight:650;letter-spacing:-.01em}
+.wktag{font-size:11px;color:var(--label3);background:var(--fill);border-radius:100px;padding:2px 9px;white-space:nowrap;font-weight:600}
+.wkhint{font-size:11.5px;line-height:1.45;color:var(--label3);margin-top:4px}
+.wklabel{font-size:12px;font-weight:600;color:var(--label2);margin:14px 0 5px;letter-spacing:.2px}
+.wkfield{margin-top:10px}
+.wkfield label{display:block;font-size:12px;color:var(--label2);margin-bottom:5px;line-height:1.4}
+.wkfield .minp{width:100%}
+.wkfield textarea.minp{min-height:42px;line-height:1.45;resize:none}
+.wkfieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.wkfieldgrid .wkfield{margin-top:8px}
+.wkh3{font-size:13px;font-weight:650;color:var(--label);margin:14px 0 2px;letter-spacing:.2px}
+.wkh3:first-child{margin-top:0}
+.statline{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:.5px solid var(--sep);font-size:13px;color:var(--label2)}
+.statline span{flex:0 0 auto;white-space:nowrap;line-height:1.45}
+.statline b{color:var(--label);font-weight:600;text-align:right;font-variant-numeric:tabular-nums;line-height:1.45;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.wkempty .btn{margin-top:10px}
+.wkunfinished .wcarry{padding:10px 0;border-bottom:.5px solid var(--sep)}
+.wkunfinished .wcarry:last-child{border-bottom:0}
+.wcarrybtns{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.wkbtn{min-height:38px;padding:8px 12px;font-size:12px}
+
 </style>
   <!-- PWA -->
   <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
@@ -595,10 +658,22 @@ nav button.on svg{stroke-width:2}
         <button class="startbtn" id="btnGo">开始</button>
         <div class="btnrow">
           <button class="btn" id="btnManual">＋ 补记</button>
+          <button class="btn" id="btnTasks">今日任务</button>
           <button class="btn ghost" id="btnReset" hidden>结束 / 归零</button>
         </div>
       </div>
       <div class="sum" id="todaySum" title="点按查看时间轴"></div>
+    </div>
+
+    <div class="card weekmain" id="weekMain" hidden></div>
+
+    <div class="card ynext" id="yNextCard" hidden>
+      <div class="ynext-k">昨天留下的「明天第一件事」</div>
+      <div class="ynext-t" id="yNextText"></div>
+      <div class="btnrow" style="justify-content:flex-start">
+        <button class="btn primary" id="yNextAdd">加入今日待办</button>
+        <button class="btn ghost" id="yNextStart">开始专注</button>
+      </div>
     </div>
 
     <div class="card" id="resumeCard" hidden
@@ -620,7 +695,7 @@ nav button.on svg{stroke-width:2}
         <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
       </button>
       <div class="fcstat" id="fcStat"><span class="pulse"></span><span id="fcStatTxt">专注中</span></div>
-      <div class="fcrate" id="fcRate">专注率 100%</div>
+      <div class="fcrate" id="fcRate">计时率 100%</div>
     </div>
     <div class="fccenter">
       <button class="fcsubj" id="fcSubjBtn">
@@ -741,27 +816,40 @@ nav button.on svg{stroke-width:2}
 
   <!-- 复盘 -->
   <section id="tab-review" hidden>
-    <div class="sectiontitle">今日日复盘</div>
-    <div class="hint" style="margin:-4px 0 14px">这里写今天一整天；单科复盘请在时间轴点时间块查看、修改。</div>
-    <div class="field">
-      <label for="rvShow">今天留下了什么可展示的东西</label>
-      <textarea id="rvShow" rows="2" placeholder="一句话；写不出来就写「没有」"></textarea>
+    <div class="reviewtabs" id="reviewTabs" role="tablist" aria-label="复盘类型">
+      <button type="button" class="on" data-rv="today" role="tab" aria-selected="true">今日</button>
+      <button type="button" data-rv="week" role="tab" aria-selected="false">本周</button>
     </div>
-    <div class="field">
-      <label for="rvStuck">卡住的地方</label>
-      <textarea id="rvStuck" rows="2" placeholder="写具体，不要写「没学懂」"></textarea>
+    <div id="reviewToday">
+      <div class="sectiontitle">今日日复盘</div>
+      <div class="hint" style="margin:-4px 0 14px">这里写今天一整天；单科复盘请在时间轴点时间块查看、修改。</div>
+      <div class="field">
+        <label for="rvShow">今天留下了什么可展示的东西</label>
+        <textarea id="rvShow" rows="2" placeholder="一句话；写不出来就写「没有」"></textarea>
+      </div>
+      <div class="field">
+        <label for="rvStuck">卡住的地方</label>
+        <textarea id="rvStuck" rows="2" placeholder="写具体，不要写「没学懂」"></textarea>
+      </div>
+      <div class="field">
+        <label>状态</label>
+        <div class="mood" id="rvMood"></div>
+      </div>
+      <div class="field">
+        <label for="rvNext">明天第一件事</label>
+        <textarea id="rvNext" rows="1" placeholder="起床后不看手机就做的那 25 分钟"></textarea>
+      </div>
+      <div class="field">
+        <label class="reviewcheck" for="rvMinDone">
+          <input type="checkbox" id="rvMinDone" aria-label="今日最小量已完成">
+          <span id="rvMinLabel">今日最小量已完成</span>
+        </label>
+      </div>
+      <div class="saved" id="rvSaved"></div>
+      <div class="sectiontitle">最近 14 天</div>
+      <div class="card hist" id="hist"></div>
     </div>
-    <div class="field">
-      <label>状态</label>
-      <div class="mood" id="rvMood"></div>
-    </div>
-    <div class="field">
-      <label for="rvNext">明天第一件事</label>
-      <textarea id="rvNext" rows="1" placeholder="起床后不看手机就做的那 25 分钟"></textarea>
-    </div>
-    <div class="saved" id="rvSaved"></div>
-    <div class="sectiontitle">最近 14 天</div>
-    <div class="card hist" id="hist"></div>
+    <div id="reviewWeek" hidden></div>
   </section>
 
   <nav><div class="in" id="navIn">
@@ -784,8 +872,8 @@ nav button.on svg{stroke-width:2}
 
 <script>
 const DATA = {"start":"2026-12-12","exam":"2027-12-25","mathUnits":[{"n":"函数·极限·连续","book":"基础30讲·高数 第1讲","t":"例题 + 1000题 A组","d":"你已学一半，本周收尾"},{"n":"数列极限","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"导数与微分 · 概念","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"导数与微分 · 计算","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"导数的几何应用","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"中值定理","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"中值定理综合应用","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"不定积分","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"定积分与反常积分","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"定积分的应用","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"多元函数微分学","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"二重积分","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"微分方程","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"线代 · 行列式","book":"基础30讲·线代","t":"例题 + 1000题 A组"},{"n":"线代 · 矩阵","book":"基础30讲·线代","t":"例题 + 1000题 A组"},{"n":"线代 · 向量组","book":"基础30讲·线代","t":"例题 + 1000题 A组"},{"n":"线代 · 线性方程组","book":"基础30讲·线代","t":"例题 + 1000题 A组"},{"n":"线代 · 特征值与特征向量","book":"基础30讲·线代","t":"例题 + 1000题 A组"},{"n":"线代 · 二次型","book":"基础30讲·线代","t":"例题 + 1000题 A组"}],"econMacro":[{"n":"国民收入核算","t":"课后习题"},{"n":"古典理论：货币与通胀","t":"课后习题"},{"n":"经济增长（Solow）","t":"课后习题"},{"n":"短期波动：IS-LM / AD-AS","t":"课后习题"},{"n":"开放经济（蒙代尔-弗莱明）","t":"课后习题"},{"n":"消费、投资与菲利普斯曲线","t":"课后习题"}],"econMicro":[{"n":"消费者理论","t":"课后习题 + 推导卡"},{"n":"需求与对偶","t":"课后习题 + 推导卡"},{"n":"不确定性","t":"课后习题 + 推导卡"},{"n":"生产与成本","t":"课后习题 + 推导卡"},{"n":"完全竞争","t":"课后习题 + 推导卡"},{"n":"垄断","t":"课后习题 + 推导卡"},{"n":"寡头博弈","t":"课后习题 + 推导卡"},{"n":"一般均衡、外部性与信息不对称","t":"课后习题 + 推导卡"}],"anchor":[{"id":"a1","t":"看网课 30–40 分钟"},{"id":"a2","t":"讲义例题 + 1000题 A组 15 题"},{"id":"a3","t":"算力 30 分钟（核心计算讲义）"}],"en":["六级考试周：只做 1 套六级阅读 + 1 套听力找手感，不做考研精读","六级阅读 2 篇 + 建错因四分类表；词库开库 10 组","考研 2005 Text1：盲做 → 原位批注 → 遮三秒分流；词库 20 组","2005 Text1—2：盲做 → 批注 → 分流；回译 2 句","2005 Text3—4 + 完型（7 分钟限时）；锚点复述 60 秒（录音）","2006 Text1—2：盲做 → 批注 → 分流；回译 2 句","2006 Text3—4 + 新题型（段落匹配）；锚点复述 60 秒（录音）","2007 Text1—2：盲做 → 批注 → 分流；回译 2 句","2007 Text3—4 + 翻译（5 句对照）；锚点复述 60 秒（录音）","2008 Text1—2：盲做 → 批注 → 分流；回译 2 句","2008 Text3—4 + 完型（7 分钟限时）；锚点复述 60 秒（录音）","2009 Text1—2：盲做 → 批注 → 分流；回译 2 句","2009 Text3—4 + 新题型（段落匹配）；锚点复述 60 秒（录音）","2010 Text1—2：盲做 → 批注 → 分流；回译 2 句","2010 Text3—4 + 翻译（5 句对照）；锚点复述 60 秒（录音）","基础段总测：2009 卷阅读 4 篇限时 72 分钟 + 高频词 300 盲测","2011 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","2011 Text3—4 + 新题型；回译 3 句（挑最长的句子）","2012 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","2012 Text3—4 + 翻译；回译 3 句（挑最长的句子）","2013 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","2013 Text3—4 + 新题型；回译 3 句（挑最长的句子）","2014 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","2014 Text3—4 + 翻译；回译 3 句（挑最长的句子）","2015 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","2015 Text3—4 + 新题型；回译 3 句（挑最长的句子）","2016 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","2016 Text3—4 + 翻译；回译 3 句（挑最长的句子）","2017 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","2017 Text3—4 + 新题型；回译 3 句（挑最长的句子）","2018 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","2018 Text3—4 + 翻译；回译 3 句（挑最长的句子）","2019 整卷限时 150 分钟（不含作文）","2019 精析：逐题错因 + 翻译逐句对照；大作文 1 篇（第 2 稿）","2020 整卷限时 150 分钟（不含作文）","2020 精析：逐题错因 + 翻译逐句对照；大作文 1 篇（第 2 稿）","2021 整卷限时 150 分钟（不含作文）","2021 精析：逐题错因 + 翻译逐句对照；大作文 1 篇（第 2 稿）","2022 整卷限时 150 分钟（不含作文）","2022 精析：逐题错因 + 翻译逐句对照；大作文 1 篇（第 2 稿）","2023 整卷限时 150 分钟（不含作文）","2023 精析：逐题错因 + 翻译逐句对照；大作文 1 篇（第 2 稿）","2024 整卷限时 150 分钟（不含作文）","2024 精析：逐题错因 + 翻译逐句对照；大作文 1 篇（第 2 稿）","作文定型周：把 20 篇里的高频句式筛成 3 个模板，定稿不再改","2025 整卷模考 180 分钟（含作文），完全按考场流程","2025 精析 + 重写作文（第 3 稿）；复盘时间分配","2026 整卷模考 180 分钟（含作文），完全按考场流程","2026 精析 + 重写作文（第 3 稿）；复盘时间分配","2027 整卷模考 180 分钟（含作文），完全按考场流程","2027 精析 + 重写作文（第 3 稿）；复盘时间分配","每天 1 篇旧题阅读 + 作文模板默写 3 遍","翻译 5 句 + 完型错题回看；小作文模板默写 3 遍","考前一周：只看错因表 + 模板 + 每天 1 篇阅读保持手感"],"or":["一页纸方案：问题 / 用户 / 3 条规则 / 怎么验证","定义冲动消费：3 条可判定规则（阈值、时间窗、例外）","装环境 + 跑通一次 LLM 调用并解析 JSON；建 SQLite 四张表","期末周：30 分钟——把前三周文档合并成 Origin v3 一页纸","期末周：30 分钟——列出最小链路的 10 个函数名","写 rules.py（3 条规则 + 10 条单测）+ oli.py（人设 + 结构化输出 + 兜底）","写 pipeline.py：记账 → 落库 → 判定 → 调 Oli → 打印干预","修 bug + 干预日志；写 README + 5 分钟录屏","春节：只做素材整理 30 分钟 ×2","冷却期逻辑（24h）；造 200 条模拟数据压测","写 eval.py 骨架；把 pipeline 重构成可被页面调用的函数","写 3 分钟演示脚本；阶段验收：命令行 Demo 连续演示 5 分钟","Streamlit 骨架：今日 / 星球 / 复盘 三个页面","干预卡片组件 + 复盘页周统计图","星球可视化 v1（静态三状态）+ Oli 三个表情素材","干预接受度埋点 + 前测问卷设计","问卷上线 + 知情同意书 + 招募文案","全流程彩排：自己当用户走 7 天（dogfooding）","修卡点；演示版本冻结 v0.9（只修 bug 不加功能）","招募第一波：3 个群 + 找 10 个同学；确认名单","前测处理 + 开营说明会 15 分钟；内测 Day1—3","内测 Day4—6；第 1 次周问卷","内测 Day7—9；干预语料抽查 20 条","内测 Day10—12；第 2 次周问卷 + 访谈 2 人","内测 Day13—15；数据完整性检查","内测 Day16—18；发后测","内测 Day19—21；回收后测 + 关营","数据清洗（导出 CSV → 宽表）；描述统计 + 配对 t 检验","画 4 张核心图；写「结果」初稿 800 字","写「讨论」+「引言 + 相关工作」","写「方法」1500 字；全文合并标漏洞","补漏洞；找 1 位老师/学长读一遍","按意见修改；摘要 + 图表定稿","格式与引用规范；查重自查 + 润色","定稿 v1 + 一页纸摘要图","定稿 v2（终稿）；论文冻结","作品集 3 页 PDF + 复试 3 页 PPT 初稿","PPT 演练 3 遍并录屏；8/31 全部冻结","","","","","","","","","","","","","","","",""],"gates":[{"d":"2027-04-15","label":"数学基础一轮（19 单元）宽松截止"},{"d":"2027-05-15","label":"Origin：Demo 可演示"},{"d":"2027-08-31","label":"Origin：论文定稿、项目冻结"},{"d":"2027-10-31","label":"报名确认（以官方通知为准）"},{"d":"2027-12-25","label":"初试第 1 天"}]};
-const APP_VERSION = "2.4.0";
-const APP_BUILD = "2026-12-15";
+const APP_VERSION = "2.5.0";
+const APP_BUILD = "2026-12-18";
 const DEFAULT_SUBJ = [
   {k:"math", label:"数学", color:"#0a84ff"},
   {k:"en", label:"英语", color:"#34c759"},
@@ -838,6 +926,976 @@ function subjColor(k){
   const def = DEFAULT_SUBJ.find(function(x){ return x.k===k; });
   return def ? def.color : "#8e8e93";
 }
+
+/* ---------- 周计划 / 周复盘闭环（v2.5.0） ---------- */
+let RV_VIEW = "today";
+let WK_MON = currentMonKey();
+let WK_DIRTY_PLANS = {};
+let WK_DIRTY_REVIEWS = {};
+let WK_SAVE_TIMER = null;
+let WEEK_MAIN_OPEN = false;
+
+function mondayKeyOf(d){
+  const x = new Date(d);
+  const dow = (x.getDay() + 6) % 7;
+  x.setDate(x.getDate() - dow);
+  return key(x);
+}
+function currentMonKey(){ return mondayKeyOf(today()); }
+function weekShiftKey(mon, n){
+  const d = parseKey(mon);
+  d.setDate(d.getDate() + n * 7);
+  return key(d);
+}
+function weekDayKeys(mon){
+  const base = parseKey(mon);
+  const arr = [];
+  for(let i=0;i<7;i++){
+    const d = new Date(base);
+    d.setDate(base.getDate() + i);
+    arr.push(key(d));
+  }
+  return arr;
+}
+function fmtWeekHours(min){
+  if(!(min > 0)) return "0h";
+  const h = min / 60;
+  return (Math.abs(h - Math.round(h)) < 0.05 ? String(Math.round(h)) : h.toFixed(1)) + "h";
+}
+function fmtSignedInt(n){
+  const v = Math.round(Number(n) || 0);
+  return v > 0 ? ("+" + v) : String(v);
+}
+function fmtDeltaMinutes(min){
+  const v = Math.round(min);
+  if(!isFinite(v) || v === 0) return "0 分";
+  return (v > 0 ? "+" : "−") + fmtMin(Math.abs(v));
+}
+function parseMinInput(v){
+  let s = String(v == null ? "" : v).trim().toLowerCase();
+  if(!s) return null;
+  s = s.replace(/\s+/g, "").replace(/小时/g, "h").replace(/分钟/g, "m").replace(/时/g, "h").replace(/分/g, "m");
+  let total = 0, i = 0, matched = false;
+  const re = /(\d+(?:\.\d+)?)(h|m)?/g;
+  let m;
+  while((m = re.exec(s))){
+    if(m.index !== i) return NaN;
+    matched = true;
+    const n = parseFloat(m[1]);
+    if(!isFinite(n)) return NaN;
+    total += (m[2] === "h" ? n * 60 : n);
+    i = re.lastIndex;
+  }
+  if(!matched || i !== s.length) return NaN;
+  return Math.max(0, Math.round(total));
+}
+function targetMinutes(v){
+  if(v === null || v === undefined || v === "") return null;
+  const n = Number(v);
+  return isFinite(n) && n >= 0 ? n : null;
+}
+
+/* 统一任务聚合：anchorDone / todos / subjPlans（不使用废弃 DB.done） */
+function anchorDayStats(dk){
+  const o = (DB.anchorDone || {})[dk] || {};
+  const ks = Object.keys(o);
+  return {done:ks.filter(function(k){ return !!o[k]; }).length, total:ks.length};
+}
+function todoDayStats(dk){
+  const a = (DB.todos || {})[dk];
+  const arr = Array.isArray(a) ? a : [];
+  return {done:arr.filter(function(x){ return x && x.done; }).length, total:arr.length};
+}
+function subjPlanDayStats(dk){
+  let done = 0, total = 0;
+  const sp = DB.subjPlans || {};
+  Object.keys(sp).forEach(function(subj){
+    const arr = (sp[subj] || {})[dk];
+    if(Array.isArray(arr)){
+      total += arr.length;
+      done += arr.filter(function(x){ return x && x.done; }).length;
+    }
+  });
+  return {done:done, total:total};
+}
+function taskStatsForDay(dk){
+  const a = anchorDayStats(dk), b = todoDayStats(dk), c = subjPlanDayStats(dk);
+  return {done:a.done + b.done + c.done, total:a.total + b.total + c.total};
+}
+function taskStatsForWeek(monKey){
+  let done = 0, total = 0;
+  weekDayKeys(monKey).forEach(function(dk){
+    const s = taskStatsForDay(dk);
+    done += s.done; total += s.total;
+  });
+  return {done:done, total:total};
+}
+function dayHasCompletedTask(dk){ return taskStatsForDay(dk).done > 0; }
+function dayReviewHasContent(dk){
+  const r = (DB.review || {})[dk] || {};
+  return !!(String(r.show || "").trim() || String(r.stuck || "").trim() ||
+    String(r.next || "").trim() || r.minDone === true);
+}
+function dayHasActivity(dk){
+  const rv = (DB.review || {})[dk] || {};
+  return (DB.sessions || []).some(function(x){ return x.d === dk; }) ||
+    dayHasCompletedTask(dk) || dayReviewHasContent(dk) || !!rv.mood;
+}
+
+function weekSessionTotals(monKey){
+  const set = {};
+  weekDayKeys(monKey).forEach(function(d){ set[d] = 1; });
+  const bySec = {};
+  const active = {};
+  let totalSec = 0;
+  (DB.sessions || []).forEach(function(x){
+    const sec = Number(x.sec) || 0;
+    if(!set[x.d] || !(sec > 0)) return;
+    bySec[x.s] = (bySec[x.s] || 0) + sec;
+    totalSec += sec;
+    active[x.d] = 1;
+  });
+  return {bySec:bySec, totalSec:totalSec, totalMin:totalSec / 60, activeDays:Object.keys(active).length};
+}
+
+/* 数据对象 */
+function newWeekPlanObj(){
+  const at = Date.now();
+  return {
+    targets:{math:null, en:null, ec:null, or:null},
+    outcomes:[],
+    dailyMin:"",
+    originCapMin:180,
+    firstAction:"",
+    startProgress:{math:mathIdx(), econ:econIdx(), at:at},
+    updatedAt:at
+  };
+}
+function getWeekPlan(monKey){
+  const p = (DB.weekPlans || {})[monKey];
+  if(!p) return null;
+  if(!p.targets || typeof p.targets !== "object") p.targets = {};
+  ["math","en","ec","or"].forEach(function(k){ if(p.targets[k] === undefined) p.targets[k] = null; });
+  if(!Array.isArray(p.outcomes)) p.outcomes = [];
+  if(p.originCapMin === undefined || p.originCapMin === null || !isFinite(Number(p.originCapMin))) p.originCapMin = 180;
+  return p;
+}
+function ensureWeekPlan(monKey){
+  DB.weekPlans = DB.weekPlans || {};
+  if(!DB.weekPlans[monKey]){
+    DB.weekPlans[monKey] = newWeekPlanObj();
+    save();
+    journal({k:"wkPlan", m:monKey, v:DB.weekPlans[monKey]});
+  }
+  return getWeekPlan(monKey);
+}
+function ensureWeekReview(monKey){
+  DB.weekReviews = DB.weekReviews || {};
+  if(!DB.weekReviews[monKey]){
+    DB.weekReviews[monKey] = {blocker:"", keep:"", stop:"", adjust:"", originEvidence:"", ts:0};
+  }
+  const r = DB.weekReviews[monKey];
+  ["blocker","keep","stop","adjust","originEvidence"].forEach(function(k){
+    if(typeof r[k] !== "string") r[k] = (r[k] == null ? "" : String(r[k]));
+  });
+  return r;
+}
+function newOutcomeId(){
+  return "o" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+
+/* 保存调度 */
+function markPlanDirty(monKey){
+  WK_DIRTY_PLANS[monKey] = true;
+  scheduleWeekSave();
+}
+function markReviewDirty(monKey){
+  WK_DIRTY_REVIEWS[monKey] = true;
+  scheduleWeekSave();
+}
+function scheduleWeekSave(){
+  if(WK_SAVE_TIMER) clearTimeout(WK_SAVE_TIMER);
+  WK_SAVE_TIMER = setTimeout(flushWeekSaves, 450);
+}
+function persistWeekPlan(monKey){
+  const p = getWeekPlan(monKey);
+  if(!p) return false;
+  p.updatedAt = Date.now();
+  save();
+  journal({k:"wkPlan", m:monKey, v:p});
+  delete WK_DIRTY_PLANS[monKey];
+  return true;
+}
+function persistWeekReview(monKey){
+  const r = (DB.weekReviews || {})[monKey];
+  if(!r) return false;
+  r.ts = Date.now();
+  save();
+  journal({k:"wkReview", m:monKey, v:r});
+  delete WK_DIRTY_REVIEWS[monKey];
+  return true;
+}
+function flushWeekSaves(){
+  if(WK_SAVE_TIMER){ clearTimeout(WK_SAVE_TIMER); WK_SAVE_TIMER = null; }
+  let pChanged = false, rChanged = false;
+  Object.keys(WK_DIRTY_PLANS).forEach(function(m){ if(persistWeekPlan(m)) pChanged = true; });
+  Object.keys(WK_DIRTY_REVIEWS).forEach(function(m){ if(persistWeekReview(m)) rChanged = true; });
+  WK_DIRTY_PLANS = {};
+  WK_DIRTY_REVIEWS = {};
+  if(pChanged || rChanged){
+    refreshWeekStats();
+    renderWeekMain();
+  }
+  if(rChanged) updateWeekSavedText();
+}
+function saveWeekPlanNow(monKey){
+  const ok = persistWeekPlan(monKey);
+  if(ok){
+    refreshWeekStats();
+    renderWeekMain();
+  }
+  return ok;
+}
+function saveWeekReviewNow(monKey){
+  const ok = persistWeekReview(monKey);
+  if(ok){
+    refreshWeekStats();
+    updateWeekSavedText();
+  }
+  return ok;
+}
+function updateWeekSavedText(){
+  const el = document.getElementById("wkSaved");
+  if(!el) return;
+  const r = (DB.weekReviews || {})[WK_MON] || {};
+  el.textContent = r.ts ? ("已自动保存 · " + new Date(r.ts).toLocaleTimeString()) : "输入自动保存";
+}
+function refreshWeekStats(){
+  const el = document.getElementById("wkStats");
+  if(el) renderWeekStats(el, WK_MON);
+}
+function refreshWeekViewIfVisible(){
+  if(ACTIVE_TAB === "review" && RV_VIEW === "week"){
+    const y = (typeof window.scrollY === "number") ? window.scrollY : 0;
+    renderWeekView();
+    if(window.scrollTo) window.scrollTo(0, y);
+  }
+}
+
+/* 复盘页：今日 / 本周 */
+function setReviewView(view){
+  flushDailyReview();
+  flushWeekSaves();
+  RV_VIEW = (view === "week") ? "week" : "today";
+  document.querySelectorAll("#reviewTabs button").forEach(function(b){
+    const on = b.dataset.rv === RV_VIEW;
+    b.classList[on ? "add" : "remove"]("on");
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  const td = document.getElementById("reviewToday");
+  const tw = document.getElementById("reviewWeek");
+  if(td) td.hidden = (RV_VIEW !== "today");
+  if(tw) tw.hidden = (RV_VIEW !== "week");
+  if(RV_VIEW === "week"){
+    if(!WK_MON) WK_MON = currentMonKey();
+    renderWeekView();
+  } else {
+    loadReview();
+    renderHist();
+    DIRTY.review = false;
+  }
+}
+function navWeek(delta){
+  flushWeekSaves();
+  WK_MON = weekShiftKey(WK_MON, delta);
+  renderWeekView();
+}
+function goCurrentWeek(){
+  flushWeekSaves();
+  WK_MON = currentMonKey();
+  renderWeekView();
+}
+function bindReviewTabs(){
+  document.querySelectorAll("#reviewTabs button").forEach(function(b){
+    b.onclick = function(){
+      if(RV_VIEW === b.dataset.rv) return;
+      setReviewView(b.dataset.rv);
+    };
+  });
+}
+function currentWeekDailyMin(){
+  const p = getWeekPlan(currentMonKey());
+  return (p && typeof p.dailyMin === "string") ? p.dailyMin.trim() : "";
+}
+function flushDailyReview(){
+  if(!rvTimer) return false;
+  clearTimeout(rvTimer);
+  rvTimer = null;
+  const r = DB.review[rvKey()] = DB.review[rvKey()] || {};
+  const showEl = document.getElementById("rvShow");
+  const stuckEl = document.getElementById("rvStuck");
+  const nextEl = document.getElementById("rvNext");
+  const minEl = document.getElementById("rvMinDone");
+  if(showEl) r.show = showEl.value;
+  if(stuckEl) r.stuck = stuckEl.value;
+  if(nextEl) r.next = nextEl.value;
+  if(minEl) r.minDone = !!minEl.checked;
+  r.ts = Date.now();
+  save();
+  journal({k:"rv", d:rvKey(), show:r.show, stuck:r.stuck, next:r.next,
+    mood:r.mood, minDone:!!r.minDone, ts:r.ts});
+  const savedEl = document.getElementById("rvSaved");
+  if(savedEl) savedEl.textContent = "已自动保存 · " + new Date(r.ts).toLocaleTimeString();
+  DIRTY.review = true;
+  return true;
+}
+function refreshReviewMinLabel(){
+  const label = currentWeekDailyMin() || "今日最小量已完成";
+  const lbl = document.getElementById("rvMinLabel");
+  if(lbl) lbl.textContent = label;
+  const cb = document.getElementById("rvMinDone");
+  if(cb){
+    cb.setAttribute("aria-label", label);
+    cb.checked = !!((DB.review || {})[rvKey()] || {}).minDone;
+  }
+}
+
+/* 周视图数据辅助 */
+function nextGateInfo(){
+  const t = today();
+  const list = (DATA.gates || []).filter(function(g){ return g && g.d; }).map(function(g){
+    return {d:g.d, label:g.label || "", dt:parseKey(g.d)};
+  }).filter(function(g){
+    return !isNaN(g.dt.getTime()) && g.dt.getTime() >= t.getTime();
+  }).sort(function(a,b){ return a.dt - b.dt; });
+  return list[0] || null;
+}
+function originBeforeExam(){
+  const exam = parseKey(DATA.exam).getTime();
+  const dates = [];
+  (DATA.gates || []).forEach(function(g){
+    if(g && g.d && /origin/i.test(String(g.label || ""))) dates.push(g.d);
+  });
+  ["short","mid","long"].forEach(function(f){
+    const g = goalObj("or", f);
+    if(g && g.d) dates.push(g.d);
+  });
+  return dates.some(function(d){
+    const t = parseKey(d).getTime();
+    return !isNaN(t) && t < exam;
+  });
+}
+function suggestedBlocker(monKey){
+  let last = "";
+  weekDayKeys(monKey).forEach(function(d){
+    const r = (DB.review || {})[d];
+    const t = (r && typeof r.stuck === "string") ? r.stuck.trim() : "";
+    if(t) last = t;
+  });
+  return last;
+}
+function mkWkEl(tag, cls, text){
+  const e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(text !== undefined) e.textContent = text;
+  return e;
+}
+function weekPlanTitle(monKey){
+  return monKey === currentMonKey() ? "本周计划" : "周计划";
+}
+
+/* 周视图：顶部信息 */
+function buildWeekHeader(monKey){
+  const keys = weekDayKeys(monKey);
+  const card = mkWkEl("div", "card weekhead");
+  const bar = mkWkEl("div", "weekbar");
+
+  const prev = mkWkEl("button", "weeknav-btn", "上一周");
+  prev.type = "button"; prev.setAttribute("aria-label", "上一周");
+  prev.onclick = function(){ navWeek(-1); };
+
+  const cur = mkWkEl("button", "weeknav-btn", "本周");
+  cur.type = "button"; cur.setAttribute("aria-label", "回到本周");
+  cur.onclick = goCurrentWeek;
+
+  const next = mkWkEl("button", "weeknav-btn", "下一周");
+  next.type = "button"; next.setAttribute("aria-label", "下一周");
+  next.onclick = function(){ navWeek(1); };
+
+  bar.appendChild(prev); bar.appendChild(cur); bar.appendChild(next);
+  card.appendChild(bar);
+  card.appendChild(mkWkEl("div", "weekrange", keys[0] + " — " + keys[6]));
+
+  const meta = mkWkEl("div", "weekmeta");
+  meta.appendChild(mkWkEl("span", "", "第 " + weekNo(parseKey(monKey)) + " 周"));
+  const dist = daysBetween(today(), parseKey(DATA.exam));
+  meta.appendChild(mkWkEl("span", "", isNaN(dist) ? "距初试 —" :
+    (dist >= 0 ? ("距初试 " + dist + " 天") : ("初试已过 " + (-dist) + " 天"))));
+  card.appendChild(meta);
+
+  const gate = nextGateInfo();
+  if(gate){
+    const gd = daysBetween(today(), gate.dt);
+    card.appendChild(mkWkEl("div", "weekmeta",
+      "下一关：" + gate.label + " · " + gate.d + "（" + (gd === 0 ? "今天" : "还有 " + gd + " 天") + "）"));
+  } else {
+    card.appendChild(mkWkEl("div", "weekmeta", "下一关：—"));
+  }
+  if(originBeforeExam()){
+    card.appendChild(mkWkEl("div", "originwarn", "Origin 有目标日期早于初试，注意不要侵占初试时间。"));
+  }
+  return card;
+}
+
+function buildWeekPlanEmpty(monKey){
+  const card = mkWkEl("div", "card wkempty");
+  const isCur = monKey === currentMonKey();
+  const title = mkWkEl("div", "wktitle");
+  title.appendChild(mkWkEl("b", "", isCur ? "本周计划" : "周计划"));
+  card.appendChild(title);
+  card.appendChild(mkWkEl("div", "wkhint", "先写下三件可验证的硬产出，再决定各科目标。"));
+  const btn = mkWkEl("button", "btn primary", isCur ? "生成本周计划" : "生成周计划");
+  btn.type = "button";
+  btn.onclick = function(){
+    flushWeekSaves();
+    ensureWeekPlan(monKey);
+    renderWeekView();
+    renderWeekMain();
+    toast("已生成" + (monKey === currentMonKey() ? "本周" : "该周") + "计划");
+  };
+  card.appendChild(btn);
+  return card;
+}
+function buildWeekNote(text){
+  const card = mkWkEl("div", "card wkempty");
+  card.appendChild(mkWkEl("div", "wkhint", text));
+  return card;
+}
+function buildWeekPlanCard(monKey, opts){
+  opts = opts || {};
+  const editable = opts.editable !== false;
+  const plan = getWeekPlan(monKey);
+  const virtual = {targets:{math:null,en:null,ec:null,or:null}, outcomes:[], dailyMin:"", originCapMin:180, firstAction:"", startProgress:null};
+  const p = plan || virtual;
+  const card = mkWkEl("div", "card wkcard wkplan");
+  const top = mkWkEl("div", "wktitle");
+  top.appendChild(mkWkEl("b", "", opts.title || weekPlanTitle(monKey)));
+  top.appendChild(mkWkEl("span", "wktag", (p.outcomes || []).length + " / 3 硬产出"));
+  card.appendChild(top);
+  if(plan && plan.startProgress && typeof plan.startProgress.math === "number" && typeof plan.startProgress.econ === "number"){
+    card.appendChild(mkWkEl("div", "wkhint", "进度增量自本计划创建时开始计算。"));
+  } else if(plan){
+    card.appendChild(mkWkEl("div", "wkhint", "缺少进度起点，数学/经济增量将显示为 —。"));
+  }
+  card.appendChild(mkWkEl("div", "wklabel", "三件硬产出（可验证的结果，不是活动）"));
+  const outList = mkWkEl("div", "wkoutlist");
+  (p.outcomes || []).forEach(function(o){
+    outList.appendChild(buildOutcomeRow(monKey, o, {checkable:editable, deletable:editable}));
+  });
+  card.appendChild(outList);
+  if(editable){
+    if((p.outcomes || []).length < 3){
+      const addRow = mkWkEl("div", "waddrow");
+      const inp = mkWkEl("input", "minp");
+      inp.type = "text";
+      inp.placeholder = "数学：第5章+1000题40题 / 英语：真题阅读4篇 / Origin：可演示demo";
+      inp.setAttribute("aria-label", "新硬产出");
+      const btn = mkWkEl("button", "btn sm wkbtn", "添加");
+      btn.type = "button"; btn.setAttribute("aria-label", "添加硬产出");
+      const add = function(){
+        const v = inp.value.trim();
+        if(!v) return;
+        flushWeekSaves();
+        const pl = ensureWeekPlan(monKey);
+        if((pl.outcomes || []).length >= 3){ toast("硬产出最多 3 条"); return; }
+        pl.outcomes.push({id:newOutcomeId(), t:v, done:false});
+        saveWeekPlanNow(monKey);
+        refreshWeekViewIfVisible();
+      };
+      btn.onclick = add;
+      inp.onkeydown = function(e){ if(e.key === "Enter"){ e.preventDefault(); add(); } };
+      addRow.appendChild(inp); addRow.appendChild(btn);
+      card.appendChild(addRow);
+    } else {
+      card.appendChild(mkWkEl("div", "wkhint", "已满 3 条硬产出。"));
+    }
+  }
+
+  const prev = weekSessionTotals(weekShiftKey(monKey, -1));
+  card.appendChild(mkWkEl("div", "wklabel", "各科目标时长（分钟或小时，可留空）"));
+  const grid = mkWkEl("div", "wkfieldgrid");
+  ["math","en","ec","or"].forEach(function(k){
+    const field = mkWkEl("div", "wkfield");
+    field.appendChild(mkWkEl("label", "", subjLabel(k) + " 目标"));
+    const inp = mkWkEl("input", "minp");
+    inp.type = "text";
+    inp.setAttribute("inputmode", "decimal");
+    inp.placeholder = "如 90 或 1.5h";
+    inp.setAttribute("aria-label", subjLabel(k) + "每周目标时长，可填分钟或小时");
+    const stored = targetMinutes(p.targets ? p.targets[k] : null);
+    inp.value = stored === null ? "" : String(stored);
+    const prevSec = prev.bySec[k] || 0;
+    const hint = mkWkEl("div", "wkhint", prevSec > 0
+      ? ("上周实际 " + fmtWeekHours(prevSec / 60) + "，仅供参考；目标由你决定。") : "");
+    if(!(prevSec > 0)) hint.hidden = true;
+    else hint.hidden = inp.value.trim() !== "";
+    if(editable){
+      inp.oninput = function(){
+        const v = parseMinInput(inp.value);
+        if(Number.isNaN(v)) return;
+        const pl = ensureWeekPlan(monKey);
+        if(!pl.targets) pl.targets = {};
+        pl.targets[k] = v;
+        markPlanDirty(monKey);
+        if(prevSec > 0) hint.hidden = inp.value.trim() !== "";
+      };
+      inp.onblur = function(){
+        if(Number.isNaN(parseMinInput(inp.value))){
+          const pl = getWeekPlan(monKey);
+          const cur = (pl && pl.targets) ? targetMinutes(pl.targets[k]) : null;
+          inp.value = cur === null ? "" : String(cur);
+          if(prevSec > 0) hint.hidden = inp.value.trim() !== "";
+        }
+      };
+    } else {
+      inp.disabled = true;
+    }
+    field.appendChild(inp); field.appendChild(hint);
+    grid.appendChild(field);
+  });
+  card.appendChild(grid);
+
+  const capField = mkWkEl("div", "wkfield");
+  capField.appendChild(mkWkEl("label", "", "Origin 每周上限（分钟）"));
+  const capInp = mkWkEl("input", "minp");
+  capInp.type = "number"; capInp.min = "0"; capInp.step = "10";
+  capInp.setAttribute("aria-label", "Origin 每周时间上限，单位分钟");
+  capInp.value = String(p.originCapMin == null ? 180 : p.originCapMin);
+  if(editable){
+    capInp.oninput = function(){
+      const n = parseFloat(capInp.value);
+      if(!isFinite(n) || n < 0) return;
+      const pl = ensureWeekPlan(monKey);
+      pl.originCapMin = Math.round(n);
+      markPlanDirty(monKey);
+    };
+    capInp.onblur = function(){
+      const n = parseFloat(capInp.value);
+      if(!isFinite(n) || n < 0){
+        const pl = ensureWeekPlan(monKey);
+        pl.originCapMin = 180;
+        capInp.value = "180";
+        markPlanDirty(monKey);
+      }
+    };
+  } else {
+    capInp.disabled = true;
+  }
+  capField.appendChild(capInp);
+  card.appendChild(capField);
+
+  const dailyField = mkWkEl("div", "wkfield");
+  dailyField.appendChild(mkWkEl("label", "", "每日最小量"));
+  const dailyInp = mkWkEl("input", "minp");
+  dailyInp.type = "text";
+  dailyInp.placeholder = "如：英语：阅读 1 篇 + 词库 1 组";
+  dailyInp.setAttribute("aria-label", "每日最小量");
+  dailyInp.value = typeof p.dailyMin === "string" ? p.dailyMin : "";
+  if(editable){
+    dailyInp.oninput = function(){
+      const pl = ensureWeekPlan(monKey);
+      pl.dailyMin = dailyInp.value;
+      markPlanDirty(monKey);
+    };
+  } else {
+    dailyInp.disabled = true;
+  }
+  dailyField.appendChild(dailyInp);
+  card.appendChild(dailyField);
+
+  const firstField = mkWkEl("div", "wkfield");
+  firstField.appendChild(mkWkEl("label", "", "周一第一件事"));
+  const firstInp = mkWkEl("input", "minp");
+  firstInp.type = "text";
+  firstInp.placeholder = "下周一起床后不看手机就做的那件事";
+  firstInp.setAttribute("aria-label", "周一第一件事");
+  firstInp.value = typeof p.firstAction === "string" ? p.firstAction : "";
+  if(editable){
+    firstInp.oninput = function(){
+      const pl = ensureWeekPlan(monKey);
+      pl.firstAction = firstInp.value;
+      markPlanDirty(monKey);
+    };
+  } else {
+    firstInp.disabled = true;
+  }
+  firstField.appendChild(firstInp);
+  card.appendChild(firstField);
+
+  return card;
+}
+
+function buildOutcomeRow(monKey, o, opts){
+  opts = opts || {};
+  const row = mkWkEl("div", "woutcome" + (o.done ? " done" : ""));
+  if(o.dropped) row.classList.add("dropped");
+  if(o.carried) row.classList.add("carried");
+  const check = mkWkEl("button", "wcheck" + (o.done ? " on" : ""), "✓");
+  check.type = "button";
+  check.setAttribute("aria-label", o.done ? "标记为未完成" : "标记为完成");
+  check.setAttribute("aria-pressed", o.done ? "true" : "false");
+  if(opts.checkable !== false){
+    check.onclick = function(){ toggleOutcomeDone(monKey, o.id); };
+  } else {
+    check.disabled = true;
+  }
+  row.appendChild(check);
+  row.appendChild(mkWkEl("span", "wotext", o.t || ""));
+  if(o.dropped) row.appendChild(mkWkEl("span", "wtag", "已放弃"));
+  else if(o.carried) row.appendChild(mkWkEl("span", "wtag", "已顺延"));
+  if(opts.deletable !== false){
+    const del = mkWkEl("button", "wdel", "×");
+    del.type = "button";
+    del.setAttribute("aria-label", "删除硬产出：" + (o.t || ""));
+    del.onclick = function(){ removeOutcome(monKey, o.id); };
+    row.appendChild(del);
+  }
+  return row;
+}
+function toggleOutcomeDone(monKey, id){
+  flushWeekSaves();
+  const p = getWeekPlan(monKey);
+  if(!p) return;
+  const o = (p.outcomes || []).filter(function(x){ return x.id === id; })[0];
+  if(!o) return;
+  o.done = !o.done;
+  saveWeekPlanNow(monKey);
+  refreshWeekViewIfVisible();
+}
+function removeOutcome(monKey, id){
+  flushWeekSaves();
+  const p = getWeekPlan(monKey);
+  if(!p) return;
+  p.outcomes = (p.outcomes || []).filter(function(x){ return x.id !== id; });
+  saveWeekPlanNow(monKey);
+  refreshWeekViewIfVisible();
+}
+
+/* 周视图：三轴自动读数 */
+function buildWeekReviewCard(monKey){
+  const card = mkWkEl("div", "card wkcard wkreview");
+  const top = mkWkEl("div", "wktitle");
+  top.appendChild(mkWkEl("b", "", "本周复盘"));
+  top.appendChild(mkWkEl("span", "wktag", "只做决定"));
+  card.appendChild(top);
+  card.appendChild(mkWkEl("div", "wkhint", "只写决定，不写作文；留空也可以。"));
+
+  const wr = (DB.weekReviews || {})[monKey] || {};
+  const suggestion = suggestedBlocker(monKey);
+  const fields = [
+    ["blocker", "本周最大卡点", "一句具体的话；没有就留空", 2],
+    ["originEvidence", "Origin 本周证据（代码 / 数据 / demo / 访谈 / 论文片段）", "一行；没有就留空", 0],
+    ["keep", "有效的做法，保留", "", 1],
+    ["stop", "下周停止做什么", "", 1],
+    ["adjust", "下周只改哪一个主要问题", "", 1]
+  ];
+  fields.forEach(function(f){
+    const k = f[0], label = f[1], ph = f[2], rows = f[3];
+    const field = mkWkEl("div", "wkfield");
+    field.appendChild(mkWkEl("label", "", label));
+    let el;
+    if(rows && rows > 1){
+      el = mkWkEl("textarea", "minp");
+      el.rows = rows;
+    } else {
+      el = mkWkEl("input", "minp");
+      el.type = "text";
+    }
+    el.setAttribute("aria-label", label);
+    el.placeholder = ph;
+    let val = (typeof wr[k] === "string") ? wr[k] : "";
+    if(k === "blocker" && !val && suggestion) val = suggestion;
+    el.value = val;
+    el.oninput = function(){
+      const r = ensureWeekReview(monKey);
+      r[k] = el.value;
+      markReviewDirty(monKey);
+    };
+    field.appendChild(el);
+    if(k === "blocker" && !wr.blocker && suggestion){
+      field.appendChild(mkWkEl("div", "wkhint", "已从本周日复盘的卡点里提取建议，可直接改写。"));
+    }
+    card.appendChild(field);
+  });
+  const saved = mkWkEl("div", "saved", "");
+  saved.id = "wkSaved";
+  card.appendChild(saved);
+  return card;
+}
+
+function renderWeekStats(box, monKey){
+  if(!box) return;
+  const cur = weekSessionTotals(monKey);
+  const prev = weekSessionTotals(weekShiftKey(monKey, -1));
+  const plan = getWeekPlan(monKey);
+  const outcomes = (plan && plan.outcomes) ? plan.outcomes : [];
+  const outcomesDone = outcomes.filter(function(o){ return o.done; }).length;
+  const days = weekDayKeys(monKey);
+  const reviewDays = days.filter(function(d){ return dayReviewHasContent(d); }).length;
+  const minDays = days.filter(function(d){
+    const r = (DB.review || {})[d];
+    return r && r.minDone === true;
+  }).length;
+  const tasks = taskStatsForWeek(monKey);
+  const wr = (DB.weekReviews || {})[monKey] || {};
+  const originEvidence = (typeof wr.originEvidence === "string") ? wr.originEvidence.trim() : "";
+
+  const line = function(label, value){
+    return '<div class="statline"><span>' + esc(label) + '</span><b>' + esc(String(value)) + '</b></div>';
+  };
+  const hasCur = cur.totalSec > 0;
+  const hasPrev = prev.totalSec > 0;
+  const totalCur = hasCur ? fmtMin(cur.totalSec / 60) : "—";
+  const totalPrev = hasPrev ? fmtMin(prev.totalSec / 60) : "—";
+  const delta = (hasCur || hasPrev) ? fmtDeltaMinutes((cur.totalSec - prev.totalSec) / 60) : "—";
+  const activeDays = cur.activeDays + " 天";
+
+  let invest = line("本周总时长", totalCur) +
+    line("上周总时长", totalPrev) +
+    line("变化量", delta) +
+    line("有记录天数", activeDays);
+  const st = plan && plan.targets ? plan.targets : {};
+  ["math","en","ec","or"].forEach(function(k){
+    const actualSec = cur.bySec[k] || 0;
+    const actual = actualSec > 0 ? fmtMin(actualSec / 60) : "—";
+    const tv = targetMinutes(st[k]);
+    if(k === "or"){
+      const cap = plan ? targetMinutes(plan.originCapMin) : 180;
+      const capV = cap === null ? 180 : cap;
+      let val = actual + " / 上限 " + fmtMin(capV);
+      if(actualSec > capV * 60) val += " · 超上限";
+      val += tv === null ? " · 目标未设" : (" · 目标 " + fmtMin(tv));
+      invest += line(subjLabel(k), val);
+    } else {
+      invest += line(subjLabel(k), tv === null ? (actual + " · 未设目标") : (actual + " / 目标 " + fmtMin(tv)));
+    }
+  });
+
+  const outTotal = outcomes.length;
+  const outVal = outTotal > 0 ? (outcomesDone + " / " + outTotal) : "—";
+  const start = plan && plan.startProgress;
+  const curM = mathIdx(), totalM = DATA.mathUnits.length;
+  const curE = econIdx(), totalE = econList().length;
+  const mathDelta = (start && typeof start.math === "number") ? (curM - start.math) : null;
+  const econDelta = (start && typeof start.econ === "number") ? (curE - start.econ) : null;
+  const mathVal = (mathDelta === null ? "" : (fmtSignedInt(mathDelta) + " 单元 · ")) +
+    ("当前 " + curM + " / " + totalM + " 单元" + (start ? "（自本周计划创建起）" : ""));
+  const econVal = (econDelta === null ? "" : (fmtSignedInt(econDelta) + " 单元 · ")) +
+    ("当前 " + curE + " / " + totalE + " 单元" + (start ? "（自本周计划创建起）" : ""));
+  let produce = line("硬产出", outVal) +
+    line("数学进度", mathVal) +
+    line("经济进度", econVal) +
+    line("Origin 本周证据", originEvidence || "未填写");
+
+  const taskVal = tasks.total > 0 ? (tasks.done + " / " + tasks.total + "（" + Math.round(tasks.done / tasks.total * 100) + "%）") : "—";
+  let rhythm = line("日复盘天数", reviewDays + " 天") +
+    line("每日最小量完成天数", minDays + " 天") +
+    line("任务完成率（辅助）", taskVal);
+
+  box.innerHTML =
+    '<div class="wkh3">投入</div>' + invest +
+    '<div class="wkh3">产出</div>' + produce +
+    '<div class="wkh3">节奏</div>' + rhythm +
+    '<div class="wkhint" style="margin-top:8px">以上为自动读数，不需要手填。</div>';
+}
+
+function buildNextWeekCard(monKey){
+  const wrap = mkWkEl("div", "wknextwrap");
+  const nextMon = weekShiftKey(monKey, 1);
+  const curPlan = getWeekPlan(monKey);
+  const unresolved = (curPlan && curPlan.outcomes ? curPlan.outcomes : []).filter(function(o){
+    return !o.done && !o.carried && !o.dropped;
+  });
+  if(unresolved.length){
+    const card = mkWkEl("div", "card wkunfinished");
+    const title = mkWkEl("div", "wktitle");
+    title.appendChild(mkWkEl("b", "", "本周未完成的硬产出"));
+    title.appendChild(mkWkEl("span", "wktag", "逐条决定"));
+    card.appendChild(title);
+    card.appendChild(mkWkEl("div", "wkhint", "顺延 / 改写后顺延 / 放弃；不会自动滚入下周。"));
+    unresolved.forEach(function(o){
+      const row = mkWkEl("div", "wcarry");
+      row.appendChild(mkWkEl("div", "wotext", o.t || ""));
+      const btns = mkWkEl("div", "wcarrybtns");
+      const b1 = mkWkEl("button", "btn sm wkbtn", "顺延到下周");
+      b1.type = "button"; b1.setAttribute("aria-label", "顺延到下周：" + (o.t || ""));
+      b1.onclick = function(){ deferOutcome(monKey, o, undefined); };
+      const b2 = mkWkEl("button", "btn sm wkbtn", "改写后顺延");
+      b2.type = "button"; b2.setAttribute("aria-label", "改写后顺延：" + (o.t || ""));
+      b2.onclick = function(){
+        if(!nextPlanHasRoom(monKey)){ toast("下周已有 3 条硬产出，请先移除或替换"); return; }
+        askText("下周计划", "改写后顺延", o.t || "", "改写后的硬产出", function(v){
+          const nm = String(v || "").trim();
+          if(!nm) return;
+          deferOutcome(monKey, o, nm);
+        });
+      };
+      const b3 = mkWkEl("button", "btn sm ghost wkbtn", "放弃");
+      b3.type = "button"; b3.setAttribute("aria-label", "放弃：" + (o.t || ""));
+      b3.onclick = function(){
+        flushWeekSaves();
+        o.dropped = true;
+        saveWeekPlanNow(monKey);
+        refreshWeekViewIfVisible();
+      };
+      btns.appendChild(b1); btns.appendChild(b2); btns.appendChild(b3);
+      row.appendChild(btns);
+      card.appendChild(row);
+    });
+    wrap.appendChild(card);
+  }
+  const nextPlan = getWeekPlan(nextMon);
+  if(nextPlan && (nextPlan.outcomes || []).length >= 3){
+    wrap.appendChild(mkWkEl("div", "wkhint", "下周已有 3 条硬产出；要顺延请先移除或替换。"));
+  }
+  wrap.appendChild(buildWeekPlanCard(nextMon, {editable:true, title:"下周计划"}));
+  return wrap;
+}
+function nextPlanHasRoom(monKey){
+  const p = getWeekPlan(weekShiftKey(monKey, 1));
+  return !p || (p.outcomes || []).length < 3;
+}
+function deferOutcome(monKey, outcome, newText){
+  flushWeekSaves();
+  const nextMon = weekShiftKey(monKey, 1);
+  const next = ensureWeekPlan(nextMon);
+  if((next.outcomes || []).length >= 3){ toast("下周已有 3 条硬产出，请先移除或替换"); return false; }
+  const txt = (newText === undefined ? outcome.t : String(newText)).trim();
+  if(!txt) return false;
+  next.outcomes.push({id:newOutcomeId(), t:txt, done:false});
+  saveWeekPlanNow(nextMon);
+  outcome.carried = true;
+  saveWeekPlanNow(monKey);
+  refreshWeekViewIfVisible();
+  return true;
+}
+
+function renderWeekView(){
+  const box = document.getElementById("reviewWeek");
+  if(!box) return;
+  if(!WK_MON) WK_MON = currentMonKey();
+  flushWeekSaves();
+  box.innerHTML = "";
+  box.appendChild(buildWeekHeader(WK_MON));
+
+  const isPast = WK_MON < currentMonKey();
+  const plan = getWeekPlan(WK_MON);
+  if(plan){
+    box.appendChild(buildWeekPlanCard(WK_MON, {editable:!isPast, title:weekPlanTitle(WK_MON)}));
+  } else if(isPast){
+    box.appendChild(buildWeekNote("这一周没有留下周计划。"));
+  } else {
+    box.appendChild(buildWeekPlanEmpty(WK_MON));
+  }
+
+  const stats = mkWkEl("div", "card wkstats");
+  stats.id = "wkStats";
+  box.appendChild(stats);
+  renderWeekStats(stats, WK_MON);
+
+  if(WK_MON <= currentMonKey()){
+    box.appendChild(buildWeekReviewCard(WK_MON));
+  } else {
+    box.appendChild(buildWeekNote("这周还没到，先写下周计划。"));
+  }
+  if(WK_MON === currentMonKey()){
+    box.appendChild(buildNextWeekCard(WK_MON));
+  }
+  updateWeekSavedText();
+}
+
+/* 今日页：本周主线 */
+function renderWeekMain(){
+  const box = document.getElementById("weekMain");
+  if(!box) return;
+  const mon = currentMonKey();
+  const plan = getWeekPlan(mon);
+  const outcomes = (plan && plan.outcomes) ? plan.outcomes : [];
+  const firstAction = (plan && typeof plan.firstAction === "string") ? plan.firstAction.trim() : "";
+  if(!plan || (!outcomes.length && !firstAction)){
+    box.hidden = true; box.innerHTML = "";
+    return;
+  }
+  box.hidden = false; box.innerHTML = "";
+  const done = outcomes.filter(function(o){ return o.done; }).length;
+  const head = mkWkEl("div", "wm-head");
+  head.appendChild(mkWkEl("b", "wm-title", "本周主线"));
+  head.appendChild(mkWkEl("span", "wm-count", outcomes.length ? (done + " / " + outcomes.length) : "—"));
+  box.appendChild(head);
+  if(firstAction) box.appendChild(mkWkEl("div", "wm-action", "周一第一件事：" + firstAction));
+  if(outcomes.length){
+    const unresolved = outcomes.filter(function(o){ return !o.done && !o.dropped && !o.carried; });
+    const list = mkWkEl("div", "wm-list");
+    if(WEEK_MAIN_OPEN){
+      outcomes.forEach(function(o){ list.appendChild(buildOutcomeRow(mon, o, {checkable:true, deletable:false})); });
+    } else if(unresolved.length){
+      list.appendChild(buildOutcomeRow(mon, unresolved[0], {checkable:true, deletable:false}));
+    } else if(done === outcomes.length){
+      list.appendChild(mkWkEl("div", "wkhint", "本周硬产出已全部完成。"));
+    } else {
+      list.appendChild(mkWkEl("div", "wkhint", "本周没有待处理的硬产出。"));
+    }
+    box.appendChild(list);
+    if(outcomes.length > 1 || !unresolved.length){
+      const exp = mkWkEl("button", "wkexpand", WEEK_MAIN_OPEN ? "收起" : "展开全部");
+      exp.type = "button";
+      exp.setAttribute("aria-expanded", WEEK_MAIN_OPEN ? "true" : "false");
+      exp.onclick = function(){ WEEK_MAIN_OPEN = !WEEK_MAIN_OPEN; renderWeekMain(); };
+      box.appendChild(exp);
+    }
+  }
+}
+
+/* 今日页：昨天留下的明天第一件事 */
+function renderYesterdayNextCard(){
+  const card = document.getElementById("yNextCard");
+  if(!card) return;
+  const now = today();
+  const yd = new Date(now);
+  yd.setDate(now.getDate() - 1);
+  const txt = String(((DB.review || {})[key(yd)] || {}).next || "").trim();
+  const tk = key(now);
+  const todos = (DB.todos || {})[tk];
+  const dup = Array.isArray(todos) && todos.some(function(x){ return String(x && x.t || "").trim() === txt; });
+  if(!txt || dup){ card.hidden = true; return; }
+  const txtEl = document.getElementById("yNextText");
+  if(txtEl) txtEl.textContent = txt;
+  const startBtn = document.getElementById("yNextStart");
+  if(startBtn){
+    startBtn.textContent = "开始专注（" + subjLabel(cur) + "）";
+    startBtn.setAttribute("aria-label", "按当前学科 " + subjLabel(cur) + " 开始专注");
+  }
+  card.hidden = false;
+}
+function addYesterdayNextToTodos(){
+  const now = today();
+  const yd = new Date(now);
+  yd.setDate(now.getDate() - 1);
+  const txt = String(((DB.review || {})[key(yd)] || {}).next || "").trim();
+  if(!txt) return;
+  const tk = key(now);
+  DB.todos = DB.todos || {};
+  if(!Array.isArray(DB.todos[tk])) DB.todos[tk] = [];
+  if(!DB.todos[tk].some(function(x){ return String(x && x.t || "").trim() === txt; })){
+    DB.todos[tk].push({t:txt, done:false});
+    save();
+    journal({k:"todos", d:tk, v:DB.todos[tk]});
+    toast("已加入今日待办");
+  }
+  renderYesterdayNextCard();
+}
+
+window.addEventListener("pagehide", function(){ flushDailyReview(); flushWeekSaves(); });
 
 /* ---------- 训练 / 护肤 / 补剂 ---------- */
 const GYM = {
@@ -968,6 +2026,8 @@ function normDB(o){
     done: o.done || {},
     review: o.review || {},
     subjReviews: o.subjReviews || {},
+    weekPlans: o.weekPlans || {},
+    weekReviews: o.weekReviews || {},
     gym: o.gym || {},
     gymName: o.gymName || {},
     skin: o.skin || {},
@@ -996,8 +2056,12 @@ let DB = load();
 
 function snapshotOnOpen(){
   const has = (DB.sessions && DB.sessions.length) ||
-              Object.keys(DB.done||{}).length ||
+              Object.keys(DB.todos||{}).length ||
+              Object.keys(DB.anchorDone||{}).length ||
+              Object.keys(DB.subjPlans||{}).some(function(s){ return Object.keys(DB.subjPlans[s]||{}).length; }) ||
               Object.keys(DB.review||{}).length ||
+              Object.keys(DB.weekPlans||{}).length ||
+              Object.keys(DB.weekReviews||{}).length ||
               Object.keys(DB.gym||{}).length;
   if(!has) return;
   try{ localStorage.setItem("ky_prev", JSON.stringify({db:DB, at:Date.now()})); }catch(e){}
@@ -1155,6 +2219,7 @@ function applyEvents(events){
       const r = db.review[ev.d] = db.review[ev.d] || {};
       ["show","stuck","next"].forEach(function(k){ if(ev[k] !== undefined) r[k] = ev[k]; });
       if(ev.mood !== undefined) r.mood = ev.mood;
+      if(ev.minDone !== undefined) r.minDone = !!ev.minDone;
       r.ts = ev.ts;
     }
     else if(ev.k === "srv"){
@@ -1163,6 +2228,14 @@ function applyEvents(events){
       ["show","stuck"].forEach(function(k){ if(ev[k] !== undefined) r[k] = ev[k]; });
       if(ev.mood !== undefined) r.mood = ev.mood;
       r.ts = ev.ts;
+    }
+    else if(ev.k === "wkPlan"){
+      if(!ev.m || !ev.v) return;
+      db.weekPlans[ev.m] = ev.v;
+    }
+    else if(ev.k === "wkReview"){
+      if(!ev.m || !ev.v) return;
+      db.weekReviews[ev.m] = ev.v;
     }
   });
   return db;
@@ -1201,6 +2274,20 @@ function mergeDB(a, b){
       });
     });
   });
+  const weekPlans = {};
+  [a.weekPlans||{}, b.weekPlans||{}].forEach(function(src){
+    Object.keys(src).forEach(function(m){
+      const old = weekPlans[m], neu = src[m];
+      weekPlans[m] = (!old || (neu.updatedAt||0) >= (old.updatedAt||0)) ? neu : old;
+    });
+  });
+  const weekReviews = {};
+  [a.weekReviews||{}, b.weekReviews||{}].forEach(function(src){
+    Object.keys(src).forEach(function(m){
+      const old = weekReviews[m], neu = src[m];
+      weekReviews[m] = (!old || (neu.ts||0) >= (old.ts||0)) ? neu : old;
+    });
+  });
   const pick = function(keyA, keyB, fileWins){
     const out = {};
     const first = fileWins ? keyA : keyB, second = fileWins ? keyB : keyA;
@@ -1228,6 +2315,7 @@ function mergeDB(a, b){
   });
   const todos = Object.assign({}, a.todos||{}, b.todos||{});
   return {sessions:sessions, done:done, review:review, subjReviews:subjReviews,
+          weekPlans:weekPlans, weekReviews:weekReviews,
           gym:pick(b.gym, a.gym, true), gymName:pick(b.gymName, a.gymName, true),
           skin:pick(b.skin, a.skin, true), supp:pick(b.supp, a.supp, true),
           planEdit:planEdit, goals:goals, subjPlans:subjPlans, progress:progress, anchorDone:anchorDone, todos:todos,
@@ -1343,11 +2431,17 @@ function markAllDirty(){
 function renderActive(){
   renderHeader();
   renderTodaySum();
+  renderWeekMain();
+  renderYesterdayNextCard();
   const tp = document.getElementById("taskpage");
   if(tp && !tp.hidden){ renderGate(); renderTaskPage(); renderGym(); renderSkin(); renderSupp(); DIRTY.task = false; }
   if(ACTIVE_TAB === "timeline"){ renderTimeline(); DIRTY.timeline = false; }
   else if(ACTIVE_TAB === "stats"){ renderStats(); DIRTY.stats = false; }
-  else if(ACTIVE_TAB === "review"){ loadReview(); renderHist(); DIRTY.review = false; }
+  else if(ACTIVE_TAB === "review"){
+    if(RV_VIEW === "week"){ renderWeekView(); }
+    else { loadReview(); renderHist(); }
+    DIRTY.review = false;
+  }
 }
 function renderAll(){ markAllDirty(); renderActive(); }
 
@@ -1387,6 +2481,7 @@ function renderChips(){
     th.style.transform="translate3d("+btn.offsetLeft+"px,0,0)";
     th.style.opacity="1";
   } else { th.style.opacity="0"; }
+  renderYesterdayNextCard();
 }
 function positionNavThumb(){
   const nav = document.getElementById("navIn");
@@ -1446,7 +2541,7 @@ function renderClock(){
 
   const totMs = activeMs + totalPaused;
   const rate = totMs > 0 ? Math.round(activeMs / totMs * 100) : 100;
-  if(rEl) rEl.textContent = "专注率 " + rate + "%";
+  if(rEl) rEl.textContent = "计时率 " + rate + "%";
 
   if(pEl){
     if(focusPaused){
@@ -1570,7 +2665,7 @@ function commitTimer(){
   const rate = (sec + pSec) > 0 ? Math.round(sec / (sec + pSec) * 100) : 100;
   resetTimer();
   markAllDirty(); renderActive();
-  toast(subjLabel(cur) + " · 专注 " + fmtMin(sec/60) + (pSec > 0 ? " · 专注率 " + rate + "%" : ""));
+  toast(subjLabel(cur) + " · 专注 " + fmtMin(sec/60) + (pSec > 0 ? " · 计时率 " + rate + "%" : ""));
 }
 
 /* ---------- 专注中快捷写复盘 / 选学科 ---------- */
@@ -1666,7 +2761,7 @@ function openSessionSheet(idx, presetDay, presetStartMin){
     endTimeStr = String(end.getHours()).padStart(2,"0") + ":" + String(end.getMinutes()).padStart(2,"0");
   }
   const rateText = (!isNew && pSecVal > 0)
-    ? " · 暂停 " + fmtMin(pSecVal/60) + " · 专注率 " + Math.round(item.sec/(item.sec+pSecVal)*100) + "%"
+    ? " · 暂停 " + fmtMin(pSecVal/60) + " · 计时率 " + Math.round(item.sec/(item.sec+pSecVal)*100) + "%"
     : "";
 
   openModal(dk + rateText, isNew ? "记录学习时段" : "调整记录", function(body){
@@ -1869,6 +2964,7 @@ function closeTask(){
   const el=document.getElementById("taskpage");
   if(el) el.hidden=true;
   if(!isOverlayOpen()) document.body.style.overflow="";
+  renderYesterdayNextCard();
 }
 
 function openUnitPicker(kind){
@@ -2322,7 +3418,7 @@ function renderStats(){
     stBox.innerHTML = '<div class="hint">今天还没有学习记录。在「今日」点击开始，或在「时间轴」补记。</div>';
   } else {
     const focusRate = (sumSec + todayPauseSec) > 0 ? Math.round(sumSec / (sumSec + todayPauseSec) * 100) : 100;
-    const rateChip = todayPauseSec > 0 ? (' · 专注率 <b>'+focusRate+'%</b>') : '';
+    const rateChip = todayPauseSec > 0 ? (' · 计时率 <b>'+focusRate+'%</b>') : '';
     const legend = parts.map(function(p){
       const pct = Math.round(p.sec / sumSec * 100);
       return '<div class="prow2" data-k="'+p.k+'"><span class="pdot" style="background:'+p.color+'"></span>' +
@@ -2384,7 +3480,7 @@ function renderStats(){
   const avgBottom = Math.min(82, Math.max(4, avgM/wmx*76)) + 18;
   const swEl = document.getElementById("statWeek");
   swEl.innerHTML =
-    (wkTot>0 ? '<div class="avgline" style="bottom:'+avgBottom.toFixed(0)+'px"><span class="avgtag">日均 '+fmtHours(avgM)+'</span></div>' : '') +
+    (wkTot>0 ? '<div class="avgline" style="bottom:'+avgBottom.toFixed(0)+'px"><span class="avgtag">有记录日均 '+fmtHours(avgM)+'</span></div>' : '') +
     cols.map(c=>
       '<div class="col'+(c.today?" today":"")+'" data-k="'+c.k+'">' +
       '<em>'+(c.m>0?fmtHours(c.m):"")+'</em>' +
@@ -2422,11 +3518,9 @@ function renderStats(){
              : "当前环境不支持本地持久化，请及时导出 JSON 备份。";
 }
 function streak(){
-  const set=new Set((DB.sessions||[]).map(x=>x.d));
-  Object.keys(DB.done||{}).forEach(k=>{ if(Object.values(DB.done[k]).some(Boolean)) set.add(k); });
   let n=0, d=today();
-  if(!set.has(key(d))) d.setDate(d.getDate()-1);
-  while(set.has(key(d))){ n++; d.setDate(d.getDate()-1); }
+  if(!dayHasActivity(key(d))) d.setDate(d.getDate()-1);
+  while(dayHasActivity(key(d))){ n++; d.setDate(d.getDate()-1); }
   return n;
 }
 function renderTodaySum(){
@@ -2441,7 +3535,7 @@ function renderTodaySum(){
   const parts=keys.map(k=>
     '<span><span class="dot" style="display:inline-block;vertical-align:1px;margin-right:5px;background:'+
     subjColor(k)+'"></span>'+esc(subjLabel(k))+' <b>'+fmtShort(by[k]/60)+'</b></span>');
-  const rateHtml = totP > 0 ? '<span>专注率 <b>'+Math.round(totS/(totS+totP)*100)+'%</b></span>' : '';
+  const rateHtml = totP > 0 ? '<span>计时率 <b>'+Math.round(totS/(totS+totP)*100)+'%</b></span>' : '';
   document.getElementById("todaySum").innerHTML = totS>0
     ? parts.join("") + '<span>合计 <b>'+fmtShort(totS/60)+'</b></span>' + rateHtml
     : '<span style="color:var(--label3)">今天还没有记录 · 下滑进入今日任务</span>';
@@ -2464,7 +3558,8 @@ function renderMood(v){
     b.onclick=()=>{
       DB.review=DB.review||{}; DB.review[rvKey()]=DB.review[rvKey()]||{};
       DB.review[rvKey()].mood=i+1; DB.review[rvKey()].ts=Date.now();
-      save(); journal({k:"rv", d:rvKey(), mood:i+1, ts:DB.review[rvKey()].ts});
+      save(); journal({k:"rv", d:rvKey(), show:DB.review[rvKey()].show, stuck:DB.review[rvKey()].stuck,
+        next:DB.review[rvKey()].next, mood:i+1, minDone:!!DB.review[rvKey()].minDone, ts:DB.review[rvKey()].ts});
       renderMood(i+1); loadReview(); renderHist();
     };
     box.appendChild(b);
@@ -2478,6 +3573,7 @@ function loadReview(){
     if(el){ el.value = r[k] || ""; autoSizeTa(el); }
   });
   renderMood(r.mood||0);
+  refreshReviewMinLabel();
   document.getElementById("rvSaved").textContent =
     r.ts? ("已自动保存 · "+new Date(r.ts).toLocaleTimeString()) : "输入即自动保存";
 }
@@ -2493,21 +3589,35 @@ function bindReview(){
         r.stuck=document.getElementById("rvStuck").value;
         r.next=document.getElementById("rvNext").value;
         r.ts=Date.now(); save();
-        journal({k:"rv", d:rvKey(), show:r.show, stuck:r.stuck, next:r.next, mood:r.mood, ts:r.ts});
+        journal({k:"rv", d:rvKey(), show:r.show, stuck:r.stuck, next:r.next, mood:r.mood,
+          minDone:!!r.minDone, ts:r.ts});
         document.getElementById("rvSaved").textContent = "已自动保存 · " + new Date(r.ts).toLocaleTimeString();
         DIRTY.review = true;
       },450);
     });
   });
+  const minCb = document.getElementById("rvMinDone");
+  if(minCb){
+    minCb.addEventListener("change",()=>{
+      const r=DB.review[rvKey()]=DB.review[rvKey()]||{};
+      r.minDone=!!minCb.checked; r.ts=Date.now();
+      save();
+      journal({k:"rv", d:rvKey(), show:r.show, stuck:r.stuck, next:r.next, mood:r.mood,
+        minDone:r.minDone, ts:r.ts});
+      document.getElementById("rvSaved").textContent = "已自动保存 · " + new Date(r.ts).toLocaleTimeString();
+      DIRTY.review = true;
+    });
+  }
 }
 function renderHist(){
   const box=document.getElementById("hist"); const S=DB.sessions||[]; const items=[];
   for(let i=0;i<14;i++){
     const d=new Date(today()); d.setDate(d.getDate()-i); const k=key(d);
     const m=minOf(S,x=>x.d===k); const r=(DB.review||{})[k]||{};
-    if(!m && !r.show && !r.stuck && !r.mood) continue;
+    if(!m && !r.show && !r.stuck && !r.mood && !r.minDone) continue;
     const moodTag = r.mood ? ('<span>'+MOOD_ICONS[r.mood-1]+'</span>') : '';
-    items.push('<div class="it"><b>'+moodTag+k+' · 周'+WD[d.getDay()]+' · '+fmtMin(m)+'</b><p>'+
+    const minTag = r.minDone ? '<span>· 最小量✓</span>' : '';
+    items.push('<div class="it"><b>'+moodTag+k+' · 周'+WD[d.getDay()]+' · '+fmtMin(m)+minTag+'</b><p>'+
       (r.show? esc(r.show) : '<span style="color:var(--label3)">无复盘文字</span>')+'</p>'+
       (r.stuck?'<p style="color:var(--label3);font-size:13px;margin-top:3px">卡住：'+esc(r.stuck)+'</p>':'')+
       '</div>');
@@ -2854,7 +3964,7 @@ function checkPending(){
     : Math.floor(sec/60) + " 分钟";
   const rate = (sec + pSec) > 0 ? Math.round(sec/(sec+pSec)*100) : 100;
   txt.textContent = label + " · 从 " + hh + " 开始，专注 " + dur +
-    (pSec >= 60 ? ("（暂停 " + Math.floor(pSec/60) + " 分钟，专注率 " + rate + "%）") : "") +
+    (pSec >= 60 ? ("（暂停 " + Math.floor(pSec/60) + " 分钟，计时率 " + rate + "%）") : "") +
     (sec > 8*3600 ? "（超过 8 小时，可能忘了停表）" : "");
   card.hidden = false;
   document.getElementById("resumeSave").onclick = function(){
@@ -2889,9 +3999,8 @@ function exportMd(){
     out+="### "+k+"　"+fmtMin(m)+"\n"+(r.show? "- 留下："+r.show+"\n":"")+
       (r.stuck? "- 卡住："+r.stuck+"\n":"")+(r.next? "- 明天第一件："+r.next+"\n":"")+"\n";
   }
-  const done=DB.done||{}; let dn=0,dt=0;
-  Object.keys(done).forEach(k=>Object.values(done[k]).forEach(v=>{dt++; if(v)dn++;}));
-  out+="任务完成： "+dn+"/"+dt+"\n";
+  const ws = taskStatsForWeek(key(mon));
+  out+="本周任务完成： " + (ws.total ? (ws.done + "/" + ws.total) : "—") + "\n";
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(out).then(function(){ toast("本周复盘已复制"); }, function(){ fallbackCopy(out); });
   } else { fallbackCopy(out); }
@@ -2907,6 +4016,7 @@ function fallbackCopy(out){
 
 function switchTab(tab){
   if(ACTIVE_TAB === tab) return;
+  if(ACTIVE_TAB === "review" && tab !== "review"){ flushDailyReview(); flushWeekSaves(); }
   ACTIVE_TAB = tab;
   document.querySelectorAll("nav button").forEach(x=>x.classList[x.dataset.tab===tab ? "add" : "remove"]("on"));
   positionNavThumb();
@@ -2917,7 +4027,14 @@ function switchTab(tab){
   document.body.classList[tab==="timeline" ? "add" : "remove"]("tlpage");
   if(tab==="timeline" && DIRTY.timeline){ renderTimeline(); DIRTY.timeline=false; }
   else if(tab==="stats" && DIRTY.stats){ renderStats(); DIRTY.stats=false; }
-  else if(tab==="review" && DIRTY.review){ loadReview(); renderHist(); DIRTY.review=false; }
+  else if(tab==="review"){
+    if(RV_VIEW === "week"){ renderWeekView(); DIRTY.review = false; }
+    else {
+      if(DIRTY.review){ loadReview(); renderHist(); DIRTY.review = false; }
+      else { refreshReviewMinLabel(); }
+    }
+  }
+  if(tab==="today"){ renderWeekMain(); renderYesterdayNextCard(); }
   if(typeof window.scrollY === "number" && window.scrollY > 0) window.scrollTo(0, 0);
 }
 
@@ -2927,7 +4044,11 @@ document.getElementById("btnGo").onclick=()=>{
 };
 document.getElementById("btnReset").onclick=commitTimer;
 document.getElementById("btnManual").onclick=()=>openSessionSheet(-1, key(today()));
+document.getElementById("btnTasks").onclick=openTask;
 document.getElementById("todaySum").onclick=()=>switchTab("timeline");
+document.getElementById("yNextAdd").onclick=addYesterdayNextToTodos;
+document.getElementById("yNextStart").onclick=function(){ startTimer(true); };
+document.getElementById("yNextStart").setAttribute("aria-label", "按当前学科开始专注");
 
 document.getElementById("fcCollapse").onclick=closeFocusPage;
 document.getElementById("fcSubjBtn").onclick=openFocusSubjPicker;
@@ -3160,7 +4281,9 @@ initDialTicks();
 renderChips(); positionNavThumb(); renderClock();
 const BOOT_STEPS = [
   ["renderHeader",   () => renderHeader()],
-  ["renderTodaySum", () => renderTodaySum()]
+  ["renderTodaySum", () => renderTodaySum()],
+  ["renderWeekMain", () => renderWeekMain()],
+  ["renderYesterdayNextCard", () => renderYesterdayNextCard()]
 ];
 (function(){
   const failed = [];
@@ -3173,7 +4296,7 @@ const BOOT_STEPS = [
     else { bar.hidden = true; bar.textContent = ""; }
   }
 })();
-renderStore(); restoreDir(); snapshotOnOpen(); checkPending(); bindReview();
+renderStore(); restoreDir(); snapshotOnOpen(); checkPending(); bindReview(); bindReviewTabs();
 
 document.getElementById("taskClose").onclick=closeTask;
 document.getElementById("taskMask").onclick=closeTask;
