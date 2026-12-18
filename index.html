@@ -504,7 +504,7 @@ nav button.on svg{stroke-width:2}
   *{transition:none!important;animation:none!important}
   #app.intro > header, #app.intro > #tab-today{opacity:1;animation:none}
 }
-/* ---------- v2.5.0 周计划 / 周复盘闭环 ---------- */
+/* ---------- v2.6.0 周计划 / 周复盘闭环 ---------- */
 .reviewtabs{display:flex;gap:3px;background:var(--fill);border-radius:14px;padding:3px;margin:14px 0 12px}
 .reviewtabs button{flex:1;border:0;border-radius:11px;background:transparent;color:var(--label2);font:inherit;font-size:13.5px;font-weight:600;padding:9px 10px;cursor:pointer;min-height:38px}
 .reviewtabs button.on{background:var(--card);color:var(--label);box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -522,6 +522,10 @@ nav button.on svg{stroke-width:2}
 .weekmain .wm-list{margin-top:4px}
 .weekmain .woutcome{padding:6px 0}
 .weekmain .wkexpand{margin-top:6px;border:0;border-radius:100px;background:var(--fill);color:var(--tint);font:inherit;font-size:11.5px;font-weight:600;padding:7px 12px;cursor:pointer;min-height:34px}
+.weekmain .wm-adjust{font-size:12px;color:var(--label2);margin-top:6px;line-height:1.45}
+.weeknotice{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:10px 0 0;padding:10px 13px;border:.5px solid var(--sep);border-radius:14px;background:var(--fill);color:var(--tint);font:inherit;font-size:12.5px;font-weight:600;text-align:left;cursor:pointer;min-height:42px}
+.weeknotice[hidden]{display:none}
+.weeknotice:active{opacity:.75}
 .ynext .ynext-k{font-size:12px;color:var(--label3);font-weight:600;letter-spacing:.2px}
 .ynext .ynext-t{font-size:15px;font-weight:590;line-height:1.45;margin:6px 0 10px;word-break:break-word}
 
@@ -542,6 +546,7 @@ nav button.on svg{stroke-width:2}
 .weekhead,.wkplan,.wkreview,.wkstats,.wkunfinished,.wkempty{padding:16px}
 .weekbar{display:flex;gap:6px}
 .weeknav-btn{flex:1;border:0;border-radius:11px;background:var(--fill);color:var(--label2);font:inherit;font-size:12px;font-weight:600;padding:9px 4px;cursor:pointer;min-height:38px}
+.weekcopy{display:flex;justify-content:flex-end;margin-top:10px}
 .weekrange{text-align:center;font-size:18px;font-weight:650;letter-spacing:-.01em;margin:12px 0 4px}
 .weekmeta{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;text-align:center;font-size:12px;color:var(--label2);line-height:1.5;margin-top:2px}
 .originwarn{font-size:11.5px;line-height:1.45;color:var(--label2);background:rgba(201,162,39,.11);border:1px solid rgba(201,162,39,.22);border-radius:12px;padding:8px 10px;margin-top:9px;text-align:left}
@@ -658,12 +663,13 @@ nav button.on svg{stroke-width:2}
         <button class="startbtn" id="btnGo">开始</button>
         <div class="btnrow">
           <button class="btn" id="btnManual">＋ 补记</button>
-          <button class="btn" id="btnTasks">今日任务</button>
           <button class="btn ghost" id="btnReset" hidden>结束 / 归零</button>
         </div>
       </div>
       <div class="sum" id="todaySum" title="点按查看时间轴"></div>
     </div>
+
+    <button type="button" class="weeknotice" id="weekNotice" hidden></button>
 
     <div class="card weekmain" id="weekMain" hidden></div>
 
@@ -872,7 +878,7 @@ nav button.on svg{stroke-width:2}
 
 <script>
 const DATA = {"start":"2026-12-12","exam":"2027-12-25","mathUnits":[{"n":"函数·极限·连续","book":"基础30讲·高数 第1讲","t":"例题 + 1000题 A组","d":"你已学一半，本周收尾"},{"n":"数列极限","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"导数与微分 · 概念","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"导数与微分 · 计算","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"导数的几何应用","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"中值定理","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"中值定理综合应用","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"不定积分","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"定积分与反常积分","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"定积分的应用","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"多元函数微分学","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"二重积分","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"微分方程","book":"基础30讲·高数","t":"例题 + 1000题 A组"},{"n":"线代 · 行列式","book":"基础30讲·线代","t":"例题 + 1000题 A组"},{"n":"线代 · 矩阵","book":"基础30讲·线代","t":"例题 + 1000题 A组"},{"n":"线代 · 向量组","book":"基础30讲·线代","t":"例题 + 1000题 A组"},{"n":"线代 · 线性方程组","book":"基础30讲·线代","t":"例题 + 1000题 A组"},{"n":"线代 · 特征值与特征向量","book":"基础30讲·线代","t":"例题 + 1000题 A组"},{"n":"线代 · 二次型","book":"基础30讲·线代","t":"例题 + 1000题 A组"}],"econMacro":[{"n":"国民收入核算","t":"课后习题"},{"n":"古典理论：货币与通胀","t":"课后习题"},{"n":"经济增长（Solow）","t":"课后习题"},{"n":"短期波动：IS-LM / AD-AS","t":"课后习题"},{"n":"开放经济（蒙代尔-弗莱明）","t":"课后习题"},{"n":"消费、投资与菲利普斯曲线","t":"课后习题"}],"econMicro":[{"n":"消费者理论","t":"课后习题 + 推导卡"},{"n":"需求与对偶","t":"课后习题 + 推导卡"},{"n":"不确定性","t":"课后习题 + 推导卡"},{"n":"生产与成本","t":"课后习题 + 推导卡"},{"n":"完全竞争","t":"课后习题 + 推导卡"},{"n":"垄断","t":"课后习题 + 推导卡"},{"n":"寡头博弈","t":"课后习题 + 推导卡"},{"n":"一般均衡、外部性与信息不对称","t":"课后习题 + 推导卡"}],"anchor":[{"id":"a1","t":"看网课 30–40 分钟"},{"id":"a2","t":"讲义例题 + 1000题 A组 15 题"},{"id":"a3","t":"算力 30 分钟（核心计算讲义）"}],"en":["六级考试周：只做 1 套六级阅读 + 1 套听力找手感，不做考研精读","六级阅读 2 篇 + 建错因四分类表；词库开库 10 组","考研 2005 Text1：盲做 → 原位批注 → 遮三秒分流；词库 20 组","2005 Text1—2：盲做 → 批注 → 分流；回译 2 句","2005 Text3—4 + 完型（7 分钟限时）；锚点复述 60 秒（录音）","2006 Text1—2：盲做 → 批注 → 分流；回译 2 句","2006 Text3—4 + 新题型（段落匹配）；锚点复述 60 秒（录音）","2007 Text1—2：盲做 → 批注 → 分流；回译 2 句","2007 Text3—4 + 翻译（5 句对照）；锚点复述 60 秒（录音）","2008 Text1—2：盲做 → 批注 → 分流；回译 2 句","2008 Text3—4 + 完型（7 分钟限时）；锚点复述 60 秒（录音）","2009 Text1—2：盲做 → 批注 → 分流；回译 2 句","2009 Text3—4 + 新题型（段落匹配）；锚点复述 60 秒（录音）","2010 Text1—2：盲做 → 批注 → 分流；回译 2 句","2010 Text3—4 + 翻译（5 句对照）；锚点复述 60 秒（录音）","基础段总测：2009 卷阅读 4 篇限时 72 分钟 + 高频词 300 盲测","2011 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","2011 Text3—4 + 新题型；回译 3 句（挑最长的句子）","2012 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","2012 Text3—4 + 翻译；回译 3 句（挑最长的句子）","2013 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","2013 Text3—4 + 新题型；回译 3 句（挑最长的句子）","2014 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","2014 Text3—4 + 翻译；回译 3 句（挑最长的句子）","2015 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","2015 Text3—4 + 新题型；回译 3 句（挑最长的句子）","2016 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","2016 Text3—4 + 翻译；回译 3 句（挑最长的句子）","2017 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","2017 Text3—4 + 新题型；回译 3 句（挑最长的句子）","2018 Text1—2：限时 18 分钟/篇 → 批注 → 替换连线 ≥8 组","2018 Text3—4 + 翻译；回译 3 句（挑最长的句子）","2019 整卷限时 150 分钟（不含作文）","2019 精析：逐题错因 + 翻译逐句对照；大作文 1 篇（第 2 稿）","2020 整卷限时 150 分钟（不含作文）","2020 精析：逐题错因 + 翻译逐句对照；大作文 1 篇（第 2 稿）","2021 整卷限时 150 分钟（不含作文）","2021 精析：逐题错因 + 翻译逐句对照；大作文 1 篇（第 2 稿）","2022 整卷限时 150 分钟（不含作文）","2022 精析：逐题错因 + 翻译逐句对照；大作文 1 篇（第 2 稿）","2023 整卷限时 150 分钟（不含作文）","2023 精析：逐题错因 + 翻译逐句对照；大作文 1 篇（第 2 稿）","2024 整卷限时 150 分钟（不含作文）","2024 精析：逐题错因 + 翻译逐句对照；大作文 1 篇（第 2 稿）","作文定型周：把 20 篇里的高频句式筛成 3 个模板，定稿不再改","2025 整卷模考 180 分钟（含作文），完全按考场流程","2025 精析 + 重写作文（第 3 稿）；复盘时间分配","2026 整卷模考 180 分钟（含作文），完全按考场流程","2026 精析 + 重写作文（第 3 稿）；复盘时间分配","2027 整卷模考 180 分钟（含作文），完全按考场流程","2027 精析 + 重写作文（第 3 稿）；复盘时间分配","每天 1 篇旧题阅读 + 作文模板默写 3 遍","翻译 5 句 + 完型错题回看；小作文模板默写 3 遍","考前一周：只看错因表 + 模板 + 每天 1 篇阅读保持手感"],"or":["一页纸方案：问题 / 用户 / 3 条规则 / 怎么验证","定义冲动消费：3 条可判定规则（阈值、时间窗、例外）","装环境 + 跑通一次 LLM 调用并解析 JSON；建 SQLite 四张表","期末周：30 分钟——把前三周文档合并成 Origin v3 一页纸","期末周：30 分钟——列出最小链路的 10 个函数名","写 rules.py（3 条规则 + 10 条单测）+ oli.py（人设 + 结构化输出 + 兜底）","写 pipeline.py：记账 → 落库 → 判定 → 调 Oli → 打印干预","修 bug + 干预日志；写 README + 5 分钟录屏","春节：只做素材整理 30 分钟 ×2","冷却期逻辑（24h）；造 200 条模拟数据压测","写 eval.py 骨架；把 pipeline 重构成可被页面调用的函数","写 3 分钟演示脚本；阶段验收：命令行 Demo 连续演示 5 分钟","Streamlit 骨架：今日 / 星球 / 复盘 三个页面","干预卡片组件 + 复盘页周统计图","星球可视化 v1（静态三状态）+ Oli 三个表情素材","干预接受度埋点 + 前测问卷设计","问卷上线 + 知情同意书 + 招募文案","全流程彩排：自己当用户走 7 天（dogfooding）","修卡点；演示版本冻结 v0.9（只修 bug 不加功能）","招募第一波：3 个群 + 找 10 个同学；确认名单","前测处理 + 开营说明会 15 分钟；内测 Day1—3","内测 Day4—6；第 1 次周问卷","内测 Day7—9；干预语料抽查 20 条","内测 Day10—12；第 2 次周问卷 + 访谈 2 人","内测 Day13—15；数据完整性检查","内测 Day16—18；发后测","内测 Day19—21；回收后测 + 关营","数据清洗（导出 CSV → 宽表）；描述统计 + 配对 t 检验","画 4 张核心图；写「结果」初稿 800 字","写「讨论」+「引言 + 相关工作」","写「方法」1500 字；全文合并标漏洞","补漏洞；找 1 位老师/学长读一遍","按意见修改；摘要 + 图表定稿","格式与引用规范；查重自查 + 润色","定稿 v1 + 一页纸摘要图","定稿 v2（终稿）；论文冻结","作品集 3 页 PDF + 复试 3 页 PPT 初稿","PPT 演练 3 遍并录屏；8/31 全部冻结","","","","","","","","","","","","","","","",""],"gates":[{"d":"2027-04-15","label":"数学基础一轮（19 单元）宽松截止"},{"d":"2027-05-15","label":"Origin：Demo 可演示"},{"d":"2027-08-31","label":"Origin：论文定稿、项目冻结"},{"d":"2027-10-31","label":"报名确认（以官方通知为准）"},{"d":"2027-12-25","label":"初试第 1 天"}]};
-const APP_VERSION = "2.5.0";
+const APP_VERSION = "2.6.0";
 const APP_BUILD = "2026-12-18";
 const DEFAULT_SUBJ = [
   {k:"math", label:"数学", color:"#0a84ff"},
@@ -927,7 +933,7 @@ function subjColor(k){
   return def ? def.color : "#8e8e93";
 }
 
-/* ---------- 周计划 / 周复盘闭环（v2.5.0） ---------- */
+/* ---------- 周计划 / 周复盘闭环（v2.6.0） ---------- */
 let RV_VIEW = "today";
 let WK_MON = currentMonKey();
 let WK_DIRTY_PLANS = {};
@@ -1102,6 +1108,31 @@ function ensureWeekReview(monKey){
 }
 function newOutcomeId(){
   return "o" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+function outcomeStatus(o){
+  if(!o) return "pending";
+  if(o.done) return "done";
+  if(o.dropped) return "dropped";
+  if(o.carried) return "carried";
+  return "pending";
+}
+function outcomeStatusLabel(st){
+  return st === "done" ? "已完成" : st === "carried" ? "已顺延" : st === "dropped" ? "已放弃" : "待处理";
+}
+function outcomeCounts(outcomes){
+  const c = {done:0, pending:0, carried:0, dropped:0, total:0};
+  (outcomes || []).forEach(function(o){
+    const st = outcomeStatus(o);
+    c[st]++;
+    c.total++;
+  });
+  return c;
+}
+function pendingOutcomes(monKey){
+  const p = getWeekPlan(monKey);
+  return (p && p.outcomes ? p.outcomes : []).filter(function(o){
+    return outcomeStatus(o) === "pending";
+  });
 }
 
 /* 保存调度 */
@@ -1344,6 +1375,13 @@ function buildWeekHeader(monKey){
   if(originBeforeExam()){
     card.appendChild(mkWkEl("div", "originwarn", "Origin 有目标日期早于初试，注意不要侵占初试时间。"));
   }
+  const copyWrap = mkWkEl("div", "weekcopy");
+  const copyBtn = mkWkEl("button", "btn sm ghost wkbtn", "复制这周复盘");
+  copyBtn.type = "button";
+  copyBtn.setAttribute("aria-label", "复制这一周的 Markdown 复盘");
+  copyBtn.onclick = function(){ exportMd(monKey); };
+  copyWrap.appendChild(copyBtn);
+  card.appendChild(copyWrap);
   return card;
 }
 
@@ -1380,7 +1418,9 @@ function buildWeekPlanCard(monKey, opts){
   const card = mkWkEl("div", "card wkcard wkplan");
   const top = mkWkEl("div", "wktitle");
   top.appendChild(mkWkEl("b", "", opts.title || weekPlanTitle(monKey)));
-  top.appendChild(mkWkEl("span", "wktag", (p.outcomes || []).length + " / 3 硬产出"));
+  const occupied = mkWkEl("span", "wktag", "已占用 " + (p.outcomes || []).length + " / 3");
+  occupied.title = "表示已占用的硬产出条数，不是完成率";
+  top.appendChild(occupied);
   card.appendChild(top);
   if(plan && plan.startProgress && typeof plan.startProgress.math === "number" && typeof plan.startProgress.econ === "number"){
     card.appendChild(mkWkEl("div", "wkhint", "进度增量自本计划创建时开始计算。"));
@@ -1537,22 +1577,26 @@ function buildWeekPlanCard(monKey, opts){
 
 function buildOutcomeRow(monKey, o, opts){
   opts = opts || {};
-  const row = mkWkEl("div", "woutcome" + (o.done ? " done" : ""));
-  if(o.dropped) row.classList.add("dropped");
-  if(o.carried) row.classList.add("carried");
-  const check = mkWkEl("button", "wcheck" + (o.done ? " on" : ""), "✓");
+  const st = outcomeStatus(o);
+  const row = mkWkEl("div", "woutcome" + (st === "done" ? " done" : ""));
+  if(st === "dropped") row.classList.add("dropped");
+  if(st === "carried") row.classList.add("carried");
+  const canCheck = opts.checkable !== false && (st === "done" || st === "pending");
+  const check = mkWkEl("button", "wcheck" + (st === "done" ? " on" : ""), "✓");
   check.type = "button";
-  check.setAttribute("aria-label", o.done ? "标记为未完成" : "标记为完成");
-  check.setAttribute("aria-pressed", o.done ? "true" : "false");
-  if(opts.checkable !== false){
+  check.setAttribute("aria-label", st === "done" ? "已完成，点击标记为未完成" :
+    st === "pending" ? "待处理，点击标记为完成" :
+    st === "carried" ? "已顺延，不能直接勾选" : "已放弃，不能直接勾选");
+  check.setAttribute("aria-pressed", st === "done" ? "true" : "false");
+  if(canCheck){
     check.onclick = function(){ toggleOutcomeDone(monKey, o.id); };
   } else {
     check.disabled = true;
   }
   row.appendChild(check);
   row.appendChild(mkWkEl("span", "wotext", o.t || ""));
-  if(o.dropped) row.appendChild(mkWkEl("span", "wtag", "已放弃"));
-  else if(o.carried) row.appendChild(mkWkEl("span", "wtag", "已顺延"));
+  if(st === "dropped") row.appendChild(mkWkEl("span", "wtag", "已放弃"));
+  else if(st === "carried") row.appendChild(mkWkEl("span", "wtag", "已顺延"));
   if(opts.deletable !== false){
     const del = mkWkEl("button", "wdel", "×");
     del.type = "button";
@@ -1568,6 +1612,8 @@ function toggleOutcomeDone(monKey, id){
   if(!p) return;
   const o = (p.outcomes || []).filter(function(x){ return x.id === id; })[0];
   if(!o) return;
+  const st = outcomeStatus(o);
+  if(st === "carried" || st === "dropped") return;
   o.done = !o.done;
   saveWeekPlanNow(monKey);
   refreshWeekViewIfVisible();
@@ -1639,7 +1685,7 @@ function renderWeekStats(box, monKey){
   const prev = weekSessionTotals(weekShiftKey(monKey, -1));
   const plan = getWeekPlan(monKey);
   const outcomes = (plan && plan.outcomes) ? plan.outcomes : [];
-  const outcomesDone = outcomes.filter(function(o){ return o.done; }).length;
+  const oc = outcomeCounts(outcomes);
   const days = weekDayKeys(monKey);
   const reviewDays = days.filter(function(d){ return dayReviewHasContent(d); }).length;
   const minDays = days.filter(function(d){
@@ -1682,7 +1728,9 @@ function renderWeekStats(box, monKey){
   });
 
   const outTotal = outcomes.length;
-  const outVal = outTotal > 0 ? (outcomesDone + " / " + outTotal) : "—";
+  const outVal = outTotal > 0
+    ? ("完成 " + oc.done + " · 待处理 " + oc.pending + " · 已顺延 " + oc.carried + " · 已放弃 " + oc.dropped + "（共 " + outTotal + " 条）")
+    : "—";
   const start = plan && plan.startProgress;
   const curM = mathIdx(), totalM = DATA.mathUnits.length;
   const curE = econIdx(), totalE = econList().length;
@@ -1709,51 +1757,98 @@ function renderWeekStats(box, monKey){
     '<div class="wkhint" style="margin-top:8px">以上为自动读数，不需要手填。</div>';
 }
 
+function weekPlanHasRoom(monKey){
+  const p = getWeekPlan(monKey);
+  return !p || (p.outcomes || []).length < 3;
+}
+function buildPendingCard(sourceMon, targetMon, opts){
+  opts = opts || {};
+  const pending = pendingOutcomes(sourceMon);
+  if(!pending.length) return null;
+  const targetName = opts.targetName || (targetMon === currentMonKey() ? "本周" : "下周");
+  const carryLabel = opts.carryLabel || (targetMon === currentMonKey() ? "带入本周" : "顺延到下周");
+  const rewriteLabel = opts.rewriteLabel || (targetMon === currentMonKey() ? "改写后带入" : "改写后顺延");
+  const card = mkWkEl("div", "card wkunfinished");
+  const title = mkWkEl("div", "wktitle");
+  title.appendChild(mkWkEl("b", "", opts.heading || "未结硬产出"));
+  title.appendChild(mkWkEl("span", "wktag", "逐条决定"));
+  card.appendChild(title);
+  card.appendChild(mkWkEl("div", "wkhint", opts.hint || "逐条决定，不会自动进入下一周。"));
+  if(opts.showTargetFullHint !== false && !weekPlanHasRoom(targetMon)){
+    card.appendChild(mkWkEl("div", "wkhint",
+      targetName + "已有 3 条硬产出；要" + (targetMon === currentMonKey() ? "带入" : "顺延") + "请先移除或替换。"));
+  }
+  pending.forEach(function(o){
+    const row = mkWkEl("div", "wcarry");
+    row.appendChild(mkWkEl("div", "wotext", o.t || ""));
+    const btns = mkWkEl("div", "wcarrybtns");
+    const b1 = mkWkEl("button", "btn sm wkbtn", carryLabel);
+    b1.type = "button"; b1.setAttribute("aria-label", carryLabel + "：" + (o.t || ""));
+    b1.onclick = function(){ carryOutcomeToWeek(sourceMon, targetMon, o, undefined); };
+    const b2 = mkWkEl("button", "btn sm wkbtn", rewriteLabel);
+    b2.type = "button"; b2.setAttribute("aria-label", rewriteLabel + "：" + (o.t || ""));
+    b2.onclick = function(){
+      if(!weekPlanHasRoom(targetMon)){
+        toast(targetName + "已有 3 条硬产出，请先移除或替换");
+        return;
+      }
+      askText(targetName + "计划", rewriteLabel, o.t || "", "改写后的硬产出", function(v){
+        const nm = String(v || "").trim();
+        if(!nm) return;
+        carryOutcomeToWeek(sourceMon, targetMon, o, nm);
+      });
+    };
+    const b3 = mkWkEl("button", "btn sm ghost wkbtn", "放弃");
+    b3.type = "button"; b3.setAttribute("aria-label", "放弃：" + (o.t || ""));
+    b3.onclick = function(){ dropOutcome(sourceMon, o); };
+    btns.appendChild(b1); btns.appendChild(b2); btns.appendChild(b3);
+    row.appendChild(btns);
+    card.appendChild(row);
+  });
+  return card;
+}
+function carryOutcomeToWeek(sourceMon, targetMon, outcome, newText){
+  flushWeekSaves();
+  const raw = newText === undefined ? (outcome ? outcome.t : "") : newText;
+  const txt = String(raw == null ? "" : raw).trim();
+  if(!txt) return false;
+  const targetName = targetMon === currentMonKey() ? "本周" : "下周";
+  if(!weekPlanHasRoom(targetMon)){
+    toast(targetName + "已有 3 条硬产出，请先移除或替换");
+    return false;
+  }
+  const target = ensureWeekPlan(targetMon);
+  target.outcomes = target.outcomes || [];
+  target.outcomes.push({id:newOutcomeId(), t:txt, done:false});
+  saveWeekPlanNow(targetMon);
+  outcome.carried = true;
+  outcome.dropped = false;
+  outcome.done = false;
+  saveWeekPlanNow(sourceMon);
+  refreshWeekViewIfVisible();
+  return true;
+}
+function dropOutcome(monKey, outcome){
+  if(!outcome) return false;
+  flushWeekSaves();
+  outcome.dropped = true;
+  outcome.carried = false;
+  outcome.done = false;
+  saveWeekPlanNow(monKey);
+  refreshWeekViewIfVisible();
+  return true;
+}
+
 function buildNextWeekCard(monKey){
   const wrap = mkWkEl("div", "wknextwrap");
   const nextMon = weekShiftKey(monKey, 1);
-  const curPlan = getWeekPlan(monKey);
-  const unresolved = (curPlan && curPlan.outcomes ? curPlan.outcomes : []).filter(function(o){
-    return !o.done && !o.carried && !o.dropped;
+  const unfinished = buildPendingCard(monKey, nextMon, {
+    heading:"本周未完成的硬产出",
+    hint:"顺延 / 改写后顺延 / 放弃；不会自动滚入下周。",
+    targetName:"下周",
+    showTargetFullHint:false
   });
-  if(unresolved.length){
-    const card = mkWkEl("div", "card wkunfinished");
-    const title = mkWkEl("div", "wktitle");
-    title.appendChild(mkWkEl("b", "", "本周未完成的硬产出"));
-    title.appendChild(mkWkEl("span", "wktag", "逐条决定"));
-    card.appendChild(title);
-    card.appendChild(mkWkEl("div", "wkhint", "顺延 / 改写后顺延 / 放弃；不会自动滚入下周。"));
-    unresolved.forEach(function(o){
-      const row = mkWkEl("div", "wcarry");
-      row.appendChild(mkWkEl("div", "wotext", o.t || ""));
-      const btns = mkWkEl("div", "wcarrybtns");
-      const b1 = mkWkEl("button", "btn sm wkbtn", "顺延到下周");
-      b1.type = "button"; b1.setAttribute("aria-label", "顺延到下周：" + (o.t || ""));
-      b1.onclick = function(){ deferOutcome(monKey, o, undefined); };
-      const b2 = mkWkEl("button", "btn sm wkbtn", "改写后顺延");
-      b2.type = "button"; b2.setAttribute("aria-label", "改写后顺延：" + (o.t || ""));
-      b2.onclick = function(){
-        if(!nextPlanHasRoom(monKey)){ toast("下周已有 3 条硬产出，请先移除或替换"); return; }
-        askText("下周计划", "改写后顺延", o.t || "", "改写后的硬产出", function(v){
-          const nm = String(v || "").trim();
-          if(!nm) return;
-          deferOutcome(monKey, o, nm);
-        });
-      };
-      const b3 = mkWkEl("button", "btn sm ghost wkbtn", "放弃");
-      b3.type = "button"; b3.setAttribute("aria-label", "放弃：" + (o.t || ""));
-      b3.onclick = function(){
-        flushWeekSaves();
-        o.dropped = true;
-        saveWeekPlanNow(monKey);
-        refreshWeekViewIfVisible();
-      };
-      btns.appendChild(b1); btns.appendChild(b2); btns.appendChild(b3);
-      row.appendChild(btns);
-      card.appendChild(row);
-    });
-    wrap.appendChild(card);
-  }
+  if(unfinished) wrap.appendChild(unfinished);
   const nextPlan = getWeekPlan(nextMon);
   if(nextPlan && (nextPlan.outcomes || []).length >= 3){
     wrap.appendChild(mkWkEl("div", "wkhint", "下周已有 3 条硬产出；要顺延请先移除或替换。"));
@@ -1762,22 +1857,10 @@ function buildNextWeekCard(monKey){
   return wrap;
 }
 function nextPlanHasRoom(monKey){
-  const p = getWeekPlan(weekShiftKey(monKey, 1));
-  return !p || (p.outcomes || []).length < 3;
+  return weekPlanHasRoom(weekShiftKey(monKey, 1));
 }
 function deferOutcome(monKey, outcome, newText){
-  flushWeekSaves();
-  const nextMon = weekShiftKey(monKey, 1);
-  const next = ensureWeekPlan(nextMon);
-  if((next.outcomes || []).length >= 3){ toast("下周已有 3 条硬产出，请先移除或替换"); return false; }
-  const txt = (newText === undefined ? outcome.t : String(newText)).trim();
-  if(!txt) return false;
-  next.outcomes.push({id:newOutcomeId(), t:txt, done:false});
-  saveWeekPlanNow(nextMon);
-  outcome.carried = true;
-  saveWeekPlanNow(monKey);
-  refreshWeekViewIfVisible();
-  return true;
+  return carryOutcomeToWeek(monKey, weekShiftKey(monKey, 1), outcome, newText);
 }
 
 function renderWeekView(){
@@ -1788,7 +1871,24 @@ function renderWeekView(){
   box.innerHTML = "";
   box.appendChild(buildWeekHeader(WK_MON));
 
-  const isPast = WK_MON < currentMonKey();
+  const curKey = currentMonKey();
+  const prevKey = weekShiftKey(curKey, -1);
+  const isPast = WK_MON < curKey;
+  if(WK_MON === curKey){
+    const pendingPrev = buildPendingCard(prevKey, curKey, {
+      heading:"上周未结项",
+      hint:"带入本周 / 改写后带入 / 放弃；不会自动滚入本周。",
+      targetName:"本周"
+    });
+    if(pendingPrev) box.appendChild(pendingPrev);
+  } else if(isPast && WK_MON < prevKey){
+    const pendingOld = buildPendingCard(WK_MON, weekShiftKey(WK_MON, 1), {
+      heading:"该周未结项",
+      hint:"顺延到下周 / 改写后顺延 / 放弃；逐条处理。",
+      targetName:"下周"
+    });
+    if(pendingOld) box.appendChild(pendingOld);
+  }
   const plan = getWeekPlan(WK_MON);
   if(plan){
     box.appendChild(buildWeekPlanCard(WK_MON, {editable:!isPast, title:weekPlanTitle(WK_MON)}));
@@ -1815,44 +1915,78 @@ function renderWeekView(){
 }
 
 /* 今日页：本周主线 */
+function previousWeekAdjust(){
+  const prev = weekShiftKey(currentMonKey(), -1);
+  const r = (DB.weekReviews || {})[prev] || {};
+  return (typeof r.adjust === "string") ? r.adjust.trim() : "";
+}
+function renderWeekNotice(){
+  const el = document.getElementById("weekNotice");
+  if(!el) return;
+  const prev = weekShiftKey(currentMonKey(), -1);
+  const cnt = pendingOutcomes(prev).length;
+  if(!cnt){ el.hidden = true; el.textContent = ""; return; }
+  el.hidden = false;
+  el.textContent = "上周有 " + cnt + " 条硬产出未结 · 去处理";
+  el.setAttribute("aria-label", "上周有 " + cnt + " 条硬产出未结，点击查看本周复盘");
+}
+function openWeekReviewForPending(){
+  WK_MON = currentMonKey();
+  if(ACTIVE_TAB !== "review") switchTab("review");
+  if(RV_VIEW !== "week") setReviewView("week");
+  else renderWeekView();
+  if(typeof window.scrollY === "number" && window.scrollY > 0) window.scrollTo(0, 0);
+}
 function renderWeekMain(){
+  renderWeekNotice();
   const box = document.getElementById("weekMain");
   if(!box) return;
   const mon = currentMonKey();
   const plan = getWeekPlan(mon);
   const outcomes = (plan && plan.outcomes) ? plan.outcomes : [];
   const firstAction = (plan && typeof plan.firstAction === "string") ? plan.firstAction.trim() : "";
-  if(!plan || (!outcomes.length && !firstAction)){
+  const isMonday = today().getDay() === 1;
+  const showFirst = isMonday && !!firstAction;
+  const adjust = previousWeekAdjust();
+  if(!outcomes.length && !showFirst && !adjust){
     box.hidden = true; box.innerHTML = "";
     return;
   }
   box.hidden = false; box.innerHTML = "";
-  const done = outcomes.filter(function(o){ return o.done; }).length;
+  const oc = outcomeCounts(outcomes);
+  const active = outcomes.filter(function(o){
+    const st = outcomeStatus(o);
+    return st === "done" || st === "pending";
+  });
   const head = mkWkEl("div", "wm-head");
   head.appendChild(mkWkEl("b", "wm-title", "本周主线"));
-  head.appendChild(mkWkEl("span", "wm-count", outcomes.length ? (done + " / " + outcomes.length) : "—"));
+  head.appendChild(mkWkEl("span", "wm-count", active.length
+    ? ("完成 " + oc.done + " · 待处理 " + oc.pending) : "—"));
   box.appendChild(head);
-  if(firstAction) box.appendChild(mkWkEl("div", "wm-action", "周一第一件事：" + firstAction));
-  if(outcomes.length){
-    const unresolved = outcomes.filter(function(o){ return !o.done && !o.dropped && !o.carried; });
+  if(showFirst) box.appendChild(mkWkEl("div", "wm-action", "周一第一件事：" + firstAction));
+  if(adjust) box.appendChild(mkWkEl("div", "wm-adjust", "上周调整：" + adjust));
+  if(active.length){
+    const pending = active.filter(function(o){ return outcomeStatus(o) === "pending"; });
     const list = mkWkEl("div", "wm-list");
     if(WEEK_MAIN_OPEN){
-      outcomes.forEach(function(o){ list.appendChild(buildOutcomeRow(mon, o, {checkable:true, deletable:false})); });
-    } else if(unresolved.length){
-      list.appendChild(buildOutcomeRow(mon, unresolved[0], {checkable:true, deletable:false}));
-    } else if(done === outcomes.length){
+      active.forEach(function(o){ list.appendChild(buildOutcomeRow(mon, o, {checkable:true, deletable:false})); });
+    } else if(pending.length){
+      list.appendChild(buildOutcomeRow(mon, pending[0], {checkable:true, deletable:false}));
+    } else if(oc.total > 0 && oc.done === oc.total){
       list.appendChild(mkWkEl("div", "wkhint", "本周硬产出已全部完成。"));
     } else {
-      list.appendChild(mkWkEl("div", "wkhint", "本周没有待处理的硬产出。"));
+      list.appendChild(mkWkEl("div", "wkhint", "本周没有待结硬产出。"));
     }
     box.appendChild(list);
-    if(outcomes.length > 1 || !unresolved.length){
+    if(active.length > 1 || (active.length > 0 && oc.pending === 0)){
       const exp = mkWkEl("button", "wkexpand", WEEK_MAIN_OPEN ? "收起" : "展开全部");
       exp.type = "button";
       exp.setAttribute("aria-expanded", WEEK_MAIN_OPEN ? "true" : "false");
       exp.onclick = function(){ WEEK_MAIN_OPEN = !WEEK_MAIN_OPEN; renderWeekMain(); };
       box.appendChild(exp);
     }
+  } else {
+    box.appendChild(mkWkEl("div", "wkhint", "本周没有待结硬产出。"));
   }
 }
 
@@ -3988,28 +4122,141 @@ function download(name, text){
   a.href=URL.createObjectURL(blob); a.download=name; a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 }
-function exportMd(){
-  const t=today(), dow=(t.getDay()+6)%7;
-  const mon=new Date(t); mon.setDate(t.getDate()-dow);
-  let out="## 本周复盘（"+key(mon)+" 起）\n\n";
-  for(let i=0;i<7;i++){
-    const d=new Date(mon); d.setDate(mon.getDate()+i); const k=key(d);
-    const m=minOf(DB.sessions||[],x=>x.d===k); const r=(DB.review||{})[k]||{};
-    if(!m && !r.show) continue;
-    out+="### "+k+"　"+fmtMin(m)+"\n"+(r.show? "- 留下："+r.show+"\n":"")+
-      (r.stuck? "- 卡住："+r.stuck+"\n":"")+(r.next? "- 明天第一件："+r.next+"\n":"")+"\n";
-  }
-  const ws = taskStatsForWeek(key(mon));
-  out+="本周任务完成： " + (ws.total ? (ws.done + "/" + ws.total) : "—") + "\n";
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(out).then(function(){ toast("本周复盘已复制"); }, function(){ fallbackCopy(out); });
-  } else { fallbackCopy(out); }
+function mdField(v){
+  const s = String(v == null ? "" : v).replace(/\r?\n+/g, " ").trim();
+  return s || "—";
 }
-function fallbackCopy(out){
+function mdPlanBlock(plan, outcomeTitle){
+  const lines = [];
+  const outcomes = (plan && Array.isArray(plan.outcomes)) ? plan.outcomes : [];
+  lines.push(outcomeTitle || "三件硬产出：");
+  if(outcomes.length){
+    outcomes.forEach(function(o){
+      const st = outcomeStatus(o);
+      lines.push("- " + (st === "done" ? "[x]" : "[ ]") + " " + mdField(o.t) +
+        "（" + outcomeStatusLabel(st) + "）");
+    });
+  } else {
+    lines.push("- —");
+  }
+  lines.push("各科目标时长：");
+  ["math","en","ec","or"].forEach(function(k){
+    const tv = plan ? targetMinutes(plan.targets ? plan.targets[k] : null) : null;
+    lines.push("- " + subjLabel(k) + "：" + (tv === null ? "—" : fmtMin(tv)));
+  });
+  const cap = plan ? targetMinutes(plan.originCapMin) : null;
+  lines.push("- Origin 每周上限：" + (cap === null ? "—" : fmtMin(cap)));
+  lines.push("- 每日最小量：" + mdField(plan && plan.dailyMin));
+  lines.push("- 周一第一件事：" + mdField(plan && plan.firstAction));
+  return lines.join("\n");
+}
+function exportMd(weekKey){
+  if(weekKey && typeof weekKey === "object") weekKey = undefined;
+  let monKey = currentMonKey();
+  if(typeof weekKey === "string" && /^\d{4}-\d{2}-\d{2}$/.test(weekKey)){
+    const d = parseKey(weekKey);
+    if(!isNaN(d.getTime())) monKey = mondayKeyOf(d);
+  }
+  flushDailyReview();
+  flushWeekSaves();
+  const t = today();
+  const keys = weekDayKeys(monKey);
+  const plan = getWeekPlan(monKey);
+  const nextMon = weekShiftKey(monKey, 1);
+  const nextPlan = getWeekPlan(nextMon);
+  const review = (DB.weekReviews || {})[monKey] || {};
+  const cur = weekSessionTotals(monKey);
+  const oc = outcomeCounts(plan && plan.outcomes ? plan.outcomes : []);
+  const reviewDays = keys.filter(function(d){ return dayReviewHasContent(d); }).length;
+  const minDays = keys.filter(function(d){
+    const r = (DB.review || {})[d];
+    return !!(r && r.minDone === true);
+  }).length;
+  const taskStats = taskStatsForWeek(monKey);
+  const dist = daysBetween(t, parseKey(DATA.exam));
+
+  let out = "# 周复盘 · " + keys[0] + " — " + keys[6] + "\n\n";
+  out += "第 " + weekNo(parseKey(monKey)) + " 周 · " +
+    (isNaN(dist) ? "距初试 —" :
+      (dist >= 0 ? "距初试 " + dist + " 天" : "初试已过 " + (-dist) + " 天")) + "\n\n";
+
+  out += "## 本周计划\n\n" + mdPlanBlock(plan) + "\n\n";
+
+  out += "## 自动读数\n\n";
+  out += "- 本周总时长：" + (cur.totalSec > 0 ? fmtMin(cur.totalSec / 60) : "—") + "\n";
+  out += "- 有记录天数：" + cur.activeDays + " 天\n";
+  const st = plan && plan.targets ? plan.targets : {};
+  ["math","en","ec","or"].forEach(function(k){
+    const actualSec = cur.bySec[k] || 0;
+    const actual = actualSec > 0 ? fmtMin(actualSec / 60) : "—";
+    const tv = plan ? targetMinutes(st[k]) : null;
+    if(k === "or"){
+      const cap = plan ? targetMinutes(plan.originCapMin) : null;
+      out += "- " + subjLabel(k) + "：" + actual + " / 上限 " +
+        (cap === null ? "—" : fmtMin(cap)) + " · 目标 " +
+        (tv === null ? "—" : fmtMin(tv)) + "\n";
+    } else {
+      out += "- " + subjLabel(k) + "：" + actual + " / 目标 " +
+        (tv === null ? "—" : fmtMin(tv)) + "\n";
+    }
+  });
+  out += "- 硬产出状态：" + (oc.total
+    ? ("完成 " + oc.done + " · 待处理 " + oc.pending + " · 已顺延 " + oc.carried +
+      " · 已放弃 " + oc.dropped + "（共 " + oc.total + " 条）")
+    : "—") + "\n";
+  const start = plan && plan.startProgress;
+  const curM = mathIdx(), totalM = DATA.mathUnits.length;
+  const curE = econIdx(), totalE = econList().length;
+  const mathDelta = (start && typeof start.math === "number") ? (curM - start.math) : null;
+  const econDelta = (start && typeof start.econ === "number") ? (curE - start.econ) : null;
+  out += "- 数学进度增量：" + (mathDelta === null ? "—" :
+    (fmtSignedInt(mathDelta) + " 单元（当前 " + curM + " / " + totalM + "，自本周计划创建起）")) + "\n";
+  out += "- 经济进度增量：" + (econDelta === null ? "—" :
+    (fmtSignedInt(econDelta) + " 单元（当前 " + curE + " / " + totalE + "，自本周计划创建起）")) + "\n";
+  out += "- 日复盘天数：" + reviewDays + " 天\n";
+  out += "- 每日最小量完成天数：" + minDays + " 天\n";
+  out += "- Origin 本周证据：" + mdField(review.originEvidence) + "\n";
+  out += "- 任务完成率（辅助）：" + (taskStats.total > 0
+    ? (taskStats.done + " / " + taskStats.total + "（" + Math.round(taskStats.done / taskStats.total * 100) + "%）")
+    : "—") + "\n\n";
+
+  out += "## 本周复盘\n\n";
+  out += "- 最大卡点：" + mdField(review.blocker) + "\n";
+  out += "- 有效的做法，保留：" + mdField(review.keep) + "\n";
+  out += "- 下周停止做什么：" + mdField(review.stop) + "\n";
+  out += "- 下周只改哪一个主要问题：" + mdField(review.adjust) + "\n\n";
+
+  out += "## 下周计划\n\n" + mdPlanBlock(nextPlan, "下周硬产出：") + "\n\n";
+
+  out += "## 每日复盘摘要\n\n";
+  let hasDaily = false;
+  for(let i = 0; i < 7; i++){
+    const k = keys[i];
+    const m = minOf(DB.sessions || [], function(x){ return x.d === k; });
+    const r = (DB.review || {})[k] || {};
+    if(!m && !r.show && !r.stuck && !r.next && !r.minDone) continue;
+    hasDaily = true;
+    out += "### " + k + "　" + fmtMin(m) + "\n";
+    if(r.show) out += "- 留下：" + mdField(r.show) + "\n";
+    if(r.stuck) out += "- 卡住：" + mdField(r.stuck) + "\n";
+    if(r.next) out += "- 明天第一件：" + mdField(r.next) + "\n";
+    if(r.minDone) out += "- 每日最小量：已完成\n";
+    out += "\n";
+  }
+  if(!hasDaily) out += "—\n";
+  out += "\n";
+
+  const successMsg = (monKey === currentMonKey() ? "本周复盘已复制" : "该周复盘已复制");
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(out).then(function(){ toast(successMsg); },
+      function(){ fallbackCopy(out, successMsg); });
+  } else { fallbackCopy(out, successMsg); }
+}
+function fallbackCopy(out, successMsg){
   const ta=document.createElement("textarea"); ta.value=out;
   ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta);
   ta.select();
-  try{ document.execCommand("copy"); toast("本周复盘已复制"); }
+  try{ document.execCommand("copy"); toast(successMsg || "本周复盘已复制"); }
   catch(e){ toast("复制失败，请用导出备份"); }
   ta.remove();
 }
@@ -4044,8 +4291,8 @@ document.getElementById("btnGo").onclick=()=>{
 };
 document.getElementById("btnReset").onclick=commitTimer;
 document.getElementById("btnManual").onclick=()=>openSessionSheet(-1, key(today()));
-document.getElementById("btnTasks").onclick=openTask;
 document.getElementById("todaySum").onclick=()=>switchTab("timeline");
+document.getElementById("weekNotice").onclick=openWeekReviewForPending;
 document.getElementById("yNextAdd").onclick=addYesterdayNextToTodos;
 document.getElementById("yNextStart").onclick=function(){ startTimer(true); };
 document.getElementById("yNextStart").setAttribute("aria-label", "按当前学科开始专注");
@@ -4080,7 +4327,7 @@ document.getElementById("fileIn").onchange=(e)=>{
   };
   r.readAsText(f);
 };
-document.getElementById("btnMd").onclick=exportMd;
+document.getElementById("btnMd").onclick=function(){ exportMd(); };
 document.getElementById("btnRestore").onclick=restorePrev;
 
 document.getElementById("tlPrev").onclick=function(){ const d=parseKey(TL_DAY); d.setDate(d.getDate()-1); tlSet(key(d)); };
