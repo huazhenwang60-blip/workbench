@@ -40,6 +40,14 @@
   --rail-muted: rgba(241, 237, 228, .52);
   --rail-line: rgba(241, 237, 228, .12);
   --rail-active: rgba(241, 237, 228, .075);
+  --rail-w: 236px;
+  --rail-gap: 18px;
+  --rail-glass-1: rgba(28, 42, 34, .88);
+  --rail-glass-2: rgba(10, 18, 14, .66);
+  --rail-border: rgba(255, 255, 255, .19);
+  --glass-bg: rgba(251, 250, 246, .64);
+  --glass-border: rgba(255, 255, 255, .64);
+  --glass-shadow: 0 18px 55px rgba(31, 44, 36, .18), inset 0 1px 0 rgba(255, 255, 255, .68), inset 0 -1px 0 rgba(255, 255, 255, .18);
   --shadow: 0 24px 70px rgba(31, 44, 36, .07), 0 2px 5px rgba(31, 44, 36, .035);
   --shadow-pop: 0 36px 100px rgba(9, 17, 13, .24);
   --deep-1: #225b4a;
@@ -84,6 +92,12 @@
     --rail-muted: rgba(240, 237, 227, .50);
     --rail-line: rgba(240, 237, 227, .11);
     --rail-active: rgba(240, 237, 227, .075);
+    --rail-glass-1: rgba(23, 36, 29, .90);
+    --rail-glass-2: rgba(6, 11, 8, .72);
+    --rail-border: rgba(255, 255, 255, .16);
+    --glass-bg: rgba(22, 30, 26, .72);
+    --glass-border: rgba(255, 255, 255, .14);
+    --glass-shadow: 0 18px 55px rgba(0, 0, 0, .36), inset 0 1px 0 rgba(255, 255, 255, .15), inset 0 -1px 0 rgba(255, 255, 255, .04);
     --shadow: 0 28px 80px rgba(0, 0, 0, .24), 0 2px 5px rgba(0, 0, 0, .16);
     --shadow-pop: 0 36px 100px rgba(0, 0, 0, .46);
     --deep-1: #1e5142;
@@ -92,10 +106,12 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; max-width: 100%; overflow-x: hidden; }
 body {
   margin: 0;
   min-height: 100vh;
+  max-width: 100%;
+  overflow-x: hidden;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--sans);
@@ -103,6 +119,9 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+@supports (overflow: clip) {
+  html, body { overflow-x: clip; }
 }
 body::before {
   content: "";
@@ -134,18 +153,45 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 /* ——— rail ——— */
 .rail {
   position: fixed;
-  inset: 0 auto 0 0;
+  top: var(--rail-gap);
+  left: var(--rail-gap);
+  bottom: var(--rail-gap);
   z-index: 30;
-  width: 256px;
+  width: var(--rail-w);
   display: flex;
   flex-direction: column;
-  padding: 30px 22px 24px;
-  background:
-    radial-gradient(430px 300px at 12% 0%, var(--rail-glow), transparent 70%),
-    var(--rail);
+  padding: 28px 18px 22px;
+  border: 1px solid var(--rail-border);
+  border-radius: 28px;
+  background: linear-gradient(145deg, var(--rail-glass-1), var(--rail-glass-2));
   color: var(--rail-ink);
-  border-right: 1px solid rgba(255, 255, 255, .055);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, .30), inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -1px 0 rgba(0, 0, 0, .22);
+  -webkit-backdrop-filter: blur(30px) saturate(1.55);
+  backdrop-filter: blur(30px) saturate(1.55);
+  overflow: hidden;
+  isolation: isolate;
 }
+.rail::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(340px 210px at 18% 0%, rgba(184, 229, 206, .20), transparent 67%),
+    linear-gradient(125deg, rgba(255, 255, 255, .11) 0%, transparent 30%, transparent 70%, rgba(255, 255, 255, .035) 100%);
+}
+.rail::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, .055);
+}
+.rail > * { position: relative; z-index: 1; }
 .brand {
   display: flex;
   align-items: center;
@@ -179,27 +225,42 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 }
 .brand-word { font-size: 16px; font-weight: 650; letter-spacing: .34em; line-height: 1; }
 .brand-sub { margin-top: 7px; font-size: 9px; letter-spacing: .19em; color: var(--rail-muted); text-transform: uppercase; }
-.rail-nav { margin-top: 62px; display: flex; flex-direction: column; gap: 5px; }
+.rail-nav { margin-top: 46px; position: relative; display: flex; flex-direction: column; gap: 4px; }
+.rail-nav .nav-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .15), rgba(255, 255, 255, .055));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .20), 0 8px 22px rgba(0, 0, 0, .16);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .46s cubic-bezier(.22, .8, .2, 1), width .3s ease, height .3s ease, opacity .2s ease;
+}
 .nav-item {
+  position: relative;
+  z-index: 1;
   width: 100%;
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 12px 13px;
   border: 1px solid transparent;
-  border-radius: 11px;
+  border-radius: 13px;
   background: transparent;
   color: var(--rail-muted);
   text-align: left;
-  transition: background .22s ease, color .22s ease, border-color .22s ease;
+  transition: color .24s ease;
 }
-.nav-item:hover { color: var(--rail-ink); background: rgba(255, 255, 255, .04); }
+.nav-item:hover { color: var(--rail-ink); background: transparent; }
 .nav-item.active {
   color: var(--rail-ink);
-  background: var(--rail-active);
-  border-color: rgba(255, 255, 255, .085);
+  background: transparent;
+  border-color: transparent;
 }
-.nav-item.active .icon { color: #c4dccf; }
+.nav-item.active .icon { color: #d2e7d9; filter: drop-shadow(0 0 8px rgba(196, 224, 208, .24)); }
 .nav-label { flex: 1; font-size: 14px; font-weight: 600; letter-spacing: .02em; }
 .nav-en { font-size: 9px; letter-spacing: .14em; text-transform: uppercase; opacity: .52; }
 .rail-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 18px; }
@@ -208,7 +269,7 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 .rail-meta { display: flex; justify-content: space-between; gap: 12px; font-size: 9px; letter-spacing: .13em; color: var(--rail-muted); text-transform: uppercase; }
 
 /* ——— main shell ——— */
-.main { margin-left: 256px; min-height: 100vh; position: relative; }
+.main { margin-left: calc(var(--rail-w) + var(--rail-gap) * 2); min-height: 100vh; position: relative; overflow-x: clip; }
 .topbar {
   position: sticky;
   top: 0;
@@ -288,6 +349,7 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 .card-hint { margin: 0 0 16px; color: var(--muted); font-size: 12px; line-height: 1.75; }
 .field-grid { display: grid; gap: 17px; }
 .field-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.field-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .field-label { color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .06em; line-height: 1.4; }
 .field-label .sub { margin-left: 7px; color: var(--faint); font-weight: 400; letter-spacing: .02em; }
@@ -341,11 +403,96 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 
 /* ——— monthly chart ——— */
 .chart { display: flex; flex-direction: column; gap: 12px; margin: 18px 0 6px; }
-.chart-row { display: grid; grid-template-columns: 74px minmax(0, 1fr) 26px; align-items: center; gap: 10px; font-size: 12px; }
+.chart-row { display: grid; grid-template-columns: 74px minmax(0, 1fr) 48px; align-items: center; gap: 10px; font-size: 12px; }
 .chart-label { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .chart-track { height: 5px; border-radius: 99px; background: var(--field); overflow: hidden; }
 .chart-fill { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--accent-2)); min-width: 3px; }
 .chart-count { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ——— tomato bridge ——— */
+.tomato-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 11px; margin: 16px 0 0; }
+.tomato-card .card-head.compact h2 { font-size: 17px; white-space: nowrap; }
+.tomato-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tomato-label { color: var(--muted); font-size: 10px; line-height: 1.35; letter-spacing: .03em; }
+.tomato-input-wrap { position: relative; display: flex; align-items: center; }
+.tomato-input {
+  width: 100%; height: 36px; padding: 0 26px 0 10px;
+  border: 1px solid var(--line); border-radius: 9px;
+  background: var(--field); color: var(--ink);
+  font-size: 13px; font-variant-numeric: tabular-nums; outline: none;
+  appearance: textfield; -moz-appearance: textfield;
+  transition: background .2s ease, border-color .2s ease;
+}
+.tomato-input::-webkit-inner-spin-button,
+.tomato-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.tomato-input:hover { background: var(--panel-2); }
+.tomato-input:focus { border-color: var(--accent-line); background: var(--field-focus); }
+.tomato-input::placeholder { color: var(--faint); }
+.tomato-unit { position: absolute; right: 10px; color: var(--faint); font-size: 10px; pointer-events: none; }
+.tomato-total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 17px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; letter-spacing: .03em; }
+.tomato-total strong { font-family: var(--serif); font-weight: 500; font-size: 25px; line-height: 1; color: var(--ink); letter-spacing: -.01em; }
+.tomato-note { margin: 11px 0 0; color: var(--faint); font-size: 10px; line-height: 1.75; }
+
+/* ——— review flow / monthly digest ——— */
+.flow-steps { list-style: none; padding: 0; margin: 16px 0 18px; display: flex; flex-direction: column; gap: 13px; }
+.flow-steps li { display: flex; align-items: flex-start; gap: 11px; }
+.flow-index { flex: 0 0 auto; width: 23px; height: 23px; display: grid; place-items: center; border: 1px solid var(--accent-line); border-radius: 50%; color: var(--accent); font-size: 10px; font-variant-numeric: tabular-nums; line-height: 1; }
+.flow-steps li > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.flow-steps strong { color: var(--ink-2); font-size: 12px; font-weight: 600; line-height: 1.5; }
+.flow-steps span:not(.flow-index) { color: var(--muted); font-size: 11px; line-height: 1.65; }
+.flow-output-link { margin-top: 2px; }
+.digest-list { margin-top: 15px; }
+.digest-item { padding: 13px 0; border-top: 1px solid var(--line); }
+.digest-item:first-child { border-top: 0; padding-top: 2px; }
+.digest-date { display: block; margin-bottom: 6px; color: var(--accent); font-size: 10px; letter-spacing: .05em; }
+.digest-text { margin: 0; color: var(--ink-2); font-size: 12px; line-height: 1.75; overflow-wrap: anywhere; }
+.digest-text .k { color: var(--muted); font-size: 10px; letter-spacing: .05em; margin-right: 7px; }
+.digest-text + .digest-text { margin-top: 4px; }
+
+/* ——— strategy plan entry & reader ——— */
+.strategy-plan-entry {
+  display: flex; align-items: center; justify-content: space-between; gap: 25px;
+  margin-bottom: 20px; padding: 27px 30px; overflow: hidden; position: relative;
+  background: linear-gradient(120deg, var(--panel) 0%, var(--panel-2) 100%);
+}
+.strategy-plan-entry::after {
+  content: "ZERO";
+  position: absolute; right: 18px; bottom: -25px; z-index: 0;
+  font-family: var(--serif); font-size: 116px; line-height: 1; letter-spacing: .08em;
+  color: var(--ink); opacity: .035; pointer-events: none; user-select: none;
+}
+.plan-entry-copy { position: relative; z-index: 1; min-width: 0; }
+.plan-entry-copy .card-head { margin-bottom: 8px; }
+.plan-entry-copy .card-hint { max-width: 50em; margin-bottom: 13px; }
+.plan-entry-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted); font-size: 10px; letter-spacing: .04em; }
+.plan-entry-meta .dot { width: 40px; height: 1px; background: var(--line-strong); }
+.plan-stats { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 16px; }
+.plan-stats span { display: inline-flex; align-items: baseline; gap: 7px; color: var(--muted); font-size: 10px; letter-spacing: .03em; }
+.plan-stats strong { font-family: var(--serif); font-size: 25px; line-height: 1; font-weight: 500; color: var(--ink); }
+.plan-entry-action { position: relative; z-index: 1; flex: 0 0 auto; }
+.plan-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.plan-tools .btn { min-height: 34px; padding: 6px 12px; font-size: 11px; }
+.plan-tools .btn[hidden] { display: none; }
+.plan-meta { margin: 8px 0 18px; color: var(--muted); font-size: 10px; letter-spacing: .03em; line-height: 1.7; }
+.plan-view { max-width: 66ch; }
+.plan-view h2 { margin: 29px 0 11px; padding-top: 23px; border-top: 1px solid var(--line); font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 1.25; letter-spacing: -.015em; }
+.plan-view h2:first-child { margin-top: 4px; padding-top: 0; border-top: 0; }
+.plan-view h3 { margin: 25px 0 9px; color: var(--accent); font-size: 13px; font-weight: 650; letter-spacing: .06em; }
+.plan-view h4 { margin: 18px 0 7px; color: var(--ink); font-size: 13px; font-weight: 650; }
+.plan-view p { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; line-height: 1.85; }
+.plan-view ul, .plan-view ol { margin: 0 0 16px; padding-left: 19px; display: flex; flex-direction: column; gap: 7px; color: var(--ink-2); font-size: 13px; line-height: 1.82; }
+.plan-view li { padding-left: 4px; }
+.plan-view li::marker { color: var(--accent); }
+.plan-view strong { color: var(--ink); font-weight: 650; }
+.plan-view code { padding: 1px 5px; border-radius: 4px; background: var(--field); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; }
+.plan-textarea { min-height: 500px; font-size: 13px; line-height: 1.82; }
+.plan-editor-note { margin: 0 0 12px; color: var(--muted); font-size: 11px; line-height: 1.8; }
+.plan-drawer { width: min(710px, 100%); }
+
+/* ——— data modal groups ——— */
+.data-group-label { margin: 20px 0 8px; color: var(--faint); font-size: 9px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
+.data-actions.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.data-actions.two-col .btn { justify-content: center; padding-left: 10px; padding-right: 10px; font-size: 11px; }
 
 /* ——— buttons ——— */
 .btn {
@@ -387,12 +534,12 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 .decision-body .k { color: var(--muted); font-size: 10px; letter-spacing: .07em; margin-right: 7px; }
 
 /* ——— output page ——— */
-.output-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 23px; }
+.output-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 23px; max-width: 100%; min-width: 0; }
 .filter-row { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
 .filter-chip { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 999px; padding: 7px 12px; font-size: 11px; letter-spacing: .02em; transition: background .2s ease, color .2s ease, border-color .2s ease; }
 .filter-chip:hover { border-color: var(--line-strong); color: var(--ink-2); }
 .filter-chip.active { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); font-weight: 600; }
-.output-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.output-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 100%; min-width: 0; }
 .output-card {
   display: flex; flex-direction: column; gap: 10px; min-width: 0;
   padding: 22px 22px 19px; border-radius: 18px;
@@ -403,16 +550,17 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 }
 .output-card:hover { transform: translateY(-2px); border-color: var(--accent-line); box-shadow: var(--shadow); }
 .output-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.output-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.output-card > * { min-width: 0; }
+.output-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; min-width: 0; }
 .output-date { padding-top: 2px; color: var(--muted); font-size: 10px; letter-spacing: .1em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .output-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
-.tag { display: inline-flex; align-items: center; min-height: 22px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); background: var(--panel-2); font-size: 10px; line-height: 1.2; letter-spacing: .03em; white-space: nowrap; }
+.tag { display: inline-flex; align-items: center; min-height: 22px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); background: var(--panel-2); font-size: 10px; line-height: 1.2; letter-spacing: .03em; white-space: nowrap; max-width: 100%; }
 .tag.subject { color: var(--accent); border-color: var(--accent-line); background: var(--accent-soft); }
-.output-title { margin: 3px 0 0; font-family: var(--serif); font-size: 22px; font-weight: 500; line-height: 1.46; letter-spacing: -.01em; overflow-wrap: anywhere; }
-.output-result { display: flex; align-items: baseline; gap: 8px; color: var(--ink-2); font-size: 12px; line-height: 1.65; overflow-wrap: anywhere; }
+.output-title { margin: 3px 0 0; font-family: var(--serif); font-size: 22px; font-weight: 500; line-height: 1.46; letter-spacing: -.01em; overflow-wrap: anywhere; word-break: break-word; }
+.output-result { display: flex; align-items: baseline; gap: 8px; color: var(--ink-2); font-size: 12px; line-height: 1.65; overflow-wrap: anywhere; word-break: break-word; }
 .output-result .label { flex: 0 0 auto; color: var(--muted); font-size: 10px; letter-spacing: .06em; }
-.output-feedback { margin: 0; color: var(--ink-2); font-size: 13px; line-height: 1.75; white-space: pre-line; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.output-next { display: flex; gap: 8px; align-items: flex-start; margin-top: 2px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
+.output-feedback { margin: 0; color: var(--ink-2); font-size: 13px; line-height: 1.75; white-space: pre-line; overflow-wrap: anywhere; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.output-next { display: flex; gap: 8px; align-items: flex-start; margin-top: 2px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
 .output-next .arrow { color: var(--accent); flex: 0 0 auto; margin-top: 2px; }
 .output-recheck { color: var(--muted); font-size: 10px; letter-spacing: .04em; }
 .empty-state { grid-column: 1 / -1; padding: 58px 24px 54px; text-align: center; background: var(--panel); border: 1px dashed var(--line-strong); border-radius: 20px; }
@@ -423,9 +571,10 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 /* ——— overlays ——— */
 .overlay { position: fixed; inset: 0; z-index: 60; display: flex; background: rgba(6, 10, 8, .50); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
 .overlay[hidden] { display: none !important; }
-#outputOverlay { justify-content: flex-end; align-items: stretch; }
+#outputOverlay, #planOverlay { justify-content: flex-end; align-items: stretch; }
 #dataOverlay { justify-content: center; align-items: center; padding: 18px; }
 .drawer { display: flex; flex-direction: column; width: min(570px, 100%); height: 100%; background: var(--panel); border-left: 1px solid var(--line); box-shadow: -25px 0 90px rgba(0, 0, 0, .24); animation: drawerIn .32s cubic-bezier(.22, .61, .36, 1) both; overflow-y: auto; }
+.drawer.plan-drawer { width: min(710px, 100%); }
 @keyframes drawerIn { from { opacity: .4; transform: translateX(28px); } to { opacity: 1; transform: translateX(0); } }
 .drawer-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 30px 30px 8px; }
 .drawer-head .eyebrow { margin-bottom: 10px; }
@@ -477,21 +626,38 @@ input[type="date"].input { font-variant-numeric: tabular-nums; }
   .topbar { height: 62px; padding: 0 22px; }
   .crumb { display: none; }
   .topbar-right { gap: 13px; }
-  .content { padding: 27px 20px 112px; }
+  .content { padding: 27px 20px calc(118px + env(safe-area-inset-bottom)); }
   .view { animation-duration: .3s; }
   .mobile-nav {
     display: flex;
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-    justify-content: space-around; gap: 3px;
-    padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
-    background: var(--nav-bg);
-    border-top: 1px solid var(--line);
-    -webkit-backdrop-filter: blur(18px) saturate(1.15);
-    backdrop-filter: blur(18px) saturate(1.15);
+    position: fixed; left: 14px; right: 14px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 40;
+    gap: 2px; padding: 6px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: var(--glass-shadow);
+    -webkit-backdrop-filter: blur(28px) saturate(1.55);
+    backdrop-filter: blur(28px) saturate(1.55);
+    overflow: hidden;
+    isolation: isolate;
   }
-  .mobile-nav-item { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 7px 4px 6px; border: 1px solid transparent; border-radius: 11px; background: transparent; color: var(--muted); font-size: 10px; line-height: 1.2; letter-spacing: .02em; }
+  .mobile-nav::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: linear-gradient(135deg, rgba(255, 255, 255, .28) 0%, transparent 36%, transparent 68%, rgba(255, 255, 255, .10) 100%);
+  }
+  .mobile-nav .nav-thumb {
+    position: absolute; top: 0; left: 0; z-index: 0;
+    border-radius: 18px;
+    border: 1px solid var(--accent-line);
+    background: linear-gradient(135deg, var(--accent-soft), rgba(255, 255, 255, .16));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), 0 4px 14px rgba(34, 91, 75, .07);
+    opacity: 0; pointer-events: none;
+    transition: transform .46s cubic-bezier(.22, .8, .2, 1), width .3s ease, height .3s ease, opacity .2s ease;
+  }
+  .mobile-nav-item { position: relative; z-index: 1; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 7px 4px 6px; border: 1px solid transparent; border-radius: 18px; background: transparent; color: var(--muted); font-size: 10px; line-height: 1.2; letter-spacing: .02em; transition: color .24s ease; }
   .mobile-nav-item .icon { width: 19px; height: 19px; }
-  .mobile-nav-item.active { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-line); }
+  .mobile-nav-item.active { color: var(--accent); background: transparent; border-color: transparent; }
+  .mobile-nav-item.active .icon { filter: drop-shadow(0 0 8px rgba(34, 91, 75, .18)); }
   .review-grid, .strategy-grid { grid-template-columns: minmax(0, 1fr); }
   .review-aside { position: static; }
   .strategy-wide { grid-column: auto; }
@@ -504,13 +670,16 @@ input[type="date"].input { font-variant-numeric: tabular-nums; }
   .card { padding: 23px 21px; border-radius: 18px; }
   .review-main, .review-aside, .strategy-col { gap: 16px; }
   .review-grid, .strategy-grid { gap: 16px; }
-  .field-grid.two { grid-template-columns: minmax(0, 1fr); }
+  .field-grid.two, .field-grid.three { grid-template-columns: minmax(0, 1fr); }
+  .strategy-plan-entry { flex-direction: column; align-items: flex-start; gap: 20px; padding: 24px 21px; }
+  .plan-entry-action { width: 100%; }
+  .plan-entry-action .btn { width: 100%; }
   .output-list { grid-template-columns: minmax(0, 1fr); gap: 13px; }
   .output-toolbar { align-items: flex-start; }
   .output-toolbar .btn { flex: 0 0 auto; }
   .decision { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
   .card-adjust { box-shadow: 0 20px 45px rgba(17, 53, 42, .20); }
-  .toast { bottom: calc(82px + env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(96px + env(safe-area-inset-bottom)); }
   .output-card:hover { transform: none; }
 }
 @media (max-width: 520px) {
@@ -606,6 +775,7 @@ input[type="date"].input { font-variant-numeric: tabular-nums; }
     </button>
 
     <nav class="rail-nav" aria-label="主要导航">
+      <span class="nav-thumb" aria-hidden="true"></span>
       <button class="nav-item active" type="button" data-view="week" aria-current="page">
         <svg class="icon" aria-hidden="true"><use href="#i-week"></use></svg>
         <span class="nav-label">周复盘</span><span class="nav-en">Weekly</span>
@@ -697,19 +867,36 @@ input[type="date"].input { font-variant-numeric: tabular-nums; }
           </div>
 
           <aside class="review-aside">
-            <article class="card outputs-card">
+            <article class="card tomato-card">
               <div class="card-head compact">
-                <div><span class="num">OUTPUT</span><h2>本周输出</h2></div>
-                <span class="count-badge" id="weekOutputCount">0</span>
+                <div><span class="num">FROM TOMATO</span><h2>番茄Todo 快照</h2></div>
+                <span class="count-badge" id="weekTomatoTotalBadge">0.0h</span>
               </div>
-              <p class="card-hint">没有输出，就没有反馈。</p>
-              <div class="week-outputs" id="weekOutputs"></div>
-              <button class="link-btn" id="weekAllOutputs" type="button">查看全部输出 →</button>
-              <button class="btn btn-ghost btn-block" id="weekAddOutput" type="button">
-                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"></use></svg> 记一条输出
-              </button>
+              <p class="card-hint">把番茄Todo里本周各待办集的时长抄进来。这里不计时，只接收执行结果。</p>
+              <div class="tomato-grid">
+                <label class="tomato-field"><span class="tomato-label">数学</span><span class="tomato-input-wrap"><input class="tomato-input" id="weekTomatoMath" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"><span class="tomato-unit">h</span></span></label>
+                <label class="tomato-field"><span class="tomato-label">英语</span><span class="tomato-input-wrap"><input class="tomato-input" id="weekTomatoEn" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"><span class="tomato-unit">h</span></span></label>
+                <label class="tomato-field"><span class="tomato-label">经济学综合</span><span class="tomato-input-wrap"><input class="tomato-input" id="weekTomatoEcon" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"><span class="tomato-unit">h</span></span></label>
+                <label class="tomato-field"><span class="tomato-label">课程复习</span><span class="tomato-input-wrap"><input class="tomato-input" id="weekTomatoCourse" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"><span class="tomato-unit">h</span></span></label>
+                <label class="tomato-field"><span class="tomato-label">项目</span><span class="tomato-input-wrap"><input class="tomato-input" id="weekTomatoOrigin" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"><span class="tomato-unit">h</span></span></label>
+                <label class="tomato-field"><span class="tomato-label">复盘</span><span class="tomato-input-wrap"><input class="tomato-input" id="weekTomatoReview" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"><span class="tomato-unit">h</span></span></label>
+              </div>
+              <div class="tomato-total"><span>本周合计</span><strong id="weekTomatoTotal">0.0 h</strong></div>
+              <p class="tomato-note">只填小时数，可保留一位小数（6.5）。没有的科目填 0 或留空。每月会自动汇总。</p>
             </article>
-            <p class="mantra">复盘不是审判，是校正。</p>
+            <article class="card flow-card">
+              <div class="card-head compact">
+                <div><span class="num">FLOW</span><h2>复盘流程</h2></div>
+              </div>
+              <ol class="flow-steps">
+                <li><span class="flow-index">1</span><div><strong>接收执行数据</strong><span>番茄Todo 的本周时长，填进左边快照</span></div></li>
+                <li><span class="flow-index">2</span><div><strong>查看证据</strong><span>输出与反馈只在「输出」页记录和维护</span></div></li>
+                <li><span class="flow-index">3</span><div><strong>做判断</strong><span>写下本周证据、有效做法、卡点</span></div></li>
+                <li><span class="flow-index">4</span><div><strong>做一个调整</strong><span>下周只改一件事，然后下一周再看结果</span></div></li>
+              </ol>
+              <button class="btn btn-ghost btn-block flow-output-link" type="button" data-view="outputs">打开输出反馈 →</button>
+            </article>
+            <p class="mantra">周复盘 = 看一周证据，只调整下周。</p>
           </aside>
         </div>
       </section>
@@ -721,7 +908,7 @@ input[type="date"].input { font-variant-numeric: tabular-nums; }
           <div class="page-head-grid">
             <div>
               <h1 class="display" id="monthHeading">月复盘</h1>
-              <p class="lede">把四周连成一条线：哪些变化是真的，哪些只是波动。</p>
+              <p class="lede">周复盘调整下一周；月复盘把四周收成趋势，只决定继续、停止和开始。</p>
             </div>
             <div class="period-switcher" aria-label="切换复盘月">
               <button class="icon-btn" id="monthPrev" type="button" aria-label="上一个月"><svg class="icon" aria-hidden="true"><use href="#i-left"></use></svg></button>
@@ -737,16 +924,15 @@ input[type="date"].input { font-variant-numeric: tabular-nums; }
         <div class="review-grid">
           <div class="review-main">
             <article class="card">
-              <div class="card-head"><span class="num">01</span><h2>本月证据</h2></div>
-              <p class="card-hint">这个月最重要的变化是什么？哪些输出、成绩或反馈支持这个判断？</p>
+              <div class="card-head"><span class="num">01</span><h2>本月趋势</h2></div>
+              <p class="card-hint">不要重复每周的流水账：四周连起来看，什么变化像趋势，什么只是波动？</p>
               <textarea class="textarea textarea-lg" id="monthEvidence" placeholder="例如：从“看懂”转向“能独立写出来”；模拟卷的错误从概念转向审题……"></textarea>
             </article>
 
             <article class="card">
               <div class="card-head"><span class="num">02</span><h2>本月判断</h2></div>
-              <div class="field-grid two">
+              <div class="field-grid three">
                 <label class="field"><span class="field-label">继续做<span class="sub">保留</span></span><textarea class="textarea" id="monthKeep" placeholder="哪些做法值得带入下个月？"></textarea></label>
-                <label class="field"><span class="field-label">最大卡点<span class="sub">障碍</span></span><textarea class="textarea" id="monthBlocker" placeholder="这个月反复卡在哪里？"></textarea></label>
                 <label class="field"><span class="field-label">停止做<span class="sub">减去</span></span><textarea class="textarea" id="monthStop" placeholder="哪些投入产出不对等？"></textarea></label>
                 <label class="field"><span class="field-label">开始做<span class="sub">新增</span></span><textarea class="textarea" id="monthStart" placeholder="下个月要新增哪一件小而关键的事？"></textarea></label>
               </div>
@@ -763,18 +949,23 @@ input[type="date"].input { font-variant-numeric: tabular-nums; }
           </div>
 
           <aside class="review-aside">
-            <article class="card outputs-card">
+            <article class="card tomato-card">
               <div class="card-head compact">
-                <div><span class="num">OUTPUT</span><h2>本月输出</h2></div>
-                <span class="count-badge" id="monthOutputCount">0</span>
+                <div><span class="num">FROM TOMATO</span><h2>本月专注快照</h2></div>
+                <span class="count-badge" id="monthTomatoWeeks">0 周</span>
               </div>
-              <p class="card-hint">按科目看输出次数，不看小时数。</p>
-              <div id="monthOutputChart"></div>
-              <button class="btn btn-ghost btn-block" id="monthAddOutput" type="button">
-                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"></use></svg> 记一条输出
-              </button>
+              <p class="card-hint">由本月各周复盘的番茄Todo快照自动相加，不在这里计时。</p>
+              <div id="monthTomatoChart"></div>
+              <p class="tomato-note">已汇总 <span id="monthTomatoWeekCount">0</span> 个周快照。缺少的周先回周复盘补填。</p>
             </article>
-            <p class="mantra">月度看趋势，不看一天的起伏。</p>
+            <article class="card digest-card">
+              <div class="card-head compact">
+                <div><span class="num">RECAP</span><h2>四周的调整</h2></div>
+              </div>
+              <p class="card-hint">自动摘录本月周复盘里的“下周主线”和“只改一件事”。</p>
+              <div class="digest-list" id="monthWeeklyDigest"></div>
+            </article>
+            <p class="mantra">月复盘 = 看四周趋势，决定下个月的战略。</p>
           </aside>
         </div>
       </section>
@@ -810,13 +1001,29 @@ input[type="date"].input { font-variant-numeric: tabular-nums; }
           <div class="page-head-grid">
             <div>
               <h1 class="display" id="strategyHeading">战略</h1>
-              <p class="lede">方向不是写出来的，是在一次次复盘和调整中活出来的。</p>
+              <p class="lede">先看当前战略，再让每周与每月的证据来决定是否调整它。</p>
             </div>
             <div class="period-switcher">
               <span class="period-label" id="strategyExam"></span>
             </div>
           </div>
         </header>
+
+        <article class="card strategy-plan-entry">
+          <div class="plan-entry-copy">
+            <div class="card-head"><span class="num">PLAN</span><h2>当前战略</h2></div>
+            <p class="card-hint">把《战略计划》《数学二学习计划》《英语一学习计划》《经济学综合计划》《Origin 执行计划》编排成的一页作战图。</p>
+            <div class="plan-stats">
+              <span><strong>3</strong>道闸门</span>
+              <span><strong>4</strong>科打法</span>
+              <span><strong>3</strong>件作品</span>
+            </div>
+            <div class="plan-entry-meta"><span>5 份文档</span><span class="dot"></span><span id="planUpdatedLabel">更新于 2026.12.23</span></div>
+          </div>
+          <div class="plan-entry-action">
+            <button class="btn btn-primary" id="strategyOpenPlan" type="button">查看当前战略 <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+          </div>
+        </article>
 
         <div class="strategy-grid">
           <div class="strategy-col">
@@ -860,6 +1067,7 @@ input[type="date"].input { font-variant-numeric: tabular-nums; }
     </main>
 
     <nav class="mobile-nav" aria-label="主要导航（手机）">
+      <span class="nav-thumb" aria-hidden="true"></span>
       <button class="mobile-nav-item active" type="button" data-view="week" aria-current="page">
         <svg class="icon" aria-hidden="true"><use href="#i-week"></use></svg><span>周复盘</span>
       </button>
@@ -940,6 +1148,38 @@ input[type="date"].input { font-variant-numeric: tabular-nums; }
   </aside>
 </div>
 
+<!-- ———————————————————— 当前战略阅读器 ———————————————————— -->
+<div class="overlay" id="planOverlay" hidden>
+  <aside class="drawer plan-drawer" role="dialog" aria-modal="true" aria-labelledby="planTitle">
+    <header class="drawer-head">
+      <div>
+        <p class="eyebrow">CURRENT STRATEGY</p>
+        <h2 id="planTitle">当前战略</h2>
+        <p class="plan-meta" id="planMeta"></p>
+      </div>
+      <div class="plan-tools">
+        <button class="btn btn-ghost" id="planCopy" type="button">复制</button>
+        <button class="btn btn-ghost" id="planEdit" type="button">编辑</button>
+        <button class="modal-close" id="planClose" type="button" aria-label="关闭当前战略">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+    </header>
+    <div class="drawer-body">
+      <div class="plan-view" id="planView"></div>
+      <div id="planEditor" hidden>
+        <p class="plan-editor-note">直接粘贴新版战略 Markdown 即可。保存后会替换当前战略；原版可以在导出 JSON 里找回。</p>
+        <textarea class="textarea plan-textarea" id="planText" spellcheck="false"></textarea>
+        <div class="drawer-actions">
+          <span class="spacer"></span>
+          <button class="btn btn-ghost" id="planCancel" type="button">取消</button>
+          <button class="btn btn-primary" id="planSave" type="button">保存战略</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
 <!-- ———————————————————— 数据与备份 ———————————————————— -->
 <div class="overlay" id="dataOverlay" hidden>
   <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dataTitle">
@@ -954,13 +1194,29 @@ input[type="date"].input { font-variant-numeric: tabular-nums; }
     </header>
     <p style="margin-top:12px">所有内容只保存在当前设备的浏览器里。没有账号，没有云同步，也不会上传。请定期导出备份。</p>
     <div class="data-stats" id="dataSummary"></div>
+    <div class="data-group-label">备份与导入</div>
     <div class="data-actions">
       <button class="btn btn-primary" id="exportBtn" type="button">
         <svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"></use></svg> 导出 JSON 备份
       </button>
+      <button class="btn btn-ghost" id="exportMdBtn" type="button">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-output"></use></svg> 导出 Markdown 完整复盘
+      </button>
       <button class="btn btn-ghost" id="importBtn" type="button">
         <svg class="icon icon-sm" aria-hidden="true"><use href="#i-upload"></use></svg> 导入 JSON 备份
       </button>
+    </div>
+    <div class="data-group-label">交给 AI 继续调整战略</div>
+    <div class="data-actions two-col">
+      <button class="btn btn-ghost" id="copyWeekAi" type="button">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-output"></use></svg> 复制本周复盘包
+      </button>
+      <button class="btn btn-ghost" id="copyMonthAi" type="button">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-month"></use></svg> 复制本月复盘包
+      </button>
+    </div>
+    <div class="data-group-label">旧版数据</div>
+    <div class="data-actions">
       <button class="btn btn-ghost" id="migrateBtn" type="button">
         <svg class="icon icon-sm" aria-hidden="true"><use href="#i-refresh"></use></svg> 从旧版 v2.6.0 补充周复盘
       </button>
@@ -982,7 +1238,7 @@ const DATA = {"start":"2026-12-12","exam":"2027-12-25"};
 
   const STORAGE_KEY = 'zero_v2';
   const LEGACY_KEY = 'ky_workbench_v1';
-  const APP_VERSION = '2.0.0';
+  const APP_VERSION = '2.0.1';
   const APP_BUILD = '2026-12-23';
 
   const SUBJECTS = [
@@ -998,6 +1254,14 @@ const DATA = {"start":"2026-12-12","exam":"2027-12-25"};
   SUBJECTS.forEach(function (s) { SUBJECT_LABELS[s.key] = s.label; });
 
   const OUTPUT_TYPES = ['闭卷回忆', '做题', '模拟', '讲解', '写作', '项目产出', '其他'];
+  const TOMATO_FIELDS = [
+    { id: 'weekTomatoMath', key: 'math', label: '数学' },
+    { id: 'weekTomatoEn', key: 'en', label: '英语' },
+    { id: 'weekTomatoEcon', key: 'econ', label: '经济学综合' },
+    { id: 'weekTomatoCourse', key: 'course', label: '课程复习' },
+    { id: 'weekTomatoOrigin', key: 'origin', label: '项目' },
+    { id: 'weekTomatoReview', key: 'review', label: '复盘' }
+  ];
 
   const WEEK_FIELD_MAP = {
     weekEvidence: 'evidence',
@@ -1024,6 +1288,72 @@ const DATA = {"start":"2026-12-12","exam":"2027-12-25"};
   };
   const VIEW_LABELS = { week: '周复盘', month: '月复盘', outputs: '输出与反馈', strategy: '战略' };
   const EXAM_DATE = (typeof DATA !== 'undefined' && DATA && DATA.exam) ? DATA.exam : '2027-12-25';
+  const DEFAULT_STRATEGY_PLAN = `## 目标坐标
+
+- 目标：北京大学软件与微电子学院 · 085400 电子信息（04 金融科技方向）。
+- 初试：2027.12.25；科目：思想政治理论、英语一、数学二、经济学综合。
+- 分数观：不要求四科同时顶格。数学二 135（交付）/ 140（上限），英语一 78 / 82，经济学综合 120–125（冲 130）。406 已是很有竞争力的分数；把 440 当目标，会把时间投给边际收益最低的科目。
+- 以当年官方招生目录和复试通知为准；2027 年 9 月必须复核科目、推免名额、真题风格和复试细则。
+
+## 一句话战略
+
+用 2027 年 12 月的一次初试换门票；用 2026.12–2027.08 换三件能讲清楚的作品。2027.9.1 之后，一行代码都不碰。
+
+## 三道硬闸门
+
+- **2027.6.30**：Origin 最小链路跑通。
+- **2027.8.31**：所有项目冻结，论文定稿。
+- **2027.9.1**：项目时间清零，只做初试；2027.9–10 政治启动、四科强化、10 月正式报名；11–12 全真模考与错题回炉。
+
+## 四科打法
+
+- **数学二**：高数 → 线代 → 强化 → 真题 → 冲刺。每天 30 分钟算力训练；每天看课 ≤40 分钟，且不超过数学总时间的 30%；例题先做再听；1000 题先做 A 组。把“看完课”当“学完”，是最大的自欺。
+- **英语一**：每天 30–90 分钟，靠日更不靠突击。阅读错因四分类；同义替换词库；作文三稿制。每周听口副轨 ≤45 分钟。六级是副产品，2027 年 6 月顺手考到 550+。
+- **经济学综合**：10 道大题（微观 5 + 宏观 5），全是推导、计算与政策分析。每章 3–5 张推导卡（假设 → 条件 → 结论 → 坑）；每天 15 分钟计算；论述用四段式。先微观后宏观，不靠背名词解释。
+- **Origin**：每周 ≤10 小时，只在周三 19:00–22:00 与周日 14:00–18:00。研究设计 > 真实数据 > 能演示 > 视觉 > 代码质量。不做 App、3D、社交、商业化、模型训练；只做一条最小链路。
+
+## 现在的最近一步（2026.12 → 2027.02）
+
+- 数学：高数基础收尾 → 寒假主段（高数下 + 线代第一轮）；算力训练立刻开始，哪怕当天只学 2 小时。
+- 英语：保持每日 30–90 分钟，继续已有的阅读 SOP；不重开一套方法。
+- 经济学综合：确认教材与真题；启动前先准备，不提前陷入细节。
+- Origin：阶段 0 的一页纸方案、Oli 人设卡、研究假设先行；2027.2.28 命令行 Demo 能触发一次干预。
+
+## 三件作品（三条证据链）
+
+- **层 1｜本地化视频数据分析平台**：回答“你会不会独立建系统”。2027.1–2，6 周 × 6h = 36h；只做 P0；干净电脑 10 分钟能跑。
+- **层 2｜Origin**：回答“你会不会做研究”。2027.2–8，每周 ≤10h、累计 ≤200h；交付真实数据 + 一篇论文。
+- **层 3｜Lending Club 违约预测**：回答“你懂不懂金融业务”。2027.6，3 周 × 8h = 24h；一个 notebook + 一页结论，不做 dashboard。
+
+## 职业主锚
+
+- 主锚：金融风控 / 模型与策略。
+- 副锚：资管与投研的数据 / 工具。
+- 合规科技：只作为知识面和复试表达，不做主航道。
+
+## 精力与边界
+
+- 数学是唯一不许砍的科目；如果一周数学 <18 小时，下周项目时间清零。
+- 项目延期超过 2 周：砍功能，不延期里程碑。
+- 每周至少留半天完全不学习；睡眠 7.5 小时、运动 3 次、每天一顿正经饭。
+- 2027.9.1 之后想碰项目：写进“考后清单”，然后立刻去做一套数学卷。
+- 想学新工具：先回答“服务哪个交付物、何时交付”；答不出就进 30 天冷却清单。
+- 连续 3 天没完成当天第一动作：目标砍到“只做 25 分钟”，其他全部取消，先恢复节奏。
+
+## 复盘节奏
+
+- **随时**：在「输出反馈」记录一次闭卷、做题、模拟或讲解的结果与反馈。输出只在「输出」页维护。
+- **每周日 21:00**：30 分钟验收会。把番茄Todo各待办集的周时长填进周复盘；只回答“这周留下了什么可展示的东西”，只改一个变量。
+- **每月**：把四周周复盘收束成趋势，决定继续、停止、开始什么，再更新当前战略。
+- 每次调整都写进周/月复盘；战略页的“近期调整”会自动沉淀。
+
+## 文档来源
+
+- 《战略计划》（2026.12.12）
+- 《数学二学习计划》（2026.12.12）
+- 《英语一学习计划》（2026.12.12）
+- 《经济学综合计划》（2026.12.12）
+- 《Origin 执行计划》（2026.12.12）`;
 
   function $(id) { return document.getElementById(id); }
   function pad2(n) { return n < 10 ? '0' + n : '' + n; }
@@ -1092,14 +1422,26 @@ const DATA = {"start":"2026-12-12","exam":"2027-12-25"};
   }
 
   /* ———————————————————— data model ———————————————————— */
+  function blankTomato() {
+    return { math: 0, en: 0, econ: 0, course: 0, origin: 0, review: 0 };
+  }
+  function normalizeTomato(t) {
+    const out = blankTomato();
+    t = t && typeof t === 'object' ? t : {};
+    Object.keys(out).forEach(function (key) {
+      const n = Number(t[key]);
+      out[key] = Number.isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : 0;
+    });
+    return out;
+  }
   function blankWeek() {
-    return { evidence: '', keep: '', blocker: '', stop: '', focusNext: '', adjust: '', updatedAt: 0 };
+    return { evidence: '', keep: '', blocker: '', stop: '', focusNext: '', adjust: '', tomato: blankTomato(), updatedAt: 0 };
   }
   function blankMonth() {
     return { evidence: '', keep: '', blocker: '', stop: '', start: '', adjust: '', updatedAt: 0 };
   }
   function blankStrategy() {
-    return { goal: '', focus: '', thesis: '', constraints: '', assumptions: '', updatedAt: 0 };
+    return { goal: '', focus: '', thesis: '', constraints: '', assumptions: '', plan: DEFAULT_STRATEGY_PLAN, planUpdatedAt: Date.now(), updatedAt: 0 };
   }
   function emptyStore() {
     return {
@@ -1144,6 +1486,7 @@ const DATA = {"start":"2026-12-12","exam":"2027-12-25"};
           const field = WEEK_FIELD_MAP[id];
           rec[field] = txt(v[field]);
         });
+        rec.tomato = normalizeTomato(v.tomato);
         rec.updatedAt = Number(v.updatedAt) || 0;
         s.weeklyReviews[k] = rec;
       });
@@ -1168,12 +1511,15 @@ const DATA = {"start":"2026-12-12","exam":"2027-12-25"};
         s.strategy[field] = txt(o.strategy[field]);
       });
       s.strategy.updatedAt = Number(o.strategy.updatedAt) || 0;
+      s.strategy.plan = typeof o.strategy.plan === 'string' ? o.strategy.plan : DEFAULT_STRATEGY_PLAN;
+      s.strategy.planUpdatedAt = Number(o.strategy.planUpdatedAt) || Date.now();
     }
     return s;
   }
   function hasWeekContent(rec) {
     if (!rec) return false;
-    return !!(txt(rec.evidence).trim() || txt(rec.keep).trim() || txt(rec.blocker).trim() || txt(rec.stop).trim() || txt(rec.focusNext).trim() || txt(rec.adjust).trim());
+    const hasTomato = rec.tomato && Object.keys(rec.tomato).some(function (k) { return Number(rec.tomato[k]) > 0; });
+    return !!(txt(rec.evidence).trim() || txt(rec.keep).trim() || txt(rec.blocker).trim() || txt(rec.stop).trim() || txt(rec.focusNext).trim() || txt(rec.adjust).trim() || hasTomato);
   }
   function hasMonthContent(rec) {
     if (!rec) return false;
@@ -1321,63 +1667,106 @@ const DATA = {"start":"2026-12-12","exam":"2027-12-25"};
     if (a.date !== b.date) return String(b.date).localeCompare(String(a.date));
     return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
   }
+  function formatHours(n) {
+    const v = Math.round((Number(n) || 0) * 10) / 10;
+    return (Math.round(v) === v ? String(v) : v.toFixed(1)) + ' h';
+  }
 
   /* ———————————————————— rendering: weekly ———————————————————— */
-  function miniOutputHtml(o) {
-    return '<button type="button" class="output-mini" data-output-id="' + esc(o.id) + '">' +
-      '<div class="mini-meta"><span>' + esc(shortDate(o.date)) + '</span><span>·</span><span>' + esc(SUBJECT_LABELS[o.subject] || '其他') + '</span><span>·</span><span>' + esc(o.type) + '</span></div>' +
-      '<p class="mini-title">' + esc(o.title || '未命名输出') + '</p>' +
-      (o.result ? '<p class="mini-result">' + esc(o.result) + '</p>' : '') +
-      '</button>';
+  function tomatoTotal(rec) {
+    const t = rec && rec.tomato ? rec.tomato : blankTomato();
+    return Object.keys(t).reduce(function (sum, key) { return sum + (Number(t[key]) || 0); }, 0);
+  }
+  function setTomatoInputs(rec) {
+    const t = rec && rec.tomato ? rec.tomato : blankTomato();
+    TOMATO_FIELDS.forEach(function (f) {
+      const el = $(f.id);
+      if (el) el.value = Number(t[f.key]) > 0 ? String(t[f.key]) : '';
+    });
+    updateWeekTomatoTotal();
+  }
+  function updateWeekTomatoTotal() {
+    const rec = store.weeklyReviews[state.week] || blankWeek();
+    const total = formatHours(tomatoTotal(rec));
+    $('weekTomatoTotal').textContent = total;
+    $('weekTomatoTotalBadge').textContent = total.replace(/\s/g, '');
   }
   function renderWeek() {
     const mon = state.week;
     const rec = store.weeklyReviews[mon] || blankWeek();
     setFields(WEEK_FIELD_MAP, rec);
+    setTomatoInputs(rec);
     $('weekRange').textContent = weekRangeLabel(mon);
     $('weekToday').hidden = mon === mondayISO(todayISO());
-    renderWeekOutputs(mon);
-  }
-  function renderWeekOutputs(mon) {
-    const list = weekOutputsFor(mon);
-    $('weekOutputCount').textContent = String(list.length);
-    const wrap = $('weekOutputs');
-    if (!list.length) {
-      wrap.innerHTML = '<div class="mini-empty">本周还没有输出记录。<br>从一次闭卷回忆开始。</div>';
-    } else {
-      wrap.innerHTML = list.slice(0, 4).map(miniOutputHtml).join('');
-    }
-    $('weekAllOutputs').hidden = list.length === 0;
   }
 
   /* ———————————————————— rendering: monthly ———————————————————— */
+  function monthTomatoAgg(month) {
+    const r = monthRange(month);
+    const totals = blankTomato();
+    let weeks = 0;
+    Object.keys(store.weeklyReviews).forEach(function (mon) {
+      if (mon < r.start || mon > r.end) return;
+      const rec = store.weeklyReviews[mon];
+      const t = rec && rec.tomato ? rec.tomato : null;
+      if (!t) return;
+      let has = false;
+      Object.keys(totals).forEach(function (key) {
+        const n = Number(t[key]) || 0;
+        if (n > 0) has = true;
+        totals[key] += n;
+      });
+      if (has) weeks++;
+    });
+    return { totals: totals, weeks: weeks };
+  }
+  function renderMonthTomato(month) {
+    const agg = monthTomatoAgg(month);
+    $('monthTomatoWeeks').textContent = agg.weeks + ' 周';
+    $('monthTomatoWeekCount').textContent = String(agg.weeks);
+    const chart = $('monthTomatoChart');
+    if (!agg.weeks) {
+      chart.innerHTML = '<div class="mini-empty">还没有周快照。<br>回到周复盘，把番茄Todo的时长填进去。</div>';
+      return;
+    }
+    const rows = TOMATO_FIELDS.map(function (f) { return { label: f.label, value: agg.totals[f.key] || 0 }; })
+      .filter(function (r) { return r.value > 0; })
+      .sort(function (a, b) { return b.value - a.value; });
+    const max = Math.max.apply(null, rows.map(function (r) { return r.value; }).concat([0.1]));
+    chart.innerHTML = '<div class="chart">' + rows.map(function (r) {
+      const width = Math.max(4, Math.round(r.value / max * 100));
+      return '<div class="chart-row"><span class="chart-label">' + esc(r.label) + '</span><span class="chart-track"><span class="chart-fill" style="width:' + width + '%"></span></span><span class="chart-count">' + esc(formatHours(r.value)) + '</span></div>';
+    }).join('') + '</div>';
+  }
+  function renderMonthDigest(month) {
+    const r = monthRange(month);
+    const wrap = $('monthWeeklyDigest');
+    const weeks = Object.keys(store.weeklyReviews).filter(function (mon) { return mon >= r.start && mon <= r.end; }).sort();
+    const rows = weeks.filter(function (mon) {
+      const rec = store.weeklyReviews[mon];
+      return rec && (txt(rec.focusNext).trim() || txt(rec.adjust).trim());
+    });
+    if (!rows.length) {
+      wrap.innerHTML = '<div class="mini-empty">这个月还没有周复盘调整。<br>两周后，这里会自动出现你每周只改的一件事。</div>';
+      return;
+    }
+    wrap.innerHTML = rows.map(function (mon) {
+      const rec = store.weeklyReviews[mon];
+      const label = shortDate(mon) + ' – ' + shortDate(addDaysISO(mon, 6));
+      let html = '<div class="digest-item"><span class="digest-date">' + esc(label) + '</span>';
+      if (txt(rec.focusNext).trim()) html += '<p class="digest-text"><span class="k">主线</span>' + esc(rec.focusNext) + '</p>';
+      if (txt(rec.adjust).trim()) html += '<p class="digest-text"><span class="k">只改</span>' + esc(rec.adjust) + '</p>';
+      return html + '</div>';
+    }).join('');
+  }
   function renderMonth() {
     const month = state.month;
     const rec = store.monthlyReviews[month] || blankMonth();
     setFields(MONTH_FIELD_MAP, rec);
     $('monthRange').textContent = monthLabel(month);
     $('monthToday').hidden = month === monthKeyOf(todayISO());
-    renderMonthOutputs(month);
-  }
-  function renderMonthOutputs(month) {
-    const list = monthOutputsFor(month);
-    $('monthOutputCount').textContent = String(list.length);
-    const chart = $('monthOutputChart');
-    if (!list.length) {
-      chart.innerHTML = '<div class="mini-empty">本月还没有输出记录。</div>';
-      return;
-    }
-    const rows = [];
-    SUBJECTS.forEach(function (s) {
-      const count = list.filter(function (o) { return o.subject === s.key; }).length;
-      if (count) rows.push({ label: s.label, count: count });
-    });
-    rows.sort(function (a, b) { return b.count - a.count; });
-    const max = Math.max.apply(null, rows.map(function (r) { return r.count; }).concat([1]));
-    chart.innerHTML = '<div class="chart">' + rows.map(function (r) {
-      const width = Math.max(4, Math.round(r.count / max * 100));
-      return '<div class="chart-row"><span class="chart-label">' + esc(r.label) + '</span><span class="chart-track"><span class="chart-fill" style="width:' + width + '%"></span></span><span class="chart-count">' + r.count + '</span></div>';
-    }).join('') + '</div>';
+    renderMonthTomato(month);
+    renderMonthDigest(month);
   }
 
   /* ———————————————————— rendering: outputs ———————————————————— */
@@ -1422,6 +1811,7 @@ const DATA = {"start":"2026-12-12","exam":"2027-12-25"};
     $('strategyExam').textContent = '初试 · ' + longDate(EXAM_DATE);
     $('strategyExamNote').textContent = '初试日期 · ' + longDate(EXAM_DATE);
     renderDecisions();
+    renderPlanMeta();
   }
   function renderDecisions() {
     const entries = [];
@@ -1453,6 +1843,96 @@ const DATA = {"start":"2026-12-12","exam":"2027-12-25"};
     }).join('');
   }
 
+  /* ———————————————————— current strategy reader ———————————————————— */
+  function stampLabel(ts) {
+    const d = new Date(Number(ts) || Date.now());
+    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate());
+  }
+  function renderPlanMeta() {
+    const d = stampLabel(store.strategy && store.strategy.planUpdatedAt);
+    $('planUpdatedLabel').textContent = '更新于 ' + d;
+    $('planMeta').textContent = '编排自 5 份计划文档 · 最近更新 ' + d;
+  }
+  function inlineMarkdown(s) {
+    return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
+  }
+  function renderMarkdown(md) {
+    const lines = String(md || '').replace(/\r\n?/g, '\n').split('\n');
+    let html = '';
+    let list = null;
+    function closeList() {
+      if (list) { html += '</' + list + '>'; list = null; }
+    }
+    lines.forEach(function (raw) {
+      const line = raw.trim();
+      if (!line) { closeList(); return; }
+      if (/^###\s+/.test(line)) { closeList(); html += '<h4>' + inlineMarkdown(line.replace(/^###\s+/, '')) + '</h4>'; return; }
+      if (/^##\s+/.test(line)) { closeList(); html += '<h2>' + inlineMarkdown(line.replace(/^##\s+/, '')) + '</h2>'; return; }
+      if (/^#\s+/.test(line)) { closeList(); html += '<h2>' + inlineMarkdown(line.replace(/^#\s+/, '')) + '</h2>'; return; }
+      if (/^[-*]\s+/.test(line)) {
+        if (list !== 'ul') { closeList(); html += '<ul>'; list = 'ul'; }
+        html += '<li>' + inlineMarkdown(line.replace(/^[-*]\s+/, '')) + '</li>';
+        return;
+      }
+      if (/^\d+[.)]\s+/.test(line)) {
+        if (list !== 'ol') { closeList(); html += '<ol>'; list = 'ol'; }
+        html += '<li>' + inlineMarkdown(line.replace(/^\d+[.)]\s+/, '')) + '</li>';
+        return;
+      }
+      closeList();
+      html += '<p>' + inlineMarkdown(line) + '</p>';
+    });
+    closeList();
+    return html;
+  }
+  function renderPlanView() {
+    $('planView').innerHTML = renderMarkdown(store.strategy.plan || '');
+  }
+  function enterPlanEdit() {
+    $('planText').value = store.strategy.plan || '';
+    $('planView').hidden = true;
+    $('planEditor').hidden = false;
+    $('planEdit').hidden = true;
+    setTimeout(function () { $('planText').focus(); }, 80);
+  }
+  function cancelPlanEdit() {
+    $('planEditor').hidden = true;
+    $('planView').hidden = false;
+    $('planEdit').hidden = false;
+  }
+  function openPlanDrawer() {
+    cancelPlanEdit();
+    renderPlanMeta();
+    renderPlanView();
+    $('planOverlay').hidden = false;
+    syncBodyLock();
+  }
+  function closePlanDrawer() {
+    $('planOverlay').hidden = true;
+    cancelPlanEdit();
+    syncBodyLock();
+  }
+  function savePlanEdit() {
+    const value = $('planText').value.trim();
+    if (!value) {
+      toast('战略文档不能为空。');
+      $('planText').focus();
+      return;
+    }
+    store.strategy.plan = value;
+    store.strategy.planUpdatedAt = Date.now();
+    store.strategy.updatedAt = Date.now();
+    persistNow();
+    renderPlanView();
+    cancelPlanEdit();
+    renderPlanMeta();
+    toast('当前战略已更新');
+  }
+  async function copyCurrentPlan() {
+    const ok = await copyText(store.strategy.plan || '');
+    toast(ok ? '当前战略 Markdown 已复制' : '复制失败，请手动选择文本');
+  }
+
   function renderAll() {
     renderWeek();
     renderMonth();
@@ -1461,6 +1941,18 @@ const DATA = {"start":"2026-12-12","exam":"2027-12-25"};
   }
 
   /* ———————————————————— view switching ———————————————————— */
+  function positionNavThumbs() {
+    document.querySelectorAll('.rail-nav, .mobile-nav').forEach(function (nav) {
+      const thumb = nav.querySelector('.nav-thumb');
+      const active = nav.querySelector('.nav-item.active, .mobile-nav-item.active');
+      if (!thumb) return;
+      if (!active || nav.getClientRects().length === 0) { thumb.style.opacity = '0'; return; }
+      thumb.style.width = active.offsetWidth + 'px';
+      thumb.style.height = active.offsetHeight + 'px';
+      thumb.style.transform = 'translate(' + active.offsetLeft + 'px,' + active.offsetTop + 'px)';
+      thumb.style.opacity = '1';
+    });
+  }
   function setView(view, options) {
     options = options || {};
     if (!VIEW_LABELS[view]) view = 'week';
@@ -1479,6 +1971,7 @@ const DATA = {"start":"2026-12-12","exam":"2027-12-25"};
     else if (view === 'outputs') renderOutputs();
     else renderStrategy();
     if (!options.noScroll) window.scrollTo(0, 0);
+    requestAnimationFrame(positionNavThumbs);
   }
 
   /* ———————————————————— output editor ———————————————————— */
@@ -1511,13 +2004,17 @@ const DATA = {"start":"2026-12-12","exam":"2027-12-25"};
     $('outputError').textContent = '';
     $('outputDelete').hidden = !existing;
     $('outputOverlay').hidden = false;
-    document.body.classList.add('no-scroll');
+    syncBodyLock();
     setTimeout(function () { $('outputTitle').focus(); }, 90);
+  }
+  function syncBodyLock() {
+    const any = ['outputOverlay', 'dataOverlay', 'planOverlay'].some(function (id) { return !$(id).hidden; });
+    document.body.classList.toggle('no-scroll', any);
   }
   function closeOutputEditor() {
     $('outputOverlay').hidden = true;
     editingOutputId = null;
-    if ($('dataOverlay').hidden) document.body.classList.remove('no-scroll');
+    syncBodyLock();
   }
   function outputDateContextForMonth(month) {
     const r = monthRange(month);
@@ -1594,19 +2091,19 @@ const DATA = {"start":"2026-12-12","exam":"2027-12-25"};
       '<div class="data-stat"><strong>' + weekCount + '</strong><span>周复盘</span></div>' +
       '<div class="data-stat"><strong>' + monthCount + '</strong><span>月复盘</span></div>' +
       '<div class="data-stat"><strong>' + store.outputs.length + '</strong><span>输出记录</span></div>';
-    $('dataNote').textContent = 'ZERO ' + APP_VERSION + ' · 构建 ' + APP_BUILD + ' · 本机存储键 ' + STORAGE_KEY + '。旧版数据不会被修改；迁移只发生在新版首次打开时，或在下方手动补充。';
+    $('dataNote').textContent = 'ZERO ' + APP_VERSION + ' · 构建 ' + APP_BUILD + ' · 本机存储键 ' + STORAGE_KEY + '。JSON 用于完整备份；Markdown 和 AI 复盘包用于阅读和继续调整战略。旧版数据不会被修改。';
   }
   function openDataModal() {
     renderDataSummary();
     $('dataOverlay').hidden = false;
-    document.body.classList.add('no-scroll');
+    syncBodyLock();
   }
   function closeDataModal() {
     $('dataOverlay').hidden = true;
-    if ($('outputOverlay').hidden) document.body.classList.remove('no-scroll');
+    syncBodyLock();
   }
-  function downloadFile(filename, content) {
-    const blob = new Blob([content], { type: 'application/json;charset=utf-8' });
+  function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime || 'application/json;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -1620,7 +2117,194 @@ const DATA = {"start":"2026-12-12","exam":"2027-12-25"};
   function exportData() {
     const payload = { app: 'ZERO', version: APP_VERSION, exportedAt: new Date().toISOString(), data: store };
     downloadFile('zero2-backup-' + todayISO() + '.json', JSON.stringify(payload, null, 2));
-    toast('ZERO 2.0 备份已导出');
+    toast('ZERO ' + APP_VERSION + ' 备份已导出');
+  }
+  function mdFlat(v) {
+    const s = txt(v).trim().replace(/\r?\n+/g, ' / ');
+    return s || '（未填写）';
+  }
+  function weekMarkdown(mon, rec) {
+    const r = rec || blankWeek();
+    const t = r.tomato || blankTomato();
+    const lines = [];
+    lines.push('### ' + weekRangeLabel(mon));
+    lines.push('');
+    lines.push('#### 番茄Todo 周快照');
+    TOMATO_FIELDS.forEach(function (f) { lines.push('- ' + f.label + '：' + formatHours(t[f.key] || 0)); });
+    lines.push('- 合计：' + formatHours(tomatoTotal(r)));
+    lines.push('');
+    lines.push('#### 本周复盘');
+    lines.push('- 本周证据：' + mdFlat(r.evidence));
+    lines.push('- 有效做法：' + mdFlat(r.keep));
+    lines.push('- 最大卡点：' + mdFlat(r.blocker));
+    lines.push('- 停止做：' + mdFlat(r.stop));
+    lines.push('- 下周主线：' + mdFlat(r.focusNext));
+    lines.push('- 下周只改一件事：' + mdFlat(r.adjust));
+    return lines.join('\n');
+  }
+  function monthMarkdown(month) {
+    const r = store.monthlyReviews[month] || blankMonth();
+    const lines = [];
+    lines.push('### ' + monthLabel(month));
+    lines.push('');
+    lines.push('- 本月趋势：' + mdFlat(r.evidence));
+    lines.push('- 继续做：' + mdFlat(r.keep));
+    lines.push('- 停止做：' + mdFlat(r.stop));
+    lines.push('- 开始做：' + mdFlat(r.start));
+    lines.push('- 下月只改一件事：' + mdFlat(r.adjust));
+    return lines.join('\n');
+  }
+  function outputMarkdown(o) {
+    const lines = [];
+    lines.push('### ' + longDate(o.date) + ' · ' + (SUBJECT_LABELS[o.subject] || '其他') + ' · ' + o.type + ' · ' + (o.title || '未命名输出'));
+    lines.push('');
+    if (txt(o.result).trim()) lines.push('- 结果/得分：' + mdFlat(o.result));
+    if (txt(o.feedback).trim()) lines.push('- 反馈：' + mdFlat(o.feedback));
+    if (txt(o.nextStep).trim()) lines.push('- 下一步：' + mdFlat(o.nextStep));
+    if (o.recheckAt) lines.push('- 复测日期：' + longDate(o.recheckAt));
+    return lines.join('\n');
+  }
+  function strategySummaryMarkdown() {
+    const s = store.strategy || blankStrategy();
+    const rows = [
+      ['目标', s.goal], ['当前主线', s.focus], ['战略判断', s.thesis],
+      ['关键约束', s.constraints], ['核心假设', s.assumptions]
+    ].filter(function (p) { return txt(p[1]).trim(); });
+    if (!rows.length) return '';
+    return rows.map(function (p) { return '- **' + p[0] + '**：' + mdFlat(p[1]); }).join('\n');
+  }
+  function currentStrategyMarkdown() {
+    const plan = store.strategy && typeof store.strategy.plan === 'string' ? store.strategy.plan : DEFAULT_STRATEGY_PLAN;
+    const quick = strategySummaryMarkdown();
+    return (quick ? '### 首页战略字段\n\n' + quick + '\n\n' : '') + (plan.trim() ? plan.trim() : '（当前战略文档为空）');
+  }
+  function buildFullMarkdown() {
+    const lines = [];
+    lines.push('# ZERO ' + APP_VERSION + ' · 复盘与输出完整记录');
+    lines.push('');
+    lines.push('- 导出时间：' + new Date().toLocaleString('zh-CN'));
+    lines.push('- 目标：' + EXAM_DATE);
+    lines.push('');
+    lines.push('## 当前战略');
+    lines.push('');
+    lines.push(currentStrategyMarkdown());
+    lines.push('');
+    lines.push('## 周复盘');
+    lines.push('');
+    const weeks = Object.keys(store.weeklyReviews).filter(function (k) { return hasWeekContent(store.weeklyReviews[k]); }).sort();
+    if (!weeks.length) lines.push('（暂无）');
+    else weeks.forEach(function (mon) { lines.push(weekMarkdown(mon, store.weeklyReviews[mon])); lines.push(''); });
+    lines.push('## 月复盘');
+    lines.push('');
+    const months = Object.keys(store.monthlyReviews).filter(function (k) { return hasMonthContent(store.monthlyReviews[k]); }).sort();
+    if (!months.length) lines.push('（暂无）');
+    else months.forEach(function (month) { lines.push(monthMarkdown(month)); lines.push(''); });
+    lines.push('## 输出与反馈');
+    lines.push('');
+    if (!store.outputs.length) lines.push('（暂无）');
+    else store.outputs.slice().sort(outputSort).forEach(function (o) { lines.push(outputMarkdown(o)); lines.push(''); });
+    return lines.join('\n').trim() + '\n';
+  }
+  function buildAIReviewMarkdown(kind) {
+    const isMonth = kind === 'month';
+    const lines = [];
+    lines.push('# ZERO ' + APP_VERSION + ' · 给 AI 战略教练的' + (isMonth ? '月复盘包' : '周复盘包'));
+    lines.push('');
+    lines.push('## 你的任务');
+    lines.push('');
+    lines.push('请基于下方材料，充当我的考研战略教练。只依据材料做判断，不要编造信息：');
+    lines.push('');
+    lines.push('1. 区分事实/证据、我的解释和尚未验证的假设，指出我可能忽略的信号。');
+    lines.push('2. 找出一个最重要的瓶颈，不要罗列很多问题。');
+    lines.push('3. 给出' + (isMonth ? '下个月' : '下周') + '唯一一个可验证的调整，并说明如何判断它是否有效。');
+    lines.push('4. 如果有必要，输出一份简短的「当前战略更新」，只写需要改变的部分。');
+    lines.push('5. 不要新增项目、工具或宏大目标；不要泛泛鼓励；每条建议都要引用材料。材料不足时，直接说明需要补充什么。');
+    lines.push('');
+    lines.push('## 当前战略');
+    lines.push('');
+    lines.push(currentStrategyMarkdown());
+    lines.push('');
+    if (!isMonth) {
+      const mon = state.week;
+      lines.push('## 本期：' + weekRangeLabel(mon));
+      lines.push('');
+      const rec = store.weeklyReviews[mon] || blankWeek();
+      lines.push(weekMarkdown(mon, rec));
+      lines.push('');
+      lines.push('## 本期输出与反馈');
+      lines.push('');
+      const outs = weekOutputsFor(mon);
+      if (!outs.length) lines.push('（尚未记录输出）');
+      else outs.forEach(function (o) { lines.push(outputMarkdown(o)); lines.push(''); });
+      lines.push('');
+      lines.push('## 最近几周的关键词');
+      lines.push('');
+      const recent = Object.keys(store.weeklyReviews).filter(function (k) { return k <= mon && (txt(store.weeklyReviews[k].adjust).trim() || txt(store.weeklyReviews[k].focusNext).trim()); }).sort().slice(-4);
+      if (!recent.length) lines.push('（暂无历史调整）');
+      else recent.forEach(function (k) {
+        const r = store.weeklyReviews[k];
+        lines.push('- ' + weekRangeLabel(k) + '：' + [txt(r.focusNext).trim() ? '主线：' + mdFlat(r.focusNext) : '', txt(r.adjust).trim() ? '只改：' + mdFlat(r.adjust) : ''].filter(Boolean).join('；'));
+      });
+    } else {
+      const month = state.month;
+      const r = monthRange(month);
+      lines.push('## 本期：' + monthLabel(month));
+      lines.push('');
+      lines.push(monthMarkdown(month));
+      lines.push('');
+      lines.push('### 本月番茄Todo汇总');
+      lines.push('');
+      const agg = monthTomatoAgg(month);
+      TOMATO_FIELDS.forEach(function (f) { lines.push('- ' + f.label + '：' + formatHours(agg.totals[f.key] || 0)); });
+      lines.push('- 已汇总周快照：' + agg.weeks + ' 周');
+      lines.push('');
+      lines.push('### 本月周复盘');
+      lines.push('');
+      const weeks = Object.keys(store.weeklyReviews).filter(function (k) { return k >= r.start && k <= r.end && hasWeekContent(store.weeklyReviews[k]); }).sort();
+      if (!weeks.length) lines.push('（暂无）');
+      else weeks.forEach(function (mon) { lines.push(weekMarkdown(mon, store.weeklyReviews[mon])); lines.push(''); });
+      lines.push('### 本月输出与反馈');
+      lines.push('');
+      const outs = monthOutputsFor(month);
+      if (!outs.length) lines.push('（尚未记录输出）');
+      else outs.forEach(function (o) { lines.push(outputMarkdown(o)); lines.push(''); });
+    }
+    return lines.join('\n').trim() + '\n';
+  }
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) { /* fall through to the legacy path */ }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+  function exportMarkdownAll() {
+    downloadFile('zero2-review-' + todayISO() + '.md', buildFullMarkdown(), 'text/markdown;charset=utf-8');
+    toast('Markdown 完整复盘已导出');
+  }
+  async function copyAIPackage(kind) {
+    const text = buildAIReviewMarkdown(kind);
+    const ok = await copyText(text);
+    const label = kind === 'month' ? '本月' : '本周';
+    if (ok) {
+      toast(label + ' AI 复盘包已复制，直接粘贴发给 AI 即可。');
+    } else {
+      downloadFile('zero2-ai-' + kind + '-' + todayISO() + '.md', text, 'text/markdown;charset=utf-8');
+      toast('浏览器不允许复制，已改为下载' + label + ' AI 复盘包。');
+    }
   }
   function importIncoming(obj) {
     if (obj && obj.data && hasNewStore(obj.data)) return normalizeStore(obj.data);
@@ -1715,6 +2399,18 @@ const DATA = {"start":"2026-12-12","exam":"2027-12-25"};
         scheduleSave();
       });
     });
+    TOMATO_FIELDS.forEach(function (f) {
+      const el = $(f.id);
+      if (!el) return;
+      el.addEventListener('input', function () {
+        const rec = ensureWeek();
+        const n = Number(el.value);
+        rec.tomato[f.key] = Number.isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : 0;
+        rec.updatedAt = Date.now();
+        updateWeekTomatoTotal();
+        scheduleSave();
+      });
+    });
   }
 
   /* ———————————————————— tests/debug surface ———————————————————— */
@@ -1730,6 +2426,12 @@ const DATA = {"start":"2026-12-12","exam":"2027-12-25"};
     openDataModal: openDataModal,
     closeDataModal: closeDataModal,
     exportData: exportData,
+    exportMarkdownAll: exportMarkdownAll,
+    buildAIReviewMarkdown: buildAIReviewMarkdown,
+    buildFullMarkdown: buildFullMarkdown,
+    openPlanDrawer: openPlanDrawer,
+    closePlanDrawer: closePlanDrawer,
+    positionNavThumbs: positionNavThumbs,
     persistNow: persistNow
   };
 
@@ -1762,21 +2464,10 @@ const DATA = {"start":"2026-12-12","exam":"2027-12-25"};
     });
     $('monthToday').addEventListener('click', function () { state.month = monthKeyOf(todayISO()); renderMonth(); });
 
-    $('weekAddOutput').addEventListener('click', function () {
-      const end = addDaysISO(state.week, 6);
-      const d = clampDateToRange(todayISO(), state.week, end);
-      openOutputEditor(null, d);
-    });
-    $('weekAllOutputs').addEventListener('click', function () { setView('outputs'); });
-    $('monthAddOutput').addEventListener('click', function () { openOutputEditor(null, outputDateContextForMonth(state.month)); });
     $('outputAddBtn').addEventListener('click', function () {
       openOutputEditor(null, todayISO(), state.outputFilter !== 'all' ? state.outputFilter : undefined);
     });
 
-    $('weekOutputs').addEventListener('click', function (e) {
-      const el = e.target.closest('[data-output-id]');
-      if (el) openOutputEditor(el.getAttribute('data-output-id'));
-    });
     $('outputFilters').addEventListener('click', function (e) {
       const el = e.target.closest('[data-filter]');
       if (!el) return;
@@ -1809,16 +2500,30 @@ const DATA = {"start":"2026-12-12","exam":"2027-12-25"};
     $('dataClose').addEventListener('click', closeDataModal);
     $('dataOverlay').addEventListener('mousedown', function (e) { if (e.target === $('dataOverlay')) closeDataModal(); });
     $('exportBtn').addEventListener('click', exportData);
+    $('exportMdBtn').addEventListener('click', exportMarkdownAll);
+    $('copyWeekAi').addEventListener('click', function () { copyAIPackage('week'); });
+    $('copyMonthAi').addEventListener('click', function () { copyAIPackage('month'); });
     $('importBtn').addEventListener('click', function () { $('importFile').click(); });
     $('importFile').addEventListener('change', handleImportFile);
     $('migrateBtn').addEventListener('click', migrateOldIntoCurrent);
 
+    $('strategyOpenPlan').addEventListener('click', openPlanDrawer);
+    $('planClose').addEventListener('click', closePlanDrawer);
+    $('planOverlay').addEventListener('mousedown', function (e) { if (e.target === $('planOverlay')) closePlanDrawer(); });
+    $('planEdit').addEventListener('click', enterPlanEdit);
+    $('planCancel').addEventListener('click', cancelPlanEdit);
+    $('planSave').addEventListener('click', savePlanEdit);
+    $('planCopy').addEventListener('click', copyCurrentPlan);
+
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
       if (!$('outputOverlay').hidden) closeOutputEditor();
+      else if (!$('planOverlay').hidden) closePlanDrawer();
       else if (!$('dataOverlay').hidden) closeDataModal();
     });
     window.addEventListener('pagehide', flushSave);
+    window.addEventListener('resize', positionNavThumbs);
+    window.addEventListener('orientationchange', function () { setTimeout(positionNavThumbs, 120); });
 
     $('strategyExam').textContent = '初试 · ' + longDate(EXAM_DATE);
     $('strategyExamNote').textContent = '初试日期 · ' + longDate(EXAM_DATE);
