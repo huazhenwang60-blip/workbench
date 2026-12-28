@@ -11,32 +11,32 @@
 :root {
   color-scheme: light dark;
   --bg: #f1eee7;
-  --bg-glow: rgba(38, 93, 76, .10);
+  --bg-glow: rgba(49, 73, 104, .10);
   --panel: #fbfaf6;
   --panel-2: #f5f1e9;
-  --ink: #1d2420;
-  --ink-2: #3a443e;
-  --muted: #707a73;
-  --faint: #a2aba4;
-  --line: rgba(29, 36, 32, .11);
-  --line-strong: rgba(29, 36, 32, .20);
-  --accent: #225b4b;
-  --accent-2: #3a7966;
-  --accent-soft: rgba(34, 91, 75, .08);
-  --accent-line: rgba(34, 91, 75, .26);
-  --btn-bg: #225b4b;
+  --ink: #20252a;
+  --ink-2: #424950;
+  --muted: #747c84;
+  --faint: #a4aab1;
+  --line: rgba(32, 37, 42, .11);
+  --line-strong: rgba(32, 37, 42, .20);
+  --accent: #2e4a68;
+  --accent-2: #486784;
+  --accent-soft: rgba(46, 74, 104, .08);
+  --accent-line: rgba(46, 74, 104, .26);
+  --btn-bg: #2e4a68;
   --btn-ink: #f6f1e8;
-  --warm: #a87b43;
+  --warm: #ae844d;
   --danger: #a75555;
   --field: rgba(29, 36, 32, .042);
   --field-focus: #fffdf8;
   --glass-bg: rgba(251, 250, 246, .66);
   --glass-border: rgba(255, 255, 255, .72);
-  --glass-shadow: 0 18px 52px rgba(31, 44, 36, .15), inset 0 1px 0 rgba(255, 255, 255, .80), inset 0 -1px 0 rgba(255, 255, 255, .18);
-  --shadow: 0 24px 70px rgba(31, 44, 36, .07), 0 2px 5px rgba(31, 44, 36, .035);
-  --shadow-pop: 0 36px 100px rgba(9, 17, 13, .24);
-  --deep-1: #225b4a;
-  --deep-2: #143c30;
+  --glass-shadow: 0 18px 52px rgba(25, 34, 45, .15), inset 0 1px 0 rgba(255, 255, 255, .80), inset 0 -1px 0 rgba(255, 255, 255, .18);
+  --shadow: 0 24px 70px rgba(26, 34, 44, .07), 0 2px 5px rgba(26, 34, 44, .035);
+  --shadow-pop: 0 36px 100px rgba(10, 14, 21, .24);
+  --deep-1: #2a3e58;
+  --deep-2: #17273b;
   --deep-ink: #f5f0e5;
   --deep-muted: rgba(245, 240, 229, .62);
   --deep-line: rgba(255, 255, 255, .16);
@@ -46,33 +46,33 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0c110f;
-    --bg-glow: rgba(70, 128, 104, .16);
-    --panel: #141b17;
-    --panel-2: #101612;
-    --ink: #eae5db;
-    --ink-2: #c9c5bb;
-    --muted: #909b94;
-    --faint: #637069;
+    --bg: #0b0f15;
+    --bg-glow: rgba(90, 124, 170, .15);
+    --panel: #141a22;
+    --panel-2: #10151c;
+    --ink: #ece8df;
+    --ink-2: #c9c6be;
+    --muted: #939ba5;
+    --faint: #65717e;
     --line: rgba(255, 255, 255, .10);
     --line-strong: rgba(255, 255, 255, .18);
-    --accent: #8fbaa8;
-    --accent-2: #b0d0c1;
-    --accent-soft: rgba(143, 186, 168, .10);
-    --accent-line: rgba(143, 186, 168, .28);
-    --btn-bg: #a7cbbb;
-    --btn-ink: #0f1a15;
-    --warm: #c19a62;
+    --accent: #a9bfda;
+    --accent-2: #c2d5e9;
+    --accent-soft: rgba(169, 191, 218, .10);
+    --accent-line: rgba(169, 191, 218, .28);
+    --btn-bg: #b3c8df;
+    --btn-ink: #0e1722;
+    --warm: #c7a36c;
     --danger: #d58e8e;
     --field: rgba(255, 255, 255, .055);
-    --field-focus: #18231d;
-    --glass-bg: rgba(18, 25, 22, .72);
+    --field-focus: #171e29;
+    --glass-bg: rgba(16, 22, 30, .74);
     --glass-border: rgba(255, 255, 255, .14);
     --glass-shadow: 0 18px 52px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 -1px 0 rgba(255, 255, 255, .04);
     --shadow: 0 28px 80px rgba(0, 0, 0, .24), 0 2px 5px rgba(0, 0, 0, .16);
     --shadow-pop: 0 36px 100px rgba(0, 0, 0, .46);
-    --deep-1: #1e5142;
-    --deep-2: #10382c;
+    --deep-1: #263b56;
+    --deep-2: #132338;
   }
 }
 * { box-sizing: border-box; }
@@ -106,9 +106,9 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 .splash {
   position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
   background:
-    radial-gradient(660px 420px at 50% 27%, rgba(125, 191, 162, .16), transparent 68%),
+    radial-gradient(660px 420px at 50% 27%, rgba(127, 158, 205, .18), transparent 68%),
     radial-gradient(800px 580px at 15% 100%, rgba(186, 145, 86, .08), transparent 68%),
-    #0b100d;
+    #0b0e13;
   color: #f2eee4; opacity: 1; transition: opacity .68s ease, transform .68s cubic-bezier(.22, .61, .36, 1);
 }
 .splash.is-leaving { opacity: 0; transform: scale(1.025); pointer-events: none; }
@@ -153,7 +153,7 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
   position: absolute; top: 0; left: 0; z-index: 0; opacity: 0; pointer-events: none;
   border: 1px solid var(--accent-line); border-radius: 14px;
   background: linear-gradient(135deg, var(--accent-soft), rgba(255, 255, 255, .25));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .43), 0 4px 14px rgba(34, 91, 75, .06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .43), 0 4px 14px rgba(46, 74, 104, .06);
   transition: transform .46s cubic-bezier(.22, .8, .2, 1), width .3s ease, height .3s ease, opacity .2s ease;
 }
 .top-nav .nav-item {
@@ -186,11 +186,11 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 .lede { margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.8; max-width: 37em; }
 .hero-meta { display: flex; flex-wrap: wrap; gap: 17px; margin-top: 20px; color: var(--muted); font-size: 11px; letter-spacing: .03em; }
 .hero-meta strong { color: var(--ink-2); font-weight: 600; }
-.countdown-card { position: relative; overflow: hidden; isolation: isolate; border: 1px solid rgba(255, 255, 255, .13); border-radius: 26px; padding: 25px 29px 23px; background: linear-gradient(140deg, var(--deep-1) 0%, var(--deep-2) 100%); color: var(--deep-ink); box-shadow: 0 30px 76px rgba(17, 53, 42, .25), inset 0 1px 0 rgba(255, 255, 255, .12); min-height: 225px; }
+.countdown-card { position: relative; overflow: hidden; isolation: isolate; border: 1px solid rgba(255, 255, 255, .13); border-radius: 26px; padding: 25px 29px 23px; background: linear-gradient(140deg, var(--deep-1) 0%, var(--deep-2) 100%); color: var(--deep-ink); box-shadow: 0 30px 76px rgba(20, 34, 53, .25), inset 0 1px 0 rgba(255, 255, 255, .12); min-height: 225px; }
 .countdown-card::before { content: "ZERO"; position: absolute; right: -14px; bottom: -38px; z-index: -1; font-family: var(--serif); font-size: 152px; line-height: 1; letter-spacing: .06em; color: rgba(245, 240, 229, .055); pointer-events: none; }
-.countdown-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(280px 190px at 90% 0%, rgba(200, 230, 212, .18), transparent 70%); pointer-events: none; }
+.countdown-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(280px 190px at 90% 0%, rgba(199, 216, 240, .18), transparent 70%); pointer-events: none; }
 .countdown-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.countdown-card .eyebrow { color: #c4dfd0; }
+.countdown-card .eyebrow { color: #c5d6ea; }
 .countdown-tag { border: 1px solid rgba(245, 240, 229, .25); border-radius: 999px; padding: 3px 8px; color: rgba(245, 240, 229, .65); font-size: 9px; letter-spacing: .08em; }
 .countdown-number { display: flex; align-items: baseline; gap: 9px; margin-top: 18px; font-family: var(--serif); font-weight: 500; line-height: .92; letter-spacing: -.045em; }
 .countdown-number #daysLeft { font-size: clamp(76px, 8vw, 103px); font-variant-numeric: tabular-nums; }
@@ -220,9 +220,9 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 .mainline-quote { margin: 22px 0 0; padding: 15px 0 0 17px; border-top: 1px solid var(--line); border-left: 2px solid var(--accent); }
 .mainline-quote .quote-label { display: block; margin-bottom: 6px; color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .14em; }
 .mainline-quote p { margin: 0; color: var(--ink); font-family: var(--serif); font-size: 18px; line-height: 1.72; letter-spacing: -.005em; }
-.gate-card { position: relative; overflow: hidden; isolation: isolate; color: var(--deep-ink); border-color: rgba(255, 255, 255, .12); background: linear-gradient(140deg, var(--deep-1) 0%, var(--deep-2) 100%); box-shadow: 0 30px 70px rgba(17, 53, 42, .22); }
-.gate-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(320px 230px at 100% 0%, rgba(188, 227, 204, .18), transparent 70%); pointer-events: none; }
-.gate-card .num { color: #b9d8c7; }
+.gate-card { position: relative; overflow: hidden; isolation: isolate; color: var(--deep-ink); border-color: rgba(255, 255, 255, .12); background: linear-gradient(140deg, var(--deep-1) 0%, var(--deep-2) 100%); box-shadow: 0 30px 70px rgba(20, 34, 53, .22); }
+.gate-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(320px 230px at 100% 0%, rgba(189, 210, 236, .18), transparent 70%); pointer-events: none; }
+.gate-card .num { color: #c1d3e7; }
 .gate-card .card-head h2 { color: var(--deep-ink); }
 .gate-date { margin-top: 17px; font-family: var(--serif); font-size: clamp(37px, 4vw, 48px); font-weight: 500; line-height: 1.1; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
 .gate-title { margin: 14px 0 0; font-family: var(--serif); font-size: 22px; font-weight: 500; line-height: 1.48; }
@@ -334,14 +334,32 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 .dialog-actions .spacer { flex: 1; }
 .btn-link { border: 0; background: transparent; padding: 0; color: var(--muted); font-size: 11px; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 .btn-link:hover { color: var(--accent); }
-.data-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 19px 0 15px; }
+.data-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 19px 0 15px; }
 .data-stat { padding: 13px 12px 11px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel-2); }
-.data-stat strong { display: block; font-family: var(--serif); font-size: 25px; font-weight: 500; line-height: 1.2; }
+.data-stat strong { display: block; font-family: var(--serif); font-size: 25px; font-weight: 500; line-height: 1.2; overflow-wrap: anywhere; }
 .data-stat span { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; letter-spacing: .04em; }
 .data-group-label { margin: 17px 0 8px; color: var(--faint); font-size: 9px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
 .data-actions { display: flex; flex-direction: column; gap: 8px; }
 .data-actions .btn { justify-content: flex-start; padding-left: 16px; }
 .data-note { margin: 18px 0 0; color: var(--faint); font-size: 10px; line-height: 1.7; }
+
+/* ——— board more / full strategy ——— */
+.board-more { display: flex; justify-content: center; margin-top: 20px; }
+.board-more .btn { min-height: 43px; padding: 10px 21px; background: var(--panel); color: var(--ink-2); }
+.full-dialog { width: min(880px, 100%); }
+.full-target { margin: 12px 0 0; color: var(--ink-2); font-size: 12px; line-height: 1.75; }
+.full-meta { margin: 5px 0 0; color: var(--muted); font-size: 10px; letter-spacing: .03em; }
+.full-content { margin-top: 9px; }
+.full-section { padding: 23px 0; border-top: 1px solid var(--line); }
+.full-section:first-child { border-top: 0; padding-top: 10px; }
+.full-section-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+.full-section-head h3 { margin: 0; font-family: var(--serif); font-size: 24px; font-weight: 500; line-height: 1.25; }
+.gate-list { margin-top: 3px; }
+.gate-item { display: grid; grid-template-columns: 105px minmax(0, 1fr); gap: 15px; padding: 11px 0; border-top: 1px solid var(--line); }
+.gate-item:first-child { border-top: 0; padding-top: 2px; }
+.gate-item-date { padding-top: 2px; color: var(--accent); font-size: 10px; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.gate-item-copy h4 { margin: 0; font-family: var(--serif); font-size: 18px; font-weight: 500; line-height: 1.45; }
+.gate-item-copy p { margin: 4px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.75; }
 
 /* ——— toast ——— */
 .toast { position: fixed; left: 50%; bottom: 30px; z-index: 90; max-width: calc(100vw - 32px); padding: 11px 18px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 12px; line-height: 1.5; text-align: center; opacity: 0; pointer-events: none; transform: translate(-50%, 10px); transition: opacity .25s ease, transform .25s ease; box-shadow: 0 12px 36px rgba(0, 0, 0, .18); }
@@ -449,7 +467,7 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 </style>
   <!-- PWA -->
   <meta name="theme-color" content="#f1eee7" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0c110f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0b0f15" media="(prefers-color-scheme: dark)">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="ZERO">
@@ -539,18 +557,12 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
           <div class="eyebrow-row"><p class="eyebrow">STRATEGY BOARD</p><span class="eyebrow-line"></span></div>
           <h1 class="display" id="boardTitle">战略看板</h1>
           <p class="target" id="targetText"></p>
-          <p class="lede">这里不安排你每天做什么。看方向、节奏和截止日期，然后自己拟这周的计划。</p>
-          <div class="hero-meta">
-            <span>版本 <strong id="versionLabel"></strong></span>
-            <span>更新 <strong id="updatedLabel"></strong></span>
-            <span>只读 · 由 AI 更新</span>
-          </div>
         </div>
 
         <div class="countdown-card" aria-label="距离初试剩余天数">
           <div class="countdown-top">
             <p class="eyebrow">距离初试</p>
-            <span class="countdown-tag" id="countdownTag">假设</span>
+            <span class="countdown-tag" id="countdownTag">目标日</span>
           </div>
           <div class="countdown-number"><span id="daysLeft">—</span><span class="unit">天</span></div>
           <div class="countdown-deadline"><span id="deadlineLabel"></span></div>
@@ -574,50 +586,16 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
           <div class="card-head"><span class="num">02</span><h2>下一闸门</h2></div>
           <div class="gate-date" id="nextGateDate"></div>
           <h3 class="gate-title" id="nextGateTitle"></h3>
-          <p class="gate-note" id="nextGateNote"></p>
           <span class="gate-days" id="nextGateDays"></span>
-        </article>
-
-        <article class="card roadmap-card">
-          <div class="card-head"><span class="num">03</span><h2>阶段路线</h2><span class="roadmap-hint">到 2027.12.15</span></div>
-          <div class="phase-timeline" id="phaseTimeline"></div>
-        </article>
-
-        <article class="card capacity-card">
-          <div class="card-head"><span class="num">04</span><h2>时间边界</h2></div>
-          <p class="card-hint">这是容量上限，不是每天的任务清单。</p>
-          <div class="capacity-list" id="capacityList"></div>
-        </article>
-
-        <article class="card pillars-card">
-          <div class="card-head"><span class="num">05</span><h2>四科主线</h2></div>
-          <div class="pillars-list" id="pillarsList"></div>
-        </article>
-
-        <article class="card guardrails-card">
-          <div class="card-head"><span class="num">06</span><h2>边界与风险</h2></div>
-          <div class="guardrail-columns">
-            <div>
-              <h3 class="mini-heading">不可越过的边界</h3>
-              <ul class="plain-list" id="constraintsList"></ul>
-            </div>
-            <div>
-              <h3 class="mini-heading">关键风险</h3>
-              <ul class="plain-list risk" id="risksList"></ul>
-            </div>
-          </div>
-        </article>
-
-        <article class="card decisions-card">
-          <div class="card-head"><span class="num">LOG</span><h2>最近调整</h2></div>
-          <p class="card-hint">每次 AI 更新看板，都留下改了什么、为什么改。</p>
-          <div class="decision-list" id="decisionsList"></div>
         </article>
       </div>
 
+      <div class="board-more">
+        <button class="btn btn-ghost" id="openFull" type="button">查看完整战略</button>
+      </div>
+
       <footer class="page-foot">
-        <p>ZERO <span id="footVersion"></span> · 只读战略看板 · 数据只保存在这台设备</p>
-        <p>周计划由你决定 · 每天灵活执行</p>
+        <p>ZERO <span id="footVersion"></span> · 版本 <span id="versionLabel"></span> · 更新 <span id="updatedLabel"></span></p>
       </footer>
     </section>
 
@@ -662,6 +640,58 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
       <svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg><span>更新记录</span>
     </button>
   </nav>
+</div>
+
+<!-- ———————————————————— 完整战略 ———————————————————— -->
+<div class="overlay" id="fullOverlay" hidden>
+  <section class="dialog full-dialog" id="fullDialog" role="dialog" aria-modal="true" aria-labelledby="fullTitle">
+    <header class="dialog-head">
+      <div>
+        <p class="eyebrow">FULL STRATEGY</p>
+        <h2 id="fullTitle">完整战略</h2>
+        <p class="full-target" id="fullTarget"></p>
+        <p class="full-meta" id="fullMeta"></p>
+      </div>
+      <button class="modal-close" id="fullClose" type="button" aria-label="关闭完整战略">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </header>
+    <div class="full-content">
+      <section class="full-section">
+        <div class="full-section-head"><span class="num">ROADMAP</span><h3>阶段路线</h3></div>
+        <div class="phase-timeline" id="phaseTimeline"></div>
+      </section>
+      <section class="full-section">
+        <div class="full-section-head"><span class="num">GATES</span><h3>硬闸门</h3></div>
+        <div class="gate-list" id="gatesList"></div>
+      </section>
+      <section class="full-section">
+        <div class="full-section-head"><span class="num">CAPACITY</span><h3>时间边界</h3></div>
+        <div class="capacity-list" id="capacityList"></div>
+      </section>
+      <section class="full-section">
+        <div class="full-section-head"><span class="num">PILLARS</span><h3>四科主线</h3></div>
+        <div class="pillars-list" id="pillarsList"></div>
+      </section>
+      <section class="full-section">
+        <div class="full-section-head"><span class="num">GUARDRAILS</span><h3>边界与风险</h3></div>
+        <div class="guardrail-columns">
+          <div>
+            <h4 class="mini-heading">不可越过的边界</h4>
+            <ul class="plain-list" id="constraintsList"></ul>
+          </div>
+          <div>
+            <h4 class="mini-heading">关键风险</h4>
+            <ul class="plain-list risk" id="risksList"></ul>
+          </div>
+        </div>
+      </section>
+      <section class="full-section">
+        <div class="full-section-head"><span class="num">LOG</span><h3>最近调整</h3></div>
+        <div class="decision-list" id="decisionsList"></div>
+      </section>
+    </div>
+  </section>
 </div>
 
 <!-- ———————————————————— AI 更新 ———————————————————— -->
@@ -733,7 +763,7 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
         <svg class="icon icon-sm" aria-hidden="true"><use href="#i-close"></use></svg>
       </button>
     </header>
-    <p>看板和更新记录只保存在这台设备的浏览器里。没有账号，没有云同步。请偶尔导出备份。</p>
+    <p>所有数据只保存在这台设备的浏览器里。没有账号，没有云同步。</p>
     <div class="data-stats" id="dataSummary"></div>
     <div class="data-group-label">备份与迁移</div>
     <div class="data-actions">
@@ -765,7 +795,7 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
 (function () {
   'use strict';
 
-  const APP_VERSION = '3.0.0';
+  const APP_VERSION = '3.0.1';
   const APP_BUILD = '2026-12-28';
   const STORAGE_KEY = 'zero_board_v3';
   const EXAM_HINT = (typeof DATA !== 'undefined' && DATA && DATA.exam) ? DATA.exam : '2027-12-15';
@@ -825,7 +855,7 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
       { title: '强化与项目闸门', start: '2027-04-16', end: '2027-06-30', summary: '数学强化、线代与微观推进；Origin 在 6 月 30 日前跑通最小链路。6 月 30 日是硬闸门。' },
       { title: '暑期主攻', start: '2027-07-01', end: '2027-08-31', summary: '数学强化、专业课二轮、英语真题；Origin 真实数据与论文定稿。8 月 31 日全部项目冻结。' },
       { title: '初试决战（上）', start: '2027-09-01', end: '2027-10-31', summary: '项目时间清零。政治启动，四科强化，真题训练，10 月完成正式报名。' },
-      { title: '初试决战（下）', start: '2027-11-01', end: '2027-12-15', summary: '全真模考、错题回炉、锁住分数。12 月 15 日初试（假设日期）。' }
+      { title: '初试决战（下）', start: '2027-11-01', end: '2027-12-15', summary: '全真模考、错题回炉、锁住分数。12 月 15 日初试。' }
     ],
     gates: [
       { date: '2027-01-01', title: '恢复期结束，进入寒假 8–10h 节奏', note: '过了今天，不再用“刚考完”给自己降速。' },
@@ -833,7 +863,7 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
       { date: '2027-06-30', title: 'Origin 最小链路跑通', note: '这是项目的第一个硬闸门。' },
       { date: '2027-08-31', title: '全部项目冻结，论文定稿', note: '之后只维护，不新增功能。' },
       { date: '2027-09-01', title: '项目时间清零，只做初试', note: '想改项目，写进考后清单，然后去做数学。' },
-      { date: '2027-12-15', title: '初试（假设日期）', note: '走到这里，剩下的事就是把分数锁住。' }
+      { date: '2027-12-15', title: '初试', note: '走到这里，剩下的事就是把分数锁住。' }
     ],
     capacity: [
       { title: '恢复期', period: '2026.12.28 — 2027.01.01', hours: '1–2 h / 天', note: '先恢复，不追进度；数学不断线。' },
@@ -860,7 +890,7 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
       '反复比较工具、重做系统，抢走真正的学习时间。'
     ],
     decisions: [
-      { date: '2026-12-28', text: '最终期限改为 2027.12.15（假设）。' },
+      { date: '2026-12-28', text: '最终期限改为 2027.12.15。' },
       { date: '2026-12-28', text: '12.28–1.1 只排 1–2h/天；1.2 起切到 8–10h/天（不含项目）。' },
       { date: '2026-12-28', text: '春节前后预留弹性，不把时间排满。' },
       { date: '2026-12-28', text: 'Zero 转为只读战略看板；周计划自己拟，每天灵活执行。' }
@@ -1022,9 +1052,14 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
     const today = todayISO();
     const n = daysBetween(today, board.deadline);
     $('daysLeft').textContent = String(Math.abs(n));
-    $('countdownTag').textContent = n < 0 ? '已过' : '假设';
-    $('deadlineLabel').textContent = longDate(board.deadline) + (n < 0 ? ' · 已过期' : ' · 假设日期');
+    $('countdownTag').textContent = n < 0 ? '已过' : '目标日';
+    $('deadlineLabel').textContent = longDate(board.deadline);
     $('todayLabel').textContent = longDate(today);
+  }
+  function shortTarget(target) {
+    const s = txt(target);
+    if (s.indexOf('北京大学') >= 0 && s.indexOf('金融科技') >= 0) return '北京大学 · 04 金融科技';
+    return s;
   }
   function updateStage(board, today) {
     const p = phaseFor(board, today);
@@ -1043,6 +1078,11 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
       const status = phaseStatus(p, today);
       const badge = status === 'current' ? '<span class="phase-badge">现在</span>' : (status === 'past' ? '<span class="phase-badge future">已过</span>' : '');
       return '<div class="phase-item ' + status + '"><div class="phase-date">' + esc(longDate(p.start)) + '<br>— ' + esc(longDate(p.end)) + '</div><div class="phase-copy"><div class="phase-title-row"><h3 class="phase-title">' + esc(p.title) + '</h3>' + badge + '</div><p class="phase-summary">' + esc(p.summary) + '</p></div></div>';
+    }).join('');
+  }
+  function renderGates(board) {
+    $('gatesList').innerHTML = (board.gates || []).map(function (g) {
+      return '<div class="gate-item"><div class="gate-item-date">' + esc(longDate(g.date)) + '</div><div class="gate-item-copy"><h4>' + esc(g.title) + '</h4>' + (g.note ? '<p>' + esc(g.note) + '</p>' : '') + '</div></div>';
     }).join('');
   }
   function renderCapacity(board) {
@@ -1064,7 +1104,9 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
   }
   function renderBoard() {
     const b = store.board;
-    $('targetText').textContent = b.target;
+    $('targetText').textContent = shortTarget(b.target);
+    $('fullTarget').textContent = b.target;
+    $('fullMeta').textContent = '版本 ' + b.version + ' · 更新 ' + stampLabel(b.updatedAt) + ' · 只读';
     $('versionLabel').textContent = b.version;
     $('updatedLabel').textContent = stampLabel(b.updatedAt);
     $('mainlineText').textContent = b.mainline;
@@ -1076,16 +1118,15 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
     if (gate) {
       $('nextGateDate').textContent = longDate(gate.date);
       $('nextGateTitle').textContent = gate.title;
-      $('nextGateNote').textContent = gate.note || '';
       const d = daysBetween(today, gate.date);
       $('nextGateDays').textContent = d >= 0 ? '还有 ' + d + ' 天' : '已过 ' + Math.abs(d) + ' 天';
     } else {
       $('nextGateDate').textContent = '—';
       $('nextGateTitle').textContent = '没有后续闸门';
-      $('nextGateNote').textContent = '让 AI 更新看板，补充下一阶段。';
       $('nextGateDays').textContent = '';
     }
     renderPhases(b, today);
+    renderGates(b);
     renderCapacity(b);
     renderPillars(b);
     renderLists(b);
@@ -1147,7 +1188,7 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
 
   /* ———————————————————— overlays ———————————————————— */
   function syncBodyLock() {
-    const any = ['aiOverlay', 'dataOverlay'].some(function (id) { return !$(id).hidden; });
+    const any = ['aiOverlay', 'dataOverlay', 'fullOverlay'].some(function (id) { return !$(id).hidden; });
     document.body.classList.toggle('no-scroll', any);
   }
   function openAi() {
@@ -1163,6 +1204,12 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
     syncBodyLock();
   }
   function closeData() { $('dataOverlay').hidden = true; syncBodyLock(); }
+  function openFull() {
+    $('fullOverlay').hidden = false;
+    $('fullDialog').scrollTop = 0;
+    syncBodyLock();
+  }
+  function closeFull() { $('fullOverlay').hidden = true; syncBodyLock(); }
 
   /* ———————————————————— AI update ———————————————————— */
   function parseLooseJson(text) {
@@ -1251,10 +1298,10 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
   }
   function renderDataSummary() {
     $('dataSummary').innerHTML =
-      '<div class="data-stat"><strong>' + esc(store.board.version) + '</strong><span>当前版本</span></div>' +
+      '<div class="data-stat"><strong>' + esc(APP_VERSION) + '</strong><span>当前版本</span></div>' +
       '<div class="data-stat"><strong>' + (store.history || []).length + '</strong><span>历史版本</span></div>' +
-      '<div class="data-stat"><strong>' + esc(longDate(store.board.deadline)) + '</strong><span>目标日期</span></div>';
-    $('dataNote').textContent = 'ZERO ' + APP_VERSION + ' · 构建 ' + APP_BUILD + ' · 本机存储键 ' + STORAGE_KEY + '。旧版 Zero 2.0/2.0.1 数据仍保留在 zero_v2，不会被修改。看板只读；只有 AI 更新或导入备份会改变它。';
+      '';
+    $('dataNote').textContent = '旧版 Zero 2.0/2.0.1 数据仍保留在 zero_v2。';
   }
   async function copyText(text) {
     try {
@@ -1359,6 +1406,8 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
     applyAiUpdate: applyAiUpdate,
     openData: openData,
     closeData: closeData,
+    openFull: openFull,
+    closeFull: closeFull,
     exportJson: exportJson,
     boardToMarkdown: boardToMarkdown,
     positionNavThumbs: positionNavThumbs
@@ -1371,6 +1420,9 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
     $('openAi').addEventListener('click', openAi);
     $('openAiFromRecords').addEventListener('click', openAi);
     $('openData').addEventListener('click', openData);
+    $('openFull').addEventListener('click', openFull);
+    $('fullClose').addEventListener('click', closeFull);
+    $('fullOverlay').addEventListener('mousedown', function (e) { if (e.target === $('fullOverlay')) closeFull(); });
     $('aiClose').addEventListener('click', closeAi);
     $('aiCancel').addEventListener('click', closeAi);
     $('aiApply').addEventListener('click', applyAiUpdate);
@@ -1385,6 +1437,7 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
       if (!$('aiOverlay').hidden) closeAi();
+      else if (!$('fullOverlay').hidden) closeFull();
       else if (!$('dataOverlay').hidden) closeData();
     });
     window.addEventListener('resize', positionNavThumbs);
