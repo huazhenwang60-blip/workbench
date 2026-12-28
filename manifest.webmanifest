@@ -1,7 +1,7 @@
 {
-  "name": "ZERO · 复盘与战略",
+  "name": "ZERO · 战略看板",
   "short_name": "ZERO",
-  "description": "周复盘 · 月复盘 · 输出反馈 · 战略调整",
+  "description": "备考长期战略看板 · AI 更新 · 方向、节奏与截止日期",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
