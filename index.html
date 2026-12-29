@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="ZERO 3.3 —— 只读备考战略看板：方向、节奏、截止日期，以及开始今天的入口。">
+<meta name="description" content="ZERO 3.3.2 —— 只读备考战略看板：方向、节奏、截止日期，以及开始今天的入口。">
 <title>ZERO · 战略看板</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c2e46'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d9c89b' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia' font-size='30' fill='%23f1ede4'%3EZ%3C/text%3E%3C/svg%3E">
 <style>
@@ -642,13 +642,13 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 
 /* ——— 3.3 layered hero & edge swipe back ——— */
 .board-head { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 34px; }
-.hero-aside { display: grid; grid-template-columns: clamp(270px, 22vw, 310px) minmax(205px, 250px); align-items: center; gap: 24px; }
-.countdown-square { width: 100%; aspect-ratio: 1 / 1; min-height: 0; padding: 25px 26px 21px; border-radius: 24px; display: flex; flex-direction: column; }
+.hero-aside { display: grid; grid-template-columns: clamp(270px, 22vw, 310px) minmax(205px, 250px); align-items: stretch; gap: 24px; }
+.countdown-square { width: 100%; min-height: 0; padding: 25px 26px 21px; border-radius: 24px; display: flex; flex-direction: column; }
 .countdown-square .countdown-number { margin-top: auto; }
 .countdown-square .countdown-number #daysLeft { font-size: clamp(80px, 7.2vw, 103px); }
 .countdown-square .countdown-today { margin-top: 7px; }
 .countdown-date { color: #f2ecdf; font-size: 11px; letter-spacing: .09em; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.hero-aside .time-boundaries { padding: 0; border-left: 0; }
+.hero-aside .time-boundaries { display: flex; flex-direction: column; justify-content: center; padding: 0; border-left: 0; }
 .hero-aside .time-boundaries-head { margin-bottom: 10px; }
 
 #view-roadmap, #view-gates, #view-pillars, #view-guardrails { animation: detailViewIn .38s cubic-bezier(.22, .61, .36, 1) both; }
@@ -656,21 +656,23 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 body.is-detail { touch-action: pan-y pinch-zoom; }
 .content.swipe-dragging { transition: none; will-change: transform, opacity; }
 .content.swipe-animating { transition: transform .28s cubic-bezier(.22, .61, .36, 1), opacity .28s ease; }
-.edge-cue { display: none; position: fixed; right: 0; top: 50%; z-index: 35; width: 18px; height: 94px; align-items: center; justify-content: center; pointer-events: none; transform: translateY(-50%); }
-.edge-cue span { display: block; width: 3px; height: 44px; border-radius: 999px; background: linear-gradient(to bottom, transparent 0%, var(--accent-line) 24%, var(--accent) 50%, var(--accent-line) 76%, transparent 100%); opacity: .58; transform: translateX(7px); transition: transform .24s ease, opacity .24s ease, height .24s ease; }
+.edge-cue { display: none; position: fixed; left: 0; top: 50%; z-index: 35; width: 18px; height: 94px; align-items: center; justify-content: center; pointer-events: none; transform: translateY(-50%); }
+.edge-cue span { display: block; width: 3px; height: 44px; border-radius: 999px; background: linear-gradient(to bottom, transparent 0%, var(--accent-line) 24%, var(--accent) 50%, var(--accent-line) 76%, transparent 100%); opacity: .58; transform: translateX(-7px); transition: transform .24s ease, opacity .24s ease, height .24s ease; }
 body.is-swiping .edge-cue span { height: 66px; opacity: 1; transform: translateX(0); }
 @media (pointer: coarse) { body.is-detail .edge-cue { display: flex; } }
+@media (min-width: 901px) { .hero-aside { min-height: clamp(270px, 22vw, 310px); } }
 
 @media (max-width: 900px) {
   .board-head { grid-template-columns: 1fr; align-items: start; gap: 25px; }
-  .hero-aside { grid-template-columns: minmax(260px, 300px) minmax(0, 250px); justify-content: center; align-items: center; gap: 22px; width: 100%; }
+  .hero-aside { grid-template-columns: minmax(260px, 300px) minmax(0, 250px); justify-content: center; align-items: stretch; gap: 22px; width: 100%; }
   .hero-aside .time-boundaries { padding: 0; border-left: 0; border-top: 0; }
 }
 @media (max-width: 700px) {
-  .hero-aside { grid-template-columns: clamp(174px, 46vw, 250px) minmax(0, 1fr); align-items: center; justify-items: stretch; gap: 16px; width: 100%; }
+  .hero-aside { grid-template-columns: clamp(174px, 46vw, 300px) minmax(0, 1fr); align-items: stretch; justify-items: stretch; gap: 16px; width: 100%; }
   .countdown-square { width: 100%; padding: 19px 18px 16px; border-radius: 22px; }
   .hero-aside .time-boundaries { width: auto; padding-top: 0; border-top: 0; }
 }
+@media (min-width: 701px) and (max-width: 900px) { .hero-aside { min-height: 300px; } }
 @media (max-width: 600px) {
   .hero-aside { grid-template-columns: clamp(174px, 46vw, 220px) minmax(0, 1fr); gap: 14px; }
   .countdown-square { width: 100%; padding: 15px 14px 13px; border-radius: 20px; }
@@ -1090,7 +1092,7 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
 (function () {
   'use strict';
 
-  const APP_VERSION = '3.3.1';
+  const APP_VERSION = '3.3.2';
   const APP_BUILD = '2026-12-29';
   const STORAGE_KEY = 'zero_board_v3';
   const EXAM_HINT = (typeof DATA !== 'undefined' && DATA && DATA.exam) ? DATA.exam : '2027-12-15';
@@ -1520,7 +1522,7 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
     if (!document.body.classList.contains('is-detail')) return;
     if (document.body.classList.contains('no-scroll') || document.body.classList.contains('splashing')) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
-    if (window.innerWidth - e.clientX > 36) return;
+    if (e.clientX > 36) return;
     const content = document.querySelector('.content');
     if (!content) return;
     pointerSwipe = { id: e.pointerId, startX: e.clientX, startY: e.clientY, lastX: e.clientX, lastT: performance.now(), startT: performance.now(), dx: 0, dragging: false, content: content };
@@ -1532,8 +1534,8 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
     const dy = e.clientY - pointerSwipe.startY;
     if (!pointerSwipe.dragging) {
       if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) { pointerSwipe = null; return; }
-      if (dx > 6) { pointerSwipe = null; return; }
-      if (dx < -6 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+      if (dx < -6) { pointerSwipe = null; return; }
+      if (dx > 6 && Math.abs(dx) > Math.abs(dy) * 1.15) {
         pointerSwipe.dragging = true;
         document.body.classList.add('is-swiping');
         pointerSwipe.content.classList.add('swipe-dragging');
@@ -1543,7 +1545,7 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
     }
     if (e.cancelable) e.preventDefault();
     const max = window.innerWidth * 0.92;
-    const dist = Math.max(0, Math.min(-dx, max));
+    const dist = Math.max(0, Math.min(dx, max));
     pointerSwipe.dx = dist;
     pointerSwipe.lastX = e.clientX;
     pointerSwipe.lastT = performance.now();
@@ -1585,7 +1587,7 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
     if (!pointerSwipe || e.pointerId !== pointerSwipe.id) return;
     if (!pointerSwipe.dragging) { pointerSwipe = null; return; }
     const now = performance.now();
-    const velocity = (pointerSwipe.startX - pointerSwipe.lastX) / Math.max(1, now - pointerSwipe.startT);
+    const velocity = (pointerSwipe.lastX - pointerSwipe.startX) / Math.max(1, now - pointerSwipe.startT);
     const threshold = Math.min(112, window.innerWidth * 0.24);
     const commit = pointerSwipe.dx >= threshold || (pointerSwipe.dx > 28 && velocity > 0.38);
     edgeSwipeFinish(commit);
