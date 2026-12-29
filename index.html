@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="ZERO 3.2 —— 只读备考战略看板：方向、节奏、截止日期，以及开始今天的入口。">
+<meta name="description" content="ZERO 3.3 —— 只读备考战略看板：方向、节奏、截止日期，以及开始今天的入口。">
 <title>ZERO · 战略看板</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c2e46'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d9c89b' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia' font-size='30' fill='%23f1ede4'%3EZ%3C/text%3E%3C/svg%3E">
 <style>
@@ -640,6 +640,53 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
   .start-done-text { font-size: 21px; }
 }
 
+/* ——— 3.3 layered hero & edge swipe back ——— */
+.board-head { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 34px; }
+.hero-aside { display: grid; grid-template-columns: clamp(270px, 22vw, 310px) minmax(205px, 250px); align-items: center; gap: 24px; }
+.countdown-square { width: 100%; aspect-ratio: 1 / 1; min-height: 0; padding: 25px 26px 21px; border-radius: 24px; display: flex; flex-direction: column; }
+.countdown-square .countdown-number { margin-top: auto; }
+.countdown-square .countdown-number #daysLeft { font-size: clamp(80px, 7.2vw, 103px); }
+.countdown-square .countdown-today { margin-top: 7px; }
+.countdown-date { color: #f2ecdf; font-size: 11px; letter-spacing: .09em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hero-aside .time-boundaries { padding: 0; border-left: 0; }
+.hero-aside .time-boundaries-head { margin-bottom: 10px; }
+
+#view-roadmap, #view-gates, #view-pillars, #view-guardrails { animation: detailViewIn .38s cubic-bezier(.22, .61, .36, 1) both; }
+@keyframes detailViewIn { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: translateX(0); } }
+body.is-detail { touch-action: pan-y pinch-zoom; }
+.content.swipe-dragging { transition: none; will-change: transform, opacity; }
+.content.swipe-animating { transition: transform .28s cubic-bezier(.22, .61, .36, 1), opacity .28s ease; }
+.edge-cue { display: none; position: fixed; right: 0; top: 50%; z-index: 35; width: 18px; height: 94px; align-items: center; justify-content: center; pointer-events: none; transform: translateY(-50%); }
+.edge-cue span { display: block; width: 3px; height: 44px; border-radius: 999px; background: linear-gradient(to bottom, transparent 0%, var(--accent-line) 24%, var(--accent) 50%, var(--accent-line) 76%, transparent 100%); opacity: .58; transform: translateX(7px); transition: transform .24s ease, opacity .24s ease, height .24s ease; }
+body.is-swiping .edge-cue span { height: 66px; opacity: 1; transform: translateX(0); }
+@media (pointer: coarse) { body.is-detail .edge-cue { display: flex; } }
+
+@media (max-width: 900px) {
+  .board-head { grid-template-columns: 1fr; align-items: start; gap: 25px; }
+  .hero-aside { grid-template-columns: minmax(260px, 300px) minmax(0, 250px); justify-content: center; align-items: center; gap: 22px; width: 100%; }
+  .hero-aside .time-boundaries { padding: 0; border-left: 0; border-top: 0; }
+}
+@media (max-width: 700px) {
+  .hero-aside { grid-template-columns: clamp(174px, 46vw, 250px) minmax(0, 1fr); align-items: center; justify-items: stretch; gap: 16px; width: 100%; }
+  .countdown-square { width: 100%; padding: 19px 18px 16px; border-radius: 22px; }
+  .hero-aside .time-boundaries { width: auto; padding-top: 0; border-top: 0; }
+}
+@media (max-width: 600px) {
+  .hero-aside { grid-template-columns: clamp(174px, 46vw, 220px) minmax(0, 1fr); gap: 14px; }
+  .countdown-square { width: 100%; padding: 15px 14px 13px; border-radius: 20px; }
+  .countdown-square .countdown-number #daysLeft { font-size: 76px; }
+  .countdown-square .countdown-today { margin-top: 5px; font-size: 9px; }
+  .countdown-date { font-size: 9px; letter-spacing: .04em; }
+  .hero-aside .time-boundaries { width: auto; padding-top: 0; border-top: 0; }
+  .hero-aside .time-boundaries-head { display: block; margin-bottom: 5px; }
+  .hero-aside .time-boundaries-head .eyebrow { display: none; }
+  .hero-aside .time-boundaries-title { display: block; font-size: 16px; line-height: 1.3; }
+  .hero-aside .boundary-item { display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding: 5px 0; }
+  .hero-aside .boundary-title { order: 1; font-size: 13px; line-height: 1.25; }
+  .hero-aside .boundary-hours { order: 2; grid-column: auto; grid-row: auto; align-self: auto; font-size: 15px; line-height: 1.2; letter-spacing: -.005em; white-space: normal; }
+  .hero-aside .boundary-period { order: 3; font-size: 7.5px; line-height: 1.4; letter-spacing: .01em; }
+}
+
 </style>
   <!-- PWA -->
   <meta name="theme-color" content="#f1eee7" media="(prefers-color-scheme: light)">
@@ -737,18 +784,22 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
           <div class="eyebrow-row"><p class="eyebrow">STRATEGY BOARD</p><span class="eyebrow-line"></span></div>
           <h1 class="display" id="boardTitle">战略看板</h1>
           <p class="target" id="targetText"></p>
-          <div class="countdown-inline" aria-label="距离初试剩余天数">
-            <span class="countdown-label">距初试</span>
-            <strong id="daysLeft">—</strong><span class="countdown-unit">天</span>
-            <span class="countdown-date" id="deadlineLabel"></span>
-            <span class="countdown-today">今天 · <span id="todayLabel"></span></span>
-          </div>
         </div>
 
-        <aside class="time-boundaries" aria-label="时间边界">
-          <div class="time-boundaries-head"><p class="eyebrow">TIME BOUNDARIES</p><span class="time-boundaries-title">时间边界</span></div>
-          <div class="boundary-list" id="capacityList"></div>
-        </aside>
+        <div class="hero-aside">
+          <section class="countdown-card countdown-square" aria-label="距离初试剩余天数">
+            <div class="countdown-top">
+              <p class="eyebrow">距离初试</p>
+              <span class="countdown-date" id="deadlineLabel"></span>
+            </div>
+            <div class="countdown-number"><span id="daysLeft">—</span><span class="unit">天</span></div>
+            <div class="countdown-today">今天 · <span id="todayLabel"></span></div>
+          </section>
+          <aside class="time-boundaries" aria-label="时间边界">
+            <div class="time-boundaries-head"><p class="eyebrow">TIME BOUNDARIES</p><span class="time-boundaries-title">时间边界</span></div>
+            <div class="boundary-list" id="capacityList"></div>
+          </aside>
+        </div>
       </header>
 
       <div class="board-layout">
@@ -795,7 +846,7 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
     <!-- ———————————————————— 阶段路线 ———————————————————— -->
     <section class="view" id="view-roadmap" aria-labelledby="roadmapTitle" hidden>
       <header class="detail-head">
-        <button class="back-btn" type="button" data-view="board">← <span>返回看板</span></button>
+        <button class="back-btn" type="button" data-back>← <span>返回上一页</span></button>
         <div class="eyebrow-row"><p class="eyebrow">PHASE ROADMAP</p><span class="eyebrow-line"></span></div>
         <h1 class="display detail-title" id="roadmapTitle">阶段路线</h1>
       </header>
@@ -807,7 +858,7 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
     <!-- ———————————————————— 硬闸门 ———————————————————— -->
     <section class="view" id="view-gates" aria-labelledby="gatesTitle" hidden>
       <header class="detail-head">
-        <button class="back-btn" type="button" data-view="board">← <span>返回看板</span></button>
+        <button class="back-btn" type="button" data-back>← <span>返回上一页</span></button>
         <div class="eyebrow-row"><p class="eyebrow">HARD GATES</p><span class="eyebrow-line"></span></div>
         <h1 class="display detail-title" id="gatesTitle">硬闸门</h1>
       </header>
@@ -819,7 +870,7 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
     <!-- ———————————————————— 四科主线 ———————————————————— -->
     <section class="view" id="view-pillars" aria-labelledby="pillarsTitle" hidden>
       <header class="detail-head">
-        <button class="back-btn" type="button" data-view="board">← <span>返回看板</span></button>
+        <button class="back-btn" type="button" data-back>← <span>返回上一页</span></button>
         <div class="eyebrow-row"><p class="eyebrow">SUBJECT PILLARS</p><span class="eyebrow-line"></span></div>
         <h1 class="display detail-title" id="pillarsTitle">四科主线</h1>
       </header>
@@ -831,7 +882,7 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
     <!-- ———————————————————— 边界与风险 ———————————————————— -->
     <section class="view" id="view-guardrails" aria-labelledby="guardrailsTitle" hidden>
       <header class="detail-head">
-        <button class="back-btn" type="button" data-view="board">← <span>返回看板</span></button>
+        <button class="back-btn" type="button" data-back>← <span>返回上一页</span></button>
         <div class="eyebrow-row"><p class="eyebrow">GUARDRAILS</p><span class="eyebrow-line"></span></div>
         <h1 class="display detail-title" id="guardrailsTitle">边界与风险</h1>
       </header>
@@ -898,6 +949,7 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
       <svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg><span>更新记录</span>
     </button>
   </nav>
+  <div class="edge-cue" id="edgeCue" aria-hidden="true"><span></span></div>
 </div>
 
 <!-- ———————————————————— 开始今天 ———————————————————— -->
@@ -1038,7 +1090,7 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
 (function () {
   'use strict';
 
-  const APP_VERSION = '3.2.0';
+  const APP_VERSION = '3.3.1';
   const APP_BUILD = '2026-12-29';
   const STORAGE_KEY = 'zero_board_v3';
   const EXAM_HINT = (typeof DATA !== 'undefined' && DATA && DATA.exam) ? DATA.exam : '2027-12-15';
@@ -1414,10 +1466,22 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
       thumb.style.opacity = '1';
     });
   }
-  function setView(view, options) {
+  const VIEWS = ['board', 'records', 'roadmap', 'gates', 'pillars', 'guardrails'];
+  const DETAIL_VIEWS = ['roadmap', 'gates', 'pillars', 'guardrails'];
+  let viewHistory = [];
+  function showView(view, options) {
     options = options || {};
-    if (['board', 'records', 'roadmap', 'gates', 'pillars', 'guardrails'].indexOf(view) < 0) view = 'board';
+    if (VIEWS.indexOf(view) < 0) view = 'board';
     state.view = view;
+    document.body.classList.toggle('is-detail', DETAIL_VIEWS.indexOf(view) >= 0);
+    document.body.classList.remove('is-swiping');
+    const content = document.querySelector('.content');
+    if (content) {
+      content.classList.remove('swipe-dragging', 'swipe-animating');
+      content.style.transform = '';
+      content.style.opacity = '';
+    }
+    if (options.clearHistory) viewHistory = [];
     document.querySelectorAll('.view').forEach(function (sec) { sec.hidden = sec.id !== 'view-' + view; });
     const activeTab = view === 'records' ? 'records' : 'board';
     document.querySelectorAll('.nav-item, .mobile-nav-item').forEach(function (btn) {
@@ -1426,8 +1490,110 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
       if (active) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
     });
     if (view === 'records') renderRecords(); else renderBoard();
-    if (!options.noScroll) window.scrollTo(0, 0);
+    if (options.scrollY != null) {
+      const y = Math.max(0, Number(options.scrollY) || 0);
+      window.scrollTo(0, y);
+      requestAnimationFrame(function () { window.scrollTo(0, y); });
+    } else if (!options.noScroll) window.scrollTo(0, 0);
     requestAnimationFrame(positionNavThumbs);
+  }
+  function navigateTo(view, options) {
+    options = options || {};
+    if (VIEWS.indexOf(view) < 0) view = 'board';
+    if (view === state.view) return;
+    if (options.clearHistory) viewHistory = [];
+    else {
+      viewHistory.push({ view: state.view, scrollY: window.scrollY });
+      if (viewHistory.length > 50) viewHistory.shift();
+    }
+    showView(view);
+  }
+  function goBack() {
+    const previous = viewHistory.pop();
+    if (!previous) { showView('board', { scrollY: 0 }); return; }
+    showView(previous.view, { scrollY: previous.scrollY });
+  }
+  let pointerSwipe = null;
+  let swipeLocked = false;
+  function edgeSwipeStart(e) {
+    if (swipeLocked || pointerSwipe) return;
+    if (!document.body.classList.contains('is-detail')) return;
+    if (document.body.classList.contains('no-scroll') || document.body.classList.contains('splashing')) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (window.innerWidth - e.clientX > 36) return;
+    const content = document.querySelector('.content');
+    if (!content) return;
+    pointerSwipe = { id: e.pointerId, startX: e.clientX, startY: e.clientY, lastX: e.clientX, lastT: performance.now(), startT: performance.now(), dx: 0, dragging: false, content: content };
+    try { if (e.target && e.target.setPointerCapture) e.target.setPointerCapture(e.pointerId); } catch (err) { /* not essential */ }
+  }
+  function edgeSwipeMove(e) {
+    if (!pointerSwipe || e.pointerId !== pointerSwipe.id) return;
+    const dx = e.clientX - pointerSwipe.startX;
+    const dy = e.clientY - pointerSwipe.startY;
+    if (!pointerSwipe.dragging) {
+      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) { pointerSwipe = null; return; }
+      if (dx > 6) { pointerSwipe = null; return; }
+      if (dx < -6 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+        pointerSwipe.dragging = true;
+        document.body.classList.add('is-swiping');
+        pointerSwipe.content.classList.add('swipe-dragging');
+      } else {
+        return;
+      }
+    }
+    if (e.cancelable) e.preventDefault();
+    const max = window.innerWidth * 0.92;
+    const dist = Math.max(0, Math.min(-dx, max));
+    pointerSwipe.dx = dist;
+    pointerSwipe.lastX = e.clientX;
+    pointerSwipe.lastT = performance.now();
+    pointerSwipe.content.style.transform = 'translate3d(' + dist.toFixed(1) + 'px,0,0)';
+    pointerSwipe.content.style.opacity = String(Math.max(0.28, 1 - (dist / window.innerWidth) * 0.26));
+  }
+  function edgeSwipeFinish(commit) {
+    if (!pointerSwipe) return;
+    const s = pointerSwipe;
+    pointerSwipe = null;
+    const content = s.content;
+    document.body.classList.remove('is-swiping');
+    content.classList.remove('swipe-dragging');
+    if (!s.dragging) { content.style.transform = ''; content.style.opacity = ''; return; }
+    swipeLocked = true;
+    content.classList.add('swipe-animating');
+    if (commit) {
+      content.style.transform = 'translate3d(' + (window.innerWidth + 24) + 'px,0,0)';
+      content.style.opacity = '0';
+      window.setTimeout(function () {
+        content.classList.remove('swipe-animating');
+        content.style.transform = '';
+        content.style.opacity = '';
+        swipeLocked = false;
+        goBack();
+      }, 290);
+    } else {
+      content.style.transform = 'translate3d(0,0,0)';
+      content.style.opacity = '1';
+      window.setTimeout(function () {
+        content.classList.remove('swipe-animating');
+        content.style.transform = '';
+        content.style.opacity = '';
+        swipeLocked = false;
+      }, 310);
+    }
+  }
+  function edgeSwipeEnd(e) {
+    if (!pointerSwipe || e.pointerId !== pointerSwipe.id) return;
+    if (!pointerSwipe.dragging) { pointerSwipe = null; return; }
+    const now = performance.now();
+    const velocity = (pointerSwipe.startX - pointerSwipe.lastX) / Math.max(1, now - pointerSwipe.startT);
+    const threshold = Math.min(112, window.innerWidth * 0.24);
+    const commit = pointerSwipe.dx >= threshold || (pointerSwipe.dx > 28 && velocity > 0.38);
+    edgeSwipeFinish(commit);
+  }
+  function edgeSwipeCancel(e) {
+    if (!pointerSwipe || e.pointerId !== pointerSwipe.id) return;
+    if (!pointerSwipe.dragging) { pointerSwipe = null; return; }
+    edgeSwipeFinish(false);
   }
 
   /* ———————————————————— overlays ———————————————————— */
@@ -1512,7 +1678,7 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
     closeAi();
     $('aiInput').value = '';
     renderAll();
-    setView('board');
+    showView('board', { scrollY: 0, clearHistory: true });
     toast('战略看板已更新，旧版本已归档。');
   }
 
@@ -1621,7 +1787,7 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
       persistNow();
       closeData();
       renderAll();
-      setView('board', { noScroll: true });
+      showView('board', { noScroll: true, clearHistory: true });
       toast('战略看板备份已导入');
       event.target.value = '';
     };
@@ -1662,7 +1828,9 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
     get state() { return state; },
     version: APP_VERSION,
     build: APP_BUILD,
-    setView: setView,
+    setView: navigateTo,
+    navigateTo: navigateTo,
+    goBack: goBack,
     renderAll: renderAll,
     skipSplash: skipSplash,
     openAi: openAi,
@@ -1680,16 +1848,19 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
 
   function init() {
     document.querySelectorAll('[data-view]').forEach(function (btn) {
-      btn.addEventListener('click', function (e) { e.preventDefault(); setView(btn.getAttribute('data-view')); });
+      btn.addEventListener('click', function (e) { e.preventDefault(); navigateTo(btn.getAttribute('data-view')); });
     });
     document.querySelectorAll('[data-open]').forEach(function (card) {
-      card.addEventListener('click', function () { setView(card.getAttribute('data-open')); });
+      card.addEventListener('click', function () { navigateTo(card.getAttribute('data-open')); });
       card.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          setView(card.getAttribute('data-open'));
+          navigateTo(card.getAttribute('data-open'));
         }
       });
+    });
+    document.querySelectorAll('[data-back]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) { e.preventDefault(); goBack(); });
     });
     $('openAi').addEventListener('click', openAi);
     $('openAiFromRecords').addEventListener('click', openAi);
@@ -1719,10 +1890,14 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
     });
     window.addEventListener('resize', positionNavThumbs);
     window.addEventListener('orientationchange', function () { setTimeout(positionNavThumbs, 120); });
+    window.addEventListener('pointerdown', edgeSwipeStart, { passive: true });
+    window.addEventListener('pointermove', edgeSwipeMove, { passive: false });
+    window.addEventListener('pointerup', edgeSwipeEnd, { passive: true });
+    window.addEventListener('pointercancel', edgeSwipeCancel, { passive: true });
     window.addEventListener('pagehide', persistNow);
 
     renderAll();
-    setView('board', { noScroll: true });
+    showView('board', { noScroll: true, clearHistory: true });
     setupSplash();
     persistNow();
     if (!storageOK) toast('本地存储不可用：这次修改只在当前页面有效，请导出备份。');
