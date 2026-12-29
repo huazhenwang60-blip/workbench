@@ -464,6 +464,134 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .001ms !important; }
 }
 
+/* ——— 3.1 drill-down board ——— */
+.board-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(310px, .72fr); align-items: end; gap: 44px; margin-bottom: 30px; }
+.board-head .display { margin: 0; font-family: var(--serif); font-size: clamp(52px, 7.5vw, 96px); font-weight: 500; line-height: .98; letter-spacing: -.04em; }
+.countdown-inline { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 7px 10px; margin-top: 22px; padding: 11px 18px 12px; border: 1px solid rgba(255, 255, 255, .13); border-radius: 18px; background: linear-gradient(135deg, var(--deep-1) 0%, var(--deep-2) 100%); color: var(--deep-ink); box-shadow: 0 16px 36px rgba(20, 34, 53, .18), inset 0 1px 0 rgba(255, 255, 255, .10); }
+.countdown-label { align-self: center; color: #c5d6ea; font-size: 9px; font-weight: 700; letter-spacing: .15em; }
+.countdown-inline #daysLeft { font-family: var(--serif); font-size: 39px; font-weight: 500; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.countdown-unit { color: var(--deep-muted); font-size: 10px; letter-spacing: .08em; }
+.countdown-date { align-self: center; margin-left: 5px; padding-left: 12px; border-left: 1px solid var(--deep-line); color: var(--deep-ink); font-size: 11px; letter-spacing: .07em; font-variant-numeric: tabular-nums; }
+.countdown-today { align-self: center; margin-left: 3px; color: var(--deep-muted); font-size: 10px; letter-spacing: .04em; }
+
+.time-boundaries { padding: 0 0 2px 30px; border-left: 1px solid var(--line); }
+.time-boundaries-head { display: flex; align-items: baseline; gap: 11px; margin-bottom: 8px; }
+.time-boundaries-title { color: var(--ink); font-family: var(--serif); font-size: 19px; font-weight: 500; line-height: 1.3; }
+.boundary-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1px 14px; padding: 9px 0; border-top: 1px solid var(--line); }
+.boundary-item:first-child { border-top: 0; padding-top: 1px; }
+.boundary-title { color: var(--ink); font-family: var(--serif); font-size: 17px; font-weight: 500; line-height: 1.35; }
+.boundary-period { grid-column: 1; color: var(--muted); font-size: 9.5px; line-height: 1.55; letter-spacing: .03em; }
+.boundary-hours { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--accent); font-family: var(--serif); font-size: 20px; font-weight: 500; line-height: 1.25; letter-spacing: -.015em; white-space: nowrap; }
+
+.board-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: stretch; gap: 18px; }
+.board-layout > .stage-card { grid-column: auto; height: 100%; display: flex; flex-direction: column; }
+.board-layout .stage-card .mainline-quote { margin-top: auto; }
+.right-stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.right-stack .gate-card { grid-column: auto; }
+.card-arrow { margin-left: auto; color: var(--muted); font-size: 15px; line-height: 1; transition: transform .2s ease, color .2s ease; }
+.card-head .stage-chip + .card-arrow { margin-left: 0; }
+.gate-card .card-arrow { color: rgba(245, 240, 229, .65); }
+.click-card { cursor: pointer; transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease; }
+.click-card:hover { transform: translateY(-2px); border-color: var(--accent-line); }
+.click-card.gate-card:hover { border-color: rgba(255, 255, 255, .28); }
+.click-card:hover .card-arrow { transform: translateX(3px); color: var(--accent); }
+.click-card.gate-card:hover .card-arrow { color: var(--deep-ink); }
+.click-card:focus-visible, .square-card:focus-visible, .back-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.square-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.square-card { position: relative; aspect-ratio: 1 / 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 20px; border: 1px solid var(--line); border-radius: 21px; background: var(--panel); color: var(--ink); box-shadow: var(--shadow); text-align: left; cursor: pointer; transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease; }
+.square-card:hover { transform: translateY(-2px); border-color: var(--accent-line); box-shadow: 0 24px 52px rgba(20, 34, 53, .10); }
+.square-kicker { margin-bottom: auto; color: var(--accent); font-size: 8.5px; font-weight: 700; letter-spacing: .16em; }
+.square-title { color: var(--ink); font-family: var(--serif); font-size: clamp(22px, 2vw, 29px); font-weight: 500; line-height: 1.22; letter-spacing: -.02em; }
+.square-meta { color: var(--muted); font-size: 9.5px; line-height: 1.55; letter-spacing: .02em; }
+.square-arrow { position: absolute; top: 18px; right: 18px; color: var(--accent); font-size: 17px; line-height: 1; transition: transform .2s ease; }
+.square-card:hover .square-arrow { transform: translate(2px, -2px); }
+
+.detail-head { margin-bottom: 24px; }
+.back-btn { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: var(--muted); font-size: 11px; letter-spacing: .04em; cursor: pointer; transition: color .2s ease; }
+.back-btn:hover { color: var(--accent); }
+.detail-head .eyebrow-row { margin-top: 24px; margin-bottom: 13px; }
+.detail-title { margin: 0; font-family: var(--serif); font-size: clamp(44px, 6vw, 68px); font-weight: 500; line-height: 1.05; letter-spacing: -.035em; }
+.detail-card { padding: 30px 32px; }
+.detail-card .phase-timeline { margin-top: 0; }
+.detail-card .phase-item.current { margin: 0; padding-left: 0; padding-right: 0; }
+.detail-card .phase-title { font-size: 21px; }
+.detail-card .phase-summary { font-size: 13px; }
+.detail-card .gate-item { padding: 16px 0; }
+.detail-card .gate-item-copy h4 { font-size: 20px; }
+.detail-card .gate-item-copy p { font-size: 12px; }
+.detail-card .pillars-list { gap: 0 38px; }
+.detail-card .pillar { padding: 20px 0 19px; }
+.detail-card .pillar-label { margin-bottom: 7px; font-size: 11px; }
+.detail-card .pillar-text { font-size: 14.5px; line-height: 1.92; }
+.detail-card .guardrail-columns { gap: 44px; }
+.detail-card .mini-heading { margin-bottom: 15px; font-size: 11px; }
+.detail-card .plain-list { gap: 14px; }
+.detail-card .plain-list li { padding-left: 15px; font-size: 14px; line-height: 1.88; }
+
+.phase-timeline, .gate-timeline { position: relative; padding-left: 23px; }
+.phase-timeline::before, .gate-timeline::before { content: ""; position: absolute; left: 4px; top: 18px; bottom: 24px; width: 1px; background: var(--line-strong); }
+.phase-item, .gate-item { position: relative; }
+.phase-item::before, .gate-item::before { content: ""; position: absolute; left: -23px; top: 20px; width: 9px; height: 9px; border: 1.5px solid var(--accent); border-radius: 50%; background: var(--panel); box-sizing: border-box; }
+.phase-item.current::before { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.phase-item.past::before { border-color: var(--line-strong); background: var(--panel-2); }
+.gate-item::before { background: var(--warm); border-color: var(--warm); }
+.gate-item { border-top: 1px solid var(--line); padding: 15px 0; }
+.gate-item:first-child { border-top: 0; padding-top: 4px; }
+.gate-item:first-child::before { top: 9px; }
+.gate-timeline::before { top: 18px; bottom: 22px; }
+.gate-item-copy h4 { margin: 0; font-family: var(--serif); color: var(--ink); font-size: 19px; font-weight: 500; line-height: 1.45; }
+.gate-item-copy p { margin: 5px 0 0; color: var(--ink-2); font-size: 12px; line-height: 1.8; }
+.gate-item-date { padding-top: 2px; color: var(--accent); font-size: 10px; line-height: 1.65; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.records-grid .decisions-card { grid-column: 1 / -1; }
+
+@media (max-width: 1080px) {
+  .board-head { gap: 28px; }
+  .time-boundaries { padding-left: 25px; }
+  .square-card { padding: 17px; border-radius: 19px; }
+}
+@media (max-width: 900px) {
+  .board-head { grid-template-columns: 1fr; gap: 24px; margin-bottom: 25px; }
+  .board-head .display { font-size: clamp(46px, 11vw, 68px); }
+  .time-boundaries { padding: 18px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+  .board-layout { grid-template-columns: 1fr; }
+  .right-stack { gap: 15px; }
+  .square-row { gap: 15px; }
+  .square-title { font-size: clamp(22px, 4vw, 28px); }
+}
+@media (max-width: 600px) {
+  .board-head { gap: 19px; margin-bottom: 21px; }
+  .board-head .display { font-size: clamp(42px, 12vw, 54px); }
+  .countdown-inline { margin-top: 16px; padding: 11px 15px 12px; border-radius: 16px; }
+  .countdown-inline #daysLeft { font-size: 36px; }
+  .countdown-date { margin-left: 2px; padding-left: 10px; font-size: 10.5px; }
+  .countdown-today { flex-basis: 100%; margin-left: 0; font-size: 9.5px; }
+  .time-boundaries { padding-top: 15px; }
+  .time-boundaries-head { margin-bottom: 6px; }
+  .time-boundaries-title { font-size: 18px; }
+  .boundary-item { padding: 8px 0; gap: 1px 10px; }
+  .boundary-title { font-size: 16px; }
+  .boundary-hours { font-size: 18px; }
+  .board-layout { gap: 15px; }
+  .right-stack { gap: 14px; }
+  .square-row { gap: 14px; }
+  .square-card { padding: 15px; border-radius: 18px; gap: 5px; }
+  .square-kicker { font-size: 8px; letter-spacing: .12em; }
+  .square-title { font-size: 24px; }
+  .square-meta { font-size: 9px; }
+  .square-arrow { top: 14px; right: 14px; font-size: 15px; }
+  .detail-head { margin-bottom: 19px; }
+  .detail-head .eyebrow-row { margin-top: 19px; margin-bottom: 11px; }
+  .detail-title { font-size: 46px; }
+  .detail-card { padding: 22px 17px; }
+  .detail-card .phase-timeline, .detail-card .gate-timeline { padding-left: 18px; }
+  .detail-card .phase-timeline::before, .detail-card .gate-timeline::before { left: 2px; }
+  .detail-card .phase-item::before, .detail-card .gate-item::before { left: -19px; }
+  .detail-card .phase-title { font-size: 19px; }
+  .detail-card .gate-item { grid-template-columns: 86px minmax(0, 1fr); gap: 11px; }
+  .detail-card .gate-item-copy h4 { font-size: 18px; }
+}
+
 </style>
   <!-- PWA -->
   <meta name="theme-color" content="#f1eee7" media="(prefers-color-scheme: light)">
@@ -552,27 +680,28 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
   <main class="content">
     <!-- ———————————————————— 战略看板 ———————————————————— -->
     <section class="view" id="view-board" aria-labelledby="boardTitle">
-      <header class="hero">
+      <header class="board-head">
         <div class="hero-copy">
           <div class="eyebrow-row"><p class="eyebrow">STRATEGY BOARD</p><span class="eyebrow-line"></span></div>
           <h1 class="display" id="boardTitle">战略看板</h1>
           <p class="target" id="targetText"></p>
+          <div class="countdown-inline" aria-label="距离初试剩余天数">
+            <span class="countdown-label">距初试</span>
+            <strong id="daysLeft">—</strong><span class="countdown-unit">天</span>
+            <span class="countdown-date" id="deadlineLabel"></span>
+            <span class="countdown-today">今天 · <span id="todayLabel"></span></span>
+          </div>
         </div>
 
-        <div class="countdown-card" aria-label="距离初试剩余天数">
-          <div class="countdown-top">
-            <p class="eyebrow">距离初试</p>
-            <span class="countdown-tag" id="countdownTag">目标日</span>
-          </div>
-          <div class="countdown-number"><span id="daysLeft">—</span><span class="unit">天</span></div>
-          <div class="countdown-deadline"><span id="deadlineLabel"></span></div>
-          <div class="countdown-today">今天 · <span id="todayLabel"></span></div>
-        </div>
+        <aside class="time-boundaries" aria-label="时间边界">
+          <div class="time-boundaries-head"><p class="eyebrow">TIME BOUNDARIES</p><span class="time-boundaries-title">时间边界</span></div>
+          <div class="boundary-list" id="capacityList"></div>
+        </aside>
       </header>
 
-      <div class="bento">
-        <article class="card stage-card">
-          <div class="card-head"><span class="num">01</span><h2>当前阶段</h2><span class="stage-chip">现在</span></div>
+      <div class="board-layout">
+        <article class="card stage-card click-card" role="button" tabindex="0" data-open="roadmap">
+          <div class="card-head"><span class="num">01</span><h2>当前阶段</h2><span class="stage-chip">现在</span><span class="card-arrow" aria-hidden="true">→</span></div>
           <h3 class="stage-title" id="stageTitle"></h3>
           <p class="stage-range" id="stageRange"></p>
           <p class="stage-summary" id="stageSummary"></p>
@@ -582,21 +711,90 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
           </blockquote>
         </article>
 
-        <article class="card gate-card">
-          <div class="card-head"><span class="num">02</span><h2>下一闸门</h2></div>
-          <div class="gate-date" id="nextGateDate"></div>
-          <h3 class="gate-title" id="nextGateTitle"></h3>
-          <span class="gate-days" id="nextGateDays"></span>
-        </article>
-      </div>
-
-      <div class="board-more">
-        <button class="btn btn-ghost" id="openFull" type="button">查看完整战略</button>
+        <div class="right-stack">
+          <article class="card gate-card click-card" role="button" tabindex="0" data-open="gates">
+            <div class="card-head"><span class="num">02</span><h2>下一闸门</h2><span class="card-arrow" aria-hidden="true">→</span></div>
+            <div class="gate-date" id="nextGateDate"></div>
+            <h3 class="gate-title" id="nextGateTitle"></h3>
+            <span class="gate-days" id="nextGateDays"></span>
+          </article>
+          <div class="square-row">
+            <button class="square-card pillars-tile" type="button" data-open="pillars">
+              <span class="square-kicker">SUBJECTS</span>
+              <span class="square-title">四科主线</span>
+              <span class="square-meta" id="pillarsMeta"></span>
+              <span class="square-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="square-card guardrails-tile" type="button" data-open="guardrails">
+              <span class="square-kicker">GUARDRAILS</span>
+              <span class="square-title">边界与风险</span>
+              <span class="square-meta" id="guardrailsMeta"></span>
+              <span class="square-arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       <footer class="page-foot">
         <p>ZERO <span id="footVersion"></span> · 版本 <span id="versionLabel"></span> · 更新 <span id="updatedLabel"></span></p>
       </footer>
+    </section>
+
+    <!-- ———————————————————— 阶段路线 ———————————————————— -->
+    <section class="view" id="view-roadmap" aria-labelledby="roadmapTitle" hidden>
+      <header class="detail-head">
+        <button class="back-btn" type="button" data-view="board">← <span>返回看板</span></button>
+        <div class="eyebrow-row"><p class="eyebrow">PHASE ROADMAP</p><span class="eyebrow-line"></span></div>
+        <h1 class="display detail-title" id="roadmapTitle">阶段路线</h1>
+      </header>
+      <article class="card detail-card">
+        <div class="phase-timeline" id="phaseTimeline"></div>
+      </article>
+    </section>
+
+    <!-- ———————————————————— 硬闸门 ———————————————————— -->
+    <section class="view" id="view-gates" aria-labelledby="gatesTitle" hidden>
+      <header class="detail-head">
+        <button class="back-btn" type="button" data-view="board">← <span>返回看板</span></button>
+        <div class="eyebrow-row"><p class="eyebrow">HARD GATES</p><span class="eyebrow-line"></span></div>
+        <h1 class="display detail-title" id="gatesTitle">硬闸门</h1>
+      </header>
+      <article class="card detail-card">
+        <div class="gate-timeline" id="gatesList"></div>
+      </article>
+    </section>
+
+    <!-- ———————————————————— 四科主线 ———————————————————— -->
+    <section class="view" id="view-pillars" aria-labelledby="pillarsTitle" hidden>
+      <header class="detail-head">
+        <button class="back-btn" type="button" data-view="board">← <span>返回看板</span></button>
+        <div class="eyebrow-row"><p class="eyebrow">SUBJECT PILLARS</p><span class="eyebrow-line"></span></div>
+        <h1 class="display detail-title" id="pillarsTitle">四科主线</h1>
+      </header>
+      <article class="card detail-card">
+        <div class="pillars-list" id="pillarsList"></div>
+      </article>
+    </section>
+
+    <!-- ———————————————————— 边界与风险 ———————————————————— -->
+    <section class="view" id="view-guardrails" aria-labelledby="guardrailsTitle" hidden>
+      <header class="detail-head">
+        <button class="back-btn" type="button" data-view="board">← <span>返回看板</span></button>
+        <div class="eyebrow-row"><p class="eyebrow">GUARDRAILS</p><span class="eyebrow-line"></span></div>
+        <h1 class="display detail-title" id="guardrailsTitle">边界与风险</h1>
+      </header>
+      <article class="card detail-card">
+        <div class="guardrail-columns">
+          <div>
+            <h3 class="mini-heading">不可越过的边界</h3>
+            <ul class="plain-list" id="constraintsList"></ul>
+          </div>
+          <div>
+            <h3 class="mini-heading">关键风险</h3>
+            <ul class="plain-list risk" id="risksList"></ul>
+          </div>
+        </div>
+      </article>
     </section>
 
     <!-- ———————————————————— 更新记录 ———————————————————— -->
@@ -627,6 +825,11 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
           <div class="card-head"><span class="num">ARCHIVE</span><h2>历史版本</h2></div>
           <div class="history-list" id="historyList"></div>
         </article>
+
+        <article class="card decisions-card">
+          <div class="card-head"><span class="num">LOG</span><h2>最近调整</h2></div>
+          <div class="decision-list" id="decisionsList"></div>
+        </article>
       </div>
     </section>
   </main>
@@ -640,58 +843,6 @@ button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
       <svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg><span>更新记录</span>
     </button>
   </nav>
-</div>
-
-<!-- ———————————————————— 完整战略 ———————————————————— -->
-<div class="overlay" id="fullOverlay" hidden>
-  <section class="dialog full-dialog" id="fullDialog" role="dialog" aria-modal="true" aria-labelledby="fullTitle">
-    <header class="dialog-head">
-      <div>
-        <p class="eyebrow">FULL STRATEGY</p>
-        <h2 id="fullTitle">完整战略</h2>
-        <p class="full-target" id="fullTarget"></p>
-        <p class="full-meta" id="fullMeta"></p>
-      </div>
-      <button class="modal-close" id="fullClose" type="button" aria-label="关闭完整战略">
-        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-close"></use></svg>
-      </button>
-    </header>
-    <div class="full-content">
-      <section class="full-section">
-        <div class="full-section-head"><span class="num">ROADMAP</span><h3>阶段路线</h3></div>
-        <div class="phase-timeline" id="phaseTimeline"></div>
-      </section>
-      <section class="full-section">
-        <div class="full-section-head"><span class="num">GATES</span><h3>硬闸门</h3></div>
-        <div class="gate-list" id="gatesList"></div>
-      </section>
-      <section class="full-section">
-        <div class="full-section-head"><span class="num">CAPACITY</span><h3>时间边界</h3></div>
-        <div class="capacity-list" id="capacityList"></div>
-      </section>
-      <section class="full-section">
-        <div class="full-section-head"><span class="num">PILLARS</span><h3>四科主线</h3></div>
-        <div class="pillars-list" id="pillarsList"></div>
-      </section>
-      <section class="full-section">
-        <div class="full-section-head"><span class="num">GUARDRAILS</span><h3>边界与风险</h3></div>
-        <div class="guardrail-columns">
-          <div>
-            <h4 class="mini-heading">不可越过的边界</h4>
-            <ul class="plain-list" id="constraintsList"></ul>
-          </div>
-          <div>
-            <h4 class="mini-heading">关键风险</h4>
-            <ul class="plain-list risk" id="risksList"></ul>
-          </div>
-        </div>
-      </section>
-      <section class="full-section">
-        <div class="full-section-head"><span class="num">LOG</span><h3>最近调整</h3></div>
-        <div class="decision-list" id="decisionsList"></div>
-      </section>
-    </div>
-  </section>
 </div>
 
 <!-- ———————————————————— AI 更新 ———————————————————— -->
@@ -795,8 +946,8 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
 (function () {
   'use strict';
 
-  const APP_VERSION = '3.0.1';
-  const APP_BUILD = '2026-12-28';
+  const APP_VERSION = '3.1.0';
+  const APP_BUILD = '2026-12-29';
   const STORAGE_KEY = 'zero_board_v3';
   const EXAM_HINT = (typeof DATA !== 'undefined' && DATA && DATA.exam) ? DATA.exam : '2027-12-15';
 
@@ -1052,7 +1203,6 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
     const today = todayISO();
     const n = daysBetween(today, board.deadline);
     $('daysLeft').textContent = String(Math.abs(n));
-    $('countdownTag').textContent = n < 0 ? '已过' : '目标日';
     $('deadlineLabel').textContent = longDate(board.deadline);
     $('todayLabel').textContent = longDate(today);
   }
@@ -1087,7 +1237,7 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
   }
   function renderCapacity(board) {
     $('capacityList').innerHTML = (board.capacity || []).map(function (c) {
-      return '<div class="capacity-item"><div><h3 class="capacity-title">' + esc(c.title) + '</h3><span class="capacity-period">' + esc(c.period) + '</span></div><div class="capacity-hours">' + esc(c.hours) + '</div><p class="capacity-note">' + esc(c.note) + '</p></div>';
+      return '<div class="boundary-item"><h3 class="boundary-title">' + esc(c.title) + '</h3><span class="boundary-hours">' + esc(c.hours) + '</span><span class="boundary-period">' + esc(c.period) + '</span></div>';
     }).join('');
   }
   function renderPillars(board) {
@@ -1098,19 +1248,20 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
   function renderLists(board) {
     $('constraintsList').innerHTML = (board.constraints || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     $('risksList').innerHTML = (board.risks || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
-    $('decisionsList').innerHTML = (board.decisions || []).map(function (d) {
+    const decisions = (board.decisions || []).slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+    $('decisionsList').innerHTML = decisions.map(function (d) {
       return '<div class="decision-row"><span class="decision-date">' + esc(stampLabel(d.date)) + '</span><p class="decision-text">' + esc(d.text) + '</p></div>';
     }).join('') || '<div class="decision-empty">还没有战略调整记录。</div>';
   }
   function renderBoard() {
     const b = store.board;
     $('targetText').textContent = shortTarget(b.target);
-    $('fullTarget').textContent = b.target;
-    $('fullMeta').textContent = '版本 ' + b.version + ' · 更新 ' + stampLabel(b.updatedAt) + ' · 只读';
     $('versionLabel').textContent = b.version;
     $('updatedLabel').textContent = stampLabel(b.updatedAt);
     $('mainlineText').textContent = b.mainline;
     $('footVersion').textContent = APP_VERSION;
+    $('pillarsMeta').textContent = (b.pillars || []).slice(0, 4).map(function (p) { return p.label; }).join(' · ') || '查看四科主线';
+    $('guardrailsMeta').textContent = (b.constraints || []).length + ' 条边界 · ' + (b.risks || []).length + ' 项风险';
     const today = todayISO();
     updateCountdown(b);
     updateStage(b, today);
@@ -1173,22 +1324,23 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
   }
   function setView(view, options) {
     options = options || {};
-    if (view !== 'board' && view !== 'records') view = 'board';
+    if (['board', 'records', 'roadmap', 'gates', 'pillars', 'guardrails'].indexOf(view) < 0) view = 'board';
     state.view = view;
     document.querySelectorAll('.view').forEach(function (sec) { sec.hidden = sec.id !== 'view-' + view; });
+    const activeTab = view === 'records' ? 'records' : 'board';
     document.querySelectorAll('.nav-item, .mobile-nav-item').forEach(function (btn) {
-      const active = btn.getAttribute('data-view') === view;
+      const active = btn.getAttribute('data-view') === activeTab;
       btn.classList.toggle('active', active);
       if (active) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
     });
-    if (view === 'board') renderBoard(); else renderRecords();
+    if (view === 'records') renderRecords(); else renderBoard();
     if (!options.noScroll) window.scrollTo(0, 0);
     requestAnimationFrame(positionNavThumbs);
   }
 
   /* ———————————————————— overlays ———————————————————— */
   function syncBodyLock() {
-    const any = ['aiOverlay', 'dataOverlay', 'fullOverlay'].some(function (id) { return !$(id).hidden; });
+    const any = ['aiOverlay', 'dataOverlay'].some(function (id) { return !$(id).hidden; });
     document.body.classList.toggle('no-scroll', any);
   }
   function openAi() {
@@ -1204,13 +1356,6 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
     syncBodyLock();
   }
   function closeData() { $('dataOverlay').hidden = true; syncBodyLock(); }
-  function openFull() {
-    $('fullOverlay').hidden = false;
-    $('fullDialog').scrollTop = 0;
-    syncBodyLock();
-  }
-  function closeFull() { $('fullOverlay').hidden = true; syncBodyLock(); }
-
   /* ———————————————————— AI update ———————————————————— */
   function parseLooseJson(text) {
     let s = String(text || '').trim();
@@ -1406,8 +1551,6 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
     applyAiUpdate: applyAiUpdate,
     openData: openData,
     closeData: closeData,
-    openFull: openFull,
-    closeFull: closeFull,
     exportJson: exportJson,
     boardToMarkdown: boardToMarkdown,
     positionNavThumbs: positionNavThumbs
@@ -1417,12 +1560,18 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
     document.querySelectorAll('[data-view]').forEach(function (btn) {
       btn.addEventListener('click', function (e) { e.preventDefault(); setView(btn.getAttribute('data-view')); });
     });
+    document.querySelectorAll('[data-open]').forEach(function (card) {
+      card.addEventListener('click', function () { setView(card.getAttribute('data-open')); });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          setView(card.getAttribute('data-open'));
+        }
+      });
+    });
     $('openAi').addEventListener('click', openAi);
     $('openAiFromRecords').addEventListener('click', openAi);
     $('openData').addEventListener('click', openData);
-    $('openFull').addEventListener('click', openFull);
-    $('fullClose').addEventListener('click', closeFull);
-    $('fullOverlay').addEventListener('mousedown', function (e) { if (e.target === $('fullOverlay')) closeFull(); });
     $('aiClose').addEventListener('click', closeAi);
     $('aiCancel').addEventListener('click', closeAi);
     $('aiApply').addEventListener('click', applyAiUpdate);
@@ -1437,7 +1586,6 @@ const DATA = {"start":"2026-12-28","exam":"2027-12-15"};
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
       if (!$('aiOverlay').hidden) closeAi();
-      else if (!$('fullOverlay').hidden) closeFull();
       else if (!$('dataOverlay').hidden) closeData();
     });
     window.addEventListener('resize', positionNavThumbs);
