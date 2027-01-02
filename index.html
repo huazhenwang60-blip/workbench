@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="ZERO 4.6.0 —— 备考战略与行动看板：方向、节奏、截止日期，以及专注空间。">
+<meta name="description" content="ZERO 4.7.0 —— 备考战略与行动看板：方向、节奏、截止日期，以及专注空间。">
 <title>ZERO · 学习工作台</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c2e46'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d9c89b' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia' font-size='30' fill='%23f1ede4'%3EZ%3C/text%3E%3C/svg%3E">
 <style>
@@ -1673,6 +1673,28 @@ html.still #app *,html.still #app *:before,html.still #app *:after,html.still #q
 #view-board .horizon #dialHelp:focus-visible{outline-offset:6px}
 #view-board .horizon .clock #daysLeft.longCount{font-size:clamp(23px,7.35vw,43px)}
 #view-plan .k44{letter-spacing:.045em}
+</style><style>#weekPane .intention47 span{color:var(--muted);font-size:13px}
+#weekPane #weekCount{font-size:12px}
+#cal47{border-top:var(--hair);margin:18px 0 20px;padding-top:12px}
+#cal47 .line44>span{font-size:15px;font-weight:570}
+#cal47 #cfPick{display:flex;align-items:center;gap:6px;padding:9px 11px;border-radius:18px;font-size:13px}
+#cal47 #cfPick svg{width:16px;height:16px}
+#cal47 small{display:block;color:var(--muted);font-size:12px;line-height:1.6;margin:7px 0}
+#weekPane textarea{resize:vertical;font-size:16px;line-height:1.55}
+#weekPane #timeSummary{margin-top:3px}
+#cal47 #cfError{color:var(--danger)}
+#cal47 #cfError:empty{display:none}
+#ref47{display:flex;align-items:center;gap:18px;margin:14px 0}
+#ref47 #zoom47{border:1px solid var(--edge);background:var(--panel-2);overflow:hidden;display:grid;place-items:center;width:95px;height:155px;padding:0;cursor:zoom-in}
+#refImage47{max-width:100%;width:auto;max-height:155px;object-fit:contain}
+#ref47 p{font-size:13px;margin:6px 0;color:var(--ink-2)}
+#ref47 #cfClear{font:500 13px var(--sans);padding:8px 0;background:none}
+#refDialog47 .bar{padding:0 0 10px}
+#fullImage47{display:block;width:100%;height:auto;object-fit:contain}
+#view-review #weekPane .bar button{font-size:13px}
+#view-review #weekPane .bar #prevWeek,#view-review #weekPane .bar #nextWeek{font-size:21px}
+#quiet.active #guidance{font-size:13px;letter-spacing:0}
+@media(max-width:370px){#view-review #weekPane .bar #copyWeek,#weekPane .bar #weekExport{font-size:12px;padding:11px 12px}}
 </style></head>
 <body class="splashing">
 
@@ -1737,10 +1759,10 @@ html.still #app *,html.still #app *:before,html.still #app *:after,html.still #q
         </article>
         <article class="card work journal" id="dayPane">
           <div class="bar"><h2>今日手记</h2><small id="saved" role="status"></small></div><div class="twocol"><div>
-          <label>第一步<input id="intent" placeholder="点选科目，或写下自己的第一步"></label>
+          <label>第一步<input id="intent" placeholder="点选科目，或直接去学习"></label>
           <button id="carry">沿用昨日第一步</button>
           <div id="linkWrap"><label>关联目标<select id="linked"></select></label><div id="linkedInfo"></div></div></div>
-          <div><label>成果与卡点<textarea rows="4" id="result" placeholder="完成了什么？下次从哪里接着做？"></textarea></label>
+          <div><label>成果与卡点（选填）<textarea rows="4" id="result" placeholder="哪一步能独立做了？还有哪里卡住？"></textarea></label>
           </div></div>
         </article>
       </div>
@@ -1789,17 +1811,33 @@ html.still #app *,html.still #app *:before,html.still #app *:after,html.still #q
   <div class="stack44">
    <article class="card work">
     <div class="line44"><h2>周记</h2><small id="weekSaved" role="status"></small></div>
-    <label>Calflow 周汇总（选填）<textarea id="timeSummary" rows="2" placeholder="可粘贴各科周时长，也可另附打码截图给 AI"></textarea></label>
-    <label>这周的证据与下周的取舍<textarea id="reflection" rows="4" placeholder="哪道题能独立做了？哪里投入多却没进展？下周只改一件什么事？"></textarea></label>
-
-    <div class="bar"><button id="copyWeek" class="commit">复制复盘给 AI</button><button id="weekExport">导出 Markdown</button></div>
-    <p class="explain">仅复制所选周的记录、汇总与当前目标，分享前请检查隐私。</p>
+    <label>这周学会了什么？<textarea id="reflection" rows="3" placeholder="原来要看答案，现在能独立做哪一步？下周只改一件事。"></textarea></label>
+    <section id="cal47" aria-label="Calflow 周统计对照">
+      <div class="line44"><span>Calflow 周统计</span>
+        <button id="cfPick" type="button" aria-controls="cfPicker"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="9" cy="10" r="1.6"/><path d="m5 18 5-4 2.5 2 4.5-5 4 4.5"/></svg>对照截图</button>
+        <input id="cfPicker" type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/heic,image/heif" hidden>
+      </div>
+      <small class="referenceHelp">对照同一周的实测日历。截图仅临时查看，不保存、不上传。</small>
+      <div id="ref47" hidden>
+        <button id="zoom47" aria-label="放大周统计截图" type="button"><img id="refImage47" alt="本周 Calflow 截图，点按放大"></button>
+        <div><strong id="refDate47"></strong><p>先核对日期，再看投入最多的事，现在能独立做了吗？</p><button id="cfClear" type="button">移除截图</button></div>
+      </div>
+      <small id="cfError" role="status"></small>
+      <label class="sr-only" for="timeSummary">Calflow 周汇总（选填）</label>
+      <textarea id="timeSummary" rows="2" placeholder="可只贴一行，如「学习 4小时」。不需要抄整张表。"></textarea>
+    </section>
+    <div class="bar"><button id="copyWeek" class="commit">复制周回顾</button><button id="weekExport">导出 Markdown</button></div>
+    <p class="explain">仅复制文字，不含图片。可直接复盘，不必使用 AI。</p>
    </article>
    
   </div>
  </div>
 </section>
-<dialog class="dialog work" id="guide44" aria-labelledby="guideTitle"><div class="bar"><strong id="guideTitle"></strong><button id="closeGuide">完成</button></div><div id="guideBody"></div></dialog>
+<dialog class="dialog work" id="refDialog47" aria-labelledby="refTitle47">
+<div class="bar"><strong id="refTitle47">Calflow 周统计</strong><button type="button" data-dismiss>完成</button></div>
+<img id="fullImage47" alt="临时对照的周统计原图">
+</dialog>
+<dialog class="dialog work" id="guide44"  aria-labelledby="guideTitle"><div class="bar"><strong id="guideTitle"></strong><button id="closeGuide">完成</button></div><div id="guideBody"></div></dialog>
     <!-- ———————————————————— 阶段路线 ———————————————————— -->
     <section class="view" id="view-roadmap" aria-labelledby="roadmapTitle" hidden>
       <header class="detail-head">
@@ -1912,7 +1950,7 @@ html.still #app *,html.still #app *:before,html.still #app *:after,html.still #q
  <p class="explain" id="rest45" hidden>今天不排任务，仍能记录想法。明天会自动恢复当天的安排。</p>
  <p id="invalid45" role="alert"></p>
  <div class="footApply"><button class="commit save45" id="apply45">应用到今天</button></div>
- <details id="howTime"><summary>怎样算有效时间？</summary><p>只计入实际做题、推导、精读、订正和有效复盘。项目、休息与工具维护另计。数学计算和经济学计算已包含在各科预算内。</p><p>先试两周。用 Calflow 的净时长与次日独立复现的情况校准。课多和整天分开比较，忙日只用于临时维持。</p><p id="scheduleNote"></p></details>
+ <details id="howTime"><summary>怎样看待时长？</summary><p>这里的分钟是可调整的安排。实际做了什么，以 Calflow 停表后保存的记录为准。预排日程和实际计时不要重复相加。</p><p>第二天合上资料，看看能否自己重做、解释或迁移到新题。遇到同样的卡点，优先调整练法。</p><p id="scheduleNote"></p></details>
 </dialog>
 <dialog class="dialog work panel45" id="editDay45" aria-labelledby="editDayTitle">
  <div class="bar"><strong id="editDayTitle">补记</strong><button data-dismiss>取消</button></div>
@@ -1949,7 +1987,7 @@ html.still #app *,html.still #app *:before,html.still #app *:after,html.still #q
 <div class="focusBody">
 <p id="season"></p>
 <h2 id="quietTitle">此刻，只做一件事</h2>
-<input id="startFirst" aria-label="此刻的第一步" placeholder="写下第一步，例如做一道积分题" autocomplete="off">
+<input id="startFirst" aria-label="此刻的第一步" placeholder="可留空，直接进入专注" autocomplete="off">
 <p id="chosen"></p>
 <button id="seal" aria-label="按住一秒进入专注，键盘按回车直接进入">
 <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
@@ -1960,7 +1998,7 @@ html.still #app *,html.still #app *:before,html.still #app *:after,html.still #q
 <circle class="heart" cx="100" cy="100" r="30" stroke="var(--blue)" stroke-width="5"/></svg></button>
 <p id="guidance" aria-live="polite">按住圆环一秒，进入专注</p>
 </div>
-<div class="quietFoot"><button id="instant">轻点进入</button><button id="reflect">收笔，记录成果　↗</button></div>
+<div class="quietFoot"><button id="instant">轻点进入</button><button id="reflect">收笔</button></div>
 </div></dialog>
 <div class="overlay" id="aiOverlay" hidden>
   <section class="dialog ai-dialog" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
@@ -2053,7 +2091,7 @@ const DATA = {"start":"2027-01-02","exam":"2027-12-15"};
 (function () {
   'use strict';
 
-  const APP_VERSION = '4.6.0';
+  const APP_VERSION = '4.7.0';
   const APP_BUILD = '2027-01-02';
   const STORAGE_KEY = 'zero_board_v44';
   const EXAM_HINT = (typeof DATA !== 'undefined' && DATA && DATA.exam) ? DATA.exam : '2027-12-15';
@@ -2312,6 +2350,7 @@ const DATA = {"start":"2027-01-02","exam":"2027-12-15"};
   }
 
   /* ———————————————————— storage ———————————————————— */
+  let committedRaw=null;
   let storageOK = true, unreadable=false,upgradeMessage='';
   function migrate(s){
     const b=s.board,n=clone(b);
@@ -2334,7 +2373,7 @@ const DATA = {"start":"2027-01-02","exam":"2027-12-15"};
   function loadStore(){
     let raw,current;
     try{
-      current=localStorage.getItem(STORAGE_KEY);
+      current=localStorage.getItem(STORAGE_KEY);committedRaw=current;
       raw=current??localStorage.getItem('zero_board_v4')??localStorage.getItem('zero_board_v34')??localStorage.getItem('zero_board_v3');
       if(raw===null)return emptyStore();
       const o=JSON.parse(raw);
@@ -2347,10 +2386,38 @@ const DATA = {"start":"2027-01-02","exam":"2027-12-15"};
   let state = { view: 'board' };
   let toastTimer = null;
 
-  function persistNow() {
+  // Only explicit plan edits may change the saved agenda. A journal selection is a day-only patch.
+  function syncFromDisk(force=false){
+    if(unreadable||!storageOK)return false;
+    if(!force&&(document.querySelector('dialog[open],.overlay:not([hidden])')||document.activeElement?.matches('input,textarea,select')))return false;
+    try{
+      const raw=localStorage.getItem(STORAGE_KEY);
+      if(raw===committedRaw||raw===null)return false;
+      const fromDisk=JSON.parse(raw);
+      if(!fromDisk?.board)return false;
+      store=normalizeStore(fromDisk);committedRaw=raw;renderAll();resetMotion();
+      return true;
+    }catch{return false}
+  }
+  function persistNow(onlyDay=null,replace=false) {
     if(unreadable){toast('原记录无法读取，已停止自动写入。请导入有效备份。');return false}
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      const raw=localStorage.getItem(STORAGE_KEY);
+      if(!replace&&raw!==committedRaw){
+        toast('另一窗口更新了数据，请核对后重试。');
+        setTimeout(()=>syncFromDisk(),0);
+        return false;
+      }
+      let payload=store;
+      if(onlyDay&&raw!==null&&storageOK){
+        payload=JSON.parse(raw);
+        if(!payload.days)payload.days={};
+        if(store.days[onlyDay])payload.days[onlyDay]=store.days[onlyDay];
+        else delete payload.days[onlyDay];
+      }
+      const text=JSON.stringify(payload);
+      localStorage.setItem(STORAGE_KEY,text);
+      committedRaw=text;
       storageOK = true;
       return true;
     } catch (e) {
@@ -2516,6 +2583,7 @@ const DATA = {"start":"2027-01-02","exam":"2027-12-15"};
     crossfade(oldView,view);
     state.view = view;
     document.body.dataset.page=view;
+    if(view!=='review'&&refURL)clearReference();
     document.body.classList.toggle('is-detail', DETAIL_VIEWS.indexOf(view) >= 0);
     document.body.classList.remove('is-swiping');
     const content = document.querySelector('.content');
@@ -2693,11 +2761,11 @@ const DATA = {"start":"2027-01-02","exam":"2027-12-15"};
     if(active||!quiet.open)return;
     cancelHold();active=true;
     const step=$('startFirst').value.trim();
-    writeDay(sessionDay,step,store.days[sessionDay]?.done||'');
+    if(step!==(store.days[sessionDay]?.first||''))writeDay(sessionDay,step,store.days[sessionDay]?.done||'');
     readDay(day);drawWeek();search();
     $('chosen').textContent=step||store.days[sessionDay]?.label||'从手边的第一题开始';
     $('quietTitle').textContent='专注中';
-    $('guidance').textContent=storageOK?'':'本地保存失败，请返回工作台导出备份';
+    $('guidance').textContent=storageOK?'在 Calflow 计时，结束后再命名':'本地保存失败，请返回工作台导出备份';
     quiet.classList.add('active');
     seal.disabled=true;
     $('reflect').focus({preventScroll:true});
@@ -2718,7 +2786,7 @@ const DATA = {"start":"2027-01-02","exam":"2027-12-15"};
   document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelHold()});
   $('reflect').onclick=()=>{
     closeStart();showDate(sessionDay);if(sessionDay!==todayISO())return;
-    $('result').focus({preventScroll:true});
+    // Let the user finish without summoning the mobile keyboard.
     $('result').scrollIntoView({block:'center',behavior:reduced()?'instant':'smooth'});
   };
   /* ———————————————————— AI update ———————————————————— */
@@ -2887,11 +2955,11 @@ const DATA = {"start":"2027-01-02","exam":"2027-12-15"};
       try{ localStorage.setItem('zero_undo4',JSON.stringify(store)); }catch(e){toast('无法保存导入前快照，已取消');return}
       const old=store,locked=unreadable;unreadable=false;
       upgradeMessage='';
-      store=incoming;
+      clearReference();store=incoming;
       if(store.board.version===PREVIOUS_TEMPLATE.version)store=migrate(store);
       if(store.board.version===PREVIOUS_TEMPLATE.version||store.board.pillars.some(p=>/Origin/i.test(p.label)))upgradeMessage='已导入旧版方案，可在「更多」预览内置方案。';
       $('upgradeNotice').hidden=!upgradeMessage;$('upgradeText').textContent=upgradeMessage;
-      if(!persistNow()){store=old;unreadable=locked;event.target.value="";return;}
+      if(!persistNow(null,true)){store=old;unreadable=locked;event.target.value="";return;}
       closeData();
       renderAll();
       showView('board', { noScroll: true, clearHistory: true });
@@ -3025,14 +3093,29 @@ const DATA = {"start":"2027-01-02","exam":"2027-12-15"};
   function readDay(d){
     day=todayISO();dayExtras();
     const v=store.days[day]||{};
+    // A 4.6 generated first step may still name the built-in task after customization.
+    // Reconnect only exact button labels with a saved plan for today, never free text.
+    const savedPlan=store.options.dates[day];
+    if(v.first&&v.stepId===undefined&&savedPlan){
+      const mode=levelFor(day),id=fromRow(day,mode,savedPlan,v);
+      if(id!==null&&savedPlan.minutes[id]){
+        v.stepId=id;v.first=agendaLabel(day,mode,savedPlan,id);
+      }
+    }
     $('intent').value=v.first||'';$('result').value=v.done||'';
     $('saved').textContent=storageOK?(store.days[day]?'已保存':'自动保存在本机'):'未保存，请导出备份';indicate();
   }
-  function writeDay(d,first,done){
-    if(first||done||store.days[d]?.link)store.days[d]={...store.days[d],first,done};else delete store.days[d];
-    indicate();$('saved').textContent=persistNow()?'已保存':'保存失败，请导出备份';
+  function writeDay(d,first,done,stepId){
+    const prev=store.days[d];
+    if(stepId===undefined)stepId=first===prev?.first?prev.stepId:null;
+    if(first.trim()||done.trim()||prev?.link)store.days[d]={...prev,first,done,stepId};else delete store.days[d];
+    indicate();
+    const ok=persistNow(d);
+    $('saved').textContent=ok?'已保存':'保存失败，请导出备份';
+    return ok;
   }
-  $('intent').oninput=$('result').oninput=()=>writeDay(day,$('intent').value,$('result').value);
+  $('intent').oninput=()=>writeDay(day,$('intent').value,$('result').value,null);
+  $('result').oninput=()=>writeDay(day,$('intent').value,$('result').value);
   function assess(g){
     const now=todayISO(), left=daysBetween(now,g.due);
     const elapsed=Math.max(0,Math.min(100,Math.round(100*daysBetween(g.start,now)/(daysBetween(g.start,g.due)+1))));
@@ -3086,15 +3169,17 @@ const DATA = {"start":"2027-01-02","exam":"2027-12-15"};
     const dates=weekDays();
     $('weekLabel').textContent=monday.replaceAll('-','.')+' – '+dates[6].slice(monday.slice(0,4)===dates[6].slice(0,4)?5:0).replaceAll('-','.');
     $('thisWeek').hidden=monday===weekStart(todayISO());$('weekJump').value=monday;
-    const finished=dates.filter(d=>d<=todayISO()&&store.days[d]?.done.trim()).length;
-    $('weekCount').textContent=finished?finished+' 天有成果记录':'点选日期填写记录';
+    $('weekCount').textContent='点日期补记。只有安排时会标注「计划」。';
     $('weekRows').replaceChildren();
     dates.forEach((d,i)=>{
       const b=document.createElement('button'),v=store.days[d]||{};
       b.className='row'+(v.done?.trim()?' done45':'')+(d===todayISO()?' today45':'');
-      b.setAttribute('aria-label',longDate(d)+' '+(d===todayISO()?'今天 ':'')+(v.done?.trim()||v.first?.trim()||v.label||'编辑记录'));
+      const pending=v.first?.trim()||v.label||'';
+      const summary=v.done?.trim()||(pending?'计划 · '+pending:'');
+      if(!v.done?.trim())b.classList.add('intention47');
+      b.setAttribute('aria-label',longDate(d)+' '+(d===todayISO()?'今天 ':'')+(summary||'编辑记录'));
       if(d===todayISO())b.setAttribute('aria-current','date');
-      b.innerHTML='<b><small>周'+'一二三四五六日'[i]+'</small>'+Number(d.slice(8))+'</b><span>'+esc(v.done?.trim()||v.first?.trim()||v.label||'—')+'</span><i>›</i>';
+      b.innerHTML='<b><small>周'+'一二三四五六日'[i]+'</small>'+Number(d.slice(8))+'</b><span>'+esc(summary||'—')+'</span><i>›</i>';
       b.onclick=()=>openJournal(d);$('weekRows').append(b);
     });
   }
@@ -3153,6 +3238,7 @@ $('carry').onclick=()=>{
   $('intent').value=store.days[shift(day,-1)].first;$('intent').oninput();
 };
 function weekExtras(){
+    if(refWeek&&refWeek!==monday)clearReference();
   $('reflection').value=store.reviews[monday]||'';$('timeSummary').value=store.times[monday]||'';
   $('weekSaved').textContent=storageOK?'自动保存在本机':'未保存，请导出备份';
 }
@@ -3196,7 +3282,7 @@ $('undoImport').onclick=()=>{
     const old=store,back=normalizeStore(JSON.parse(localStorage.getItem('zero_undo4')));
     localStorage.setItem('zero_undo4',JSON.stringify(old));store=back;
     if(!persistNow()){store=old;localStorage.setItem('zero_undo4',JSON.stringify(back));return}
-    closeData();renderAll();$('upgradeNotice').hidden=true;
+    clearReference();closeData();renderAll();$('upgradeNotice').hidden=true;
   }catch{toast('快照无法读取')}
 };
 let seenDate=todayISO();
@@ -3206,7 +3292,12 @@ function refreshDate(){
   if(monday===weekStart(seenDate))monday=weekStart(now);
   seenDate=now;renderAll();
 }
-window.addEventListener('focus',refreshDate);setInterval(refreshDate,30000);
+function returnToZero(){refreshDate();syncFromDisk()}
+window.addEventListener('focus',returnToZero);
+window.addEventListener('pageshow',returnToZero);
+window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY)syncFromDisk()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)returnToZero()});
+setInterval(refreshDate,30000);
 
   $('archive').onclick=()=>{
     const all=[boardToMarkdown(store.board),'## 阶段目标',...store.goals.map(g=>'- '+g.area+' '+g.title+' · '+g.start+' 至 '+g.due+' · '+g.pct+'% · '+assess(g).info+' · '+g.check),'## 每日记录',...Object.keys(store.days).sort().map(d=>'### '+d+'\n'+entry(d)),'## 周复盘',...Object.keys({...store.reviews,...store.times}).sort().map(d=>'### '+d+'\n'+(store.times[d]||'')+'\n'+(store.reviews[d]||''))];
@@ -3308,12 +3399,14 @@ window.addEventListener('focus',refreshDate);setInterval(refreshDate,30000);
       box.innerHTML='<h3>'+esc(heading)+'</h3><p>'+esc(body)+'</p>';g.append(box);
     };
     if(type==='flow'){
-      note('早上 · Zero 选一件事','点「整天」等档位调整安排。点科目写入第一步，轻触表盘，按住双环一秒进入专注。');
-      note('学习时 · Calflow 只记一次','按数学、英语、经济学、政治、复盘分类。项目和校内课单列，休息时暂停。Zero 专注画面不计时。');
-      note('收笔 · Zero 留下证据','写下实际完成的题目、模型或段落，以及下次从哪开始。必要时再更新阶段目标的百分比。');
-      note('每周 · 留 15 分钟复盘','去「回顾」核对周内成果，可粘贴 Calflow 汇总或另附去标识截图。点「复制复盘给 AI」，只选择一项下周调整。没有时长数据就不猜测。');
+      note('开工时，直接计时','按平时的习惯在 Calflow 开始计时。Zero 的第一步和专注画面都可跳过。切换第一步只换准备先做的事，不动今天的安排。');
+      note('收工时，按实际内容命名','停表后再取名，例如「数二 · 极限第 6 题」「英一 · 阅读定位」。临时换了内容就写实际做的事。时间只记在 Calflow，Zero 不启动第二个计时器。');
+      note('区分日程和实测','Calflow 计时记录可存入 Apple 日历，日历分析也会统计预排日程。建议把实际记录和计划放进不同的日历。若已有分类可以沿用，不用回头重命名。');
+      note('只有值得留下的变化才写','不用复述计时标题。比如「盖住答案能重做第 6 题，换元后还会漏上下限」。第二天换一道同类题验证。没有新信息可以不写。');
+      note('周末，只看一个问题','在 Calflow 的日历统计里选「时间 → 周」，核对起止日期。按日历看时长和占比，标题前缀用于查找，不保证自动分科。若只有「学习」一行，就保留总量，不硬拆。');
+      note('时间花在哪，能力变在哪','在「回顾」临时对照截图，找一件投入很多却仍不能独立做的事，下一周只改一种练法。截图不写进备份，也不随复盘复制。');
       note('阶段变化 · 再调战略','可手改方向、主线与规划日。在「计划」展开科目可直接编辑。要批量调整阶段和科目，可在「更多 → AI 更新战略」复制看板，在外部对话获取差异 JSON，检查后应用。零散知识另存笔记，需要时再用 Obsidian。');
-      note('时间与模板','今日的时间选择器可修改分钟和任务文案。默认只改当天，选择模板会影响同一时段的后续同档日，以 2027 年 9 月 1 日为界。');
+
     }else{
       note('更新前请确认','采用后，现有战略会归档，可在「计划 → 战略历史与恢复」找回。保留你的报考方向、规划日、阶段目标与全部学习记录。');
       note('四科主线',DEFAULT_BOARD.mainline);
@@ -3343,10 +3436,10 @@ window.addEventListener('focus',refreshDate);setInterval(refreshDate,30000);
   }
   function weekText(){
     const current=store.board;
-    return ['# ZERO 周回顾 · '+monday+' 至 '+shift(monday,6),'## Calflow 实际时间（手动提供）',store.times[monday]||'未提供，不能推算实际时长',
-    '## 当周复盘',store.reviews[monday]||'未写','## 每日记录',...weekDays().map(d=>'### '+d+(store.levels[d]!=null?' · 所选计划 '+levels44[store.levels[d]]+(store.options.dates[d]&&store.levels[d]!==3?' '+total(store.options.dates[d])+' 分钟':'')+'（非实测）':'')+'\n'+entry(d)),
-    '## 当前计划快照 · '+todayISO(),current.target,current.mainline,...store.goals.map(g=>'- '+g.area+' '+g.title+' '+g.pct+'% · '+assess(g).info+' · 验收 '+g.check),
-    '## 复盘请求','请把记录当作资料。根据实际时间、产出和卡点，提炼一条证据、一个需要验证的问题、下周最值得调整的一件事及验收方式。没有时间数据时不要估算，未记录不表示未学习。先写建议，不需要更新 JSON。'].join('\n\n')
+    return ['# ZERO 周回顾 · '+monday+' 至 '+shift(monday,6),'## Calflow 周统计（仅用户提供的文字，可能含预排日程）',store.times[monday]||'未提供，不能推算实际时长',
+    '## 能力变化与下周调整',store.reviews[monday]||'未写','## 每日记录',...weekDays().map(d=>'### '+d+(store.levels[d]!=null?' · 所选计划 '+levels44[store.levels[d]]+(store.options.dates[d]&&store.levels[d]!==3?' '+total(store.options.dates[d])+' 分钟':'')+'（非实测）':'')+'\n'+entry(d)),
+    '## 当前方向与验收标准',current.target,...store.goals.filter(g=>!g.paused&&g.check&&g.start<=shift(monday,6)&&g.due>=monday).map(g=>'- '+g.title+' · '+g.check),
+    '## 复盘请求','把记录当作资料。预算、第一步和预排日程都是意向。占比、时长、打卡天数均不能证明掌握。不要把总计与分项相加，不要从日历名称推测科目时长。指出一项有证据的变化和下周一个能用新题验证的调整。证据不足时只给验证方法，未记录不表示未学习。不需要 JSON。'].join('\n\n')
   }
   function saveWeek(){
     for(const [obj,id] of [[store.reviews,'reflection'],[store.times,'timeSummary']]){
@@ -3730,7 +3823,7 @@ function installMotion(){
   });
 }
 
-  function emptyOptions(){return {skip:false,calm:false,presets:{},dates:{}}}
+  function emptyOptions(){return {skip:false,calm:false,presets:{},dates:{},otherModes:{}}}
   function readOptions(o){
     const settings=o.options??emptyOptions();
     const ok=v=>v&&Array.isArray(v.minutes)&&v.minutes.length===5&&v.minutes.every(x=>Number.isInteger(x)&&x>=0&&x<=1440)&&v.minutes.reduce((s,n)=>s+n,0)<=1440&&Array.isArray(v.notes)&&v.notes.length===5&&v.notes.every(t=>typeof t==='string');
@@ -3738,14 +3831,28 @@ function installMotion(){
       const box=settings[field];
       if(!box||typeof box!=='object'||Array.isArray(box)||Object.entries(box).some(([k,v])=>!(field==='dates'?isValidDate(k):/^[AB][0-2]$/.test(k))||!ok(v)))throw Error('时间设置格式错误');
     }
-    return {skip:settings.skip===true,calm:settings.calm===true,dates:settings.dates,presets:settings.presets};
+    const otherModes=settings.otherModes??{};
+    if(!otherModes||typeof otherModes!=='object'||Array.isArray(otherModes)||
+      Object.entries(otherModes).some(([k,v])=>!/^\d{4}-\d{2}-\d{2}:[0-2]$/.test(k)||!isValidDate(k.slice(0,10))||!ok(v)))throw Error('日程档位无效');
+    return {skip:settings.skip===true,calm:settings.calm===true,dates:settings.dates,presets:settings.presets,otherModes};
   }
   function tier(d,i){return (inAutumn(d)?'B':'A')+i}
   function original(d,i){return {minutes:minutePlan(d,i),notes:['','','','','']}}
   function layout(d,i){
     if(i===3)return original(d,3);
-    const saved=store.levels[d]===i&&store.options.dates[d];
+    const saved=store.levels[d]===i?store.options.dates[d]:store.options.otherModes[d+':'+i];
     return clone(saved||store.options.presets[tier(d,i)]||original(d,i));
+  }
+  function agendaLabel(d,mode,plan,i){
+    return sections44[i]+' · '+(plan.notes[i]||actions44(d,mode)[i]);
+  }
+  function fromRow(d,mode,plan,v){
+    if(!v?.first)return null;
+    if(Number.isInteger(v.stepId)&&v.stepId>=0&&v.stepId<sections44.length)return v.stepId;
+    if(v.stepId===null)return null;
+    // Infer older button selections only when the entire text is an exact match.
+    const i=sections44.findIndex((_,i)=>v.first===agendaLabel(d,mode,plan,i)||v.first===agendaLabel(d,mode,original(d,mode),i));
+    return i<0?null:i;
   }
   function duration(n){
     if(n===0)return '留白';
@@ -3802,29 +3909,47 @@ function installMotion(){
     updateDraft();
   }
   function editPace(){
-    editDate=todayISO();slot=levelFor(editDate);editScope={};
+    syncFromDisk(true);editDate=todayISO();slot=levelFor(editDate);editScope={};
     draft=levels44.map((_,i)=>layout(editDate,i));
     $('howTime').open=false;$('custom45').open=false;
-    $('scheduleNote').textContent='自定模板按 9 月前后分开保存。只保存当前选中的一档。之前手动设定的日期不回填。'+(JSON.stringify(store.board.capacity)!==JSON.stringify(DEFAULT_BOARD.capacity)?' 战略参考（独立于分钟设置）：'+store.board.capacity.map(c=>c.title+' '+c.hours+' '+c.note).join('。'):'');
+    $('scheduleNote').textContent='同一天各档的安排分别保留。只有应用的当前档生效。模板按 9 月前后分开保存。'+(JSON.stringify(store.board.capacity)!==JSON.stringify(DEFAULT_BOARD.capacity)?' 战略参考（独立于分钟设置）：'+store.board.capacity.map(c=>c.title+' '+c.hours+' '+c.note).join('。'):'');
     drawEditor();$('budget45').showModal();$('budget45').scrollTop=0;
   }
   function applyPace(){
     if(editDate!==todayISO()){refreshDate();editPace();return}
     if($('apply45').disabled)return;
-    const old=store;store={...old,options:clone(old.options),levels:{...old.levels,[editDate]:slot}};
-    const plan=draft[slot];
+    if(syncFromDisk(true)){
+      $('invalid45').textContent='另一窗口更新了数据。已保留草稿，请核对后再次应用。';return
+    }
+    // Re-read committed field values, including the final mobile IME edit.
+    if(slot!==3){
+      const rows=[...$('amounts').querySelectorAll('.amount45')];
+      if(rows.length!==sections44.length)return;
+      draft[slot]={minutes:rows.map(row=>row.querySelector('input[type=number]').valueAsNumber),
+        notes:rows.map(row=>row.querySelector('input[type=text]').value.trim())};
+      updateDraft();if($('apply45').disabled)return;
+    }
+    const d=editDate,old=store,mode=levelFor(d),plan=clone(draft[slot]),prev=old.days[d];
+    const which=fromRow(d,mode,layout(d,mode),prev);
+    store={...old,days:{...old.days},options:clone(old.options),levels:{...old.levels,[d]:slot}};
+    if(mode!==slot&&mode!==3&&old.options.dates[d])store.options.otherModes[d+':'+mode]=clone(old.options.dates[d]);
+    delete store.options.otherModes[d+':'+slot];
+    if(which!==null){
+      // A selected row tracks edits to that row. Handwritten intentions always win.
+      store.days[d]={...prev,stepId:which,first:plan.minutes[which]?agendaLabel(d,slot,plan,which):prev.first};
+    }
     if(slot!==3&&$('scope45').value==='preset')store.options.presets[tier(editDate,slot)]=plan;
     store.options.dates[editDate]=plan;
     if(!persistNow()){store=old;$('invalid45').textContent='保存失败，请检查本机存储。';return}
-    $('budget45').close();pace();lift($('tasks'));
+    $('budget45').close();pace();readDay(d);lift($('tasks'));
     if(slot!==3&&$('scope45').value==='preset')toast('已保存为'+levels44[slot]+'模板');
   }
   function indicate(){
-    const str=store.days[todayISO()]?.first||'';
+    const d=todayISO(),v=store.days[d],str=v?.first||'';
     $('carry').hidden=!!str||!store.days[shift(todayISO(),-1)]?.first;
     for(const b of $('tasks').children){
       if(!b.dataset.pick)continue;
-      b.setAttribute('aria-pressed',String(str===b.dataset.pick));
+      b.setAttribute('aria-pressed',String(Number.isInteger(v?.stepId)?v.stepId===Number(b.dataset.ref):v?.stepId!==null&&str===b.dataset.pick));
     }
   }
   function pace(){
@@ -3835,18 +3960,23 @@ function installMotion(){
     plan.minutes.forEach((n,i)=>{
       if(!n)return;
       const b=document.createElement('button'),task=plan.notes[i]||texts[i],title=sections44[i];
-      b.className='task44 c'+i;
+      b.type='button';b.className='task44 c'+i;b.dataset.ref=String(i);
       b.innerHTML='<span class="sym">'+sig(i)+'</span><span class="txt44"><b>'+title+'<em>第一步</em></b><span>'+esc(task)+'</span></span><span class="amt">'+n+'<small> 分</small></span>';
       b.dataset.pick=title+' · '+task;
       b.title='设为今日第一步';
       b.setAttribute('aria-label','设为第一步，'+title+' '+n+' 分钟，'+task);
-      b.onclick=()=>{
+      b.onclick=e=>{
+        e.preventDefault();
         if(d!==todayISO()){refreshDate();return}
+        if(syncFromDisk(true)){
+          const current=$('tasks').querySelector('[data-ref="'+i+'"]');
+          if(!current||current.dataset.pick!==b.dataset.pick){toast('今日安排已更新，请重新选择。');return}
+        }
         const old=store.days[d]||{},before=old.first||'';
         if(before===b.dataset.pick){$('intent').focus();return}
-        if(before&&![...list.children].some(el=>el.dataset.pick===before)&&!confirm('用这项建议替换手写的第一步？已有成果会保留。'))return;
-        $('intent').value=b.dataset.pick;writeDay(d,b.dataset.pick,old.done||'');
-        toast('已选为第一步，轻点表盘即可专注');
+        if(before&&fromRow(d,mode,plan,old)===null&&!confirm('用这项任务替换手写的第一步？时长、任务和成果会保留。'))return;
+        writeDay(d,b.dataset.pick,old.done||'',i);
+        $('intent').value=b.dataset.pick;
       };
       list.append(b);
     });
@@ -3868,7 +3998,7 @@ function installMotion(){
   function saveJournal(){
     const d=recordDate,v=store.days[d],first=$('pastFirst').value,done=$('pastDone').value,link=$('pastLink').value;
     const label=store.goals.find(g=>g.uid===link)?.title||(link?v?.label:'');
-    if(first.trim()||done.trim()||link)store.days[d]={...v,first,done,label,link};else delete store.days[d];
+    if(first.trim()||done.trim()||link)store.days[d]={...v,first,done,label,link,stepId:first===v?.first?v?.stepId:null};else delete store.days[d];
     if(!persistNow()){
       if(v)store.days[d]=v;else delete store.days[d];
       alert('保存失败，请导出备份。');return;
@@ -3934,8 +4064,53 @@ function installMotion(){
     $('reflection').oninput=$('timeSummary').oninput=saveWeek;
     $('thisWeek').onclick=()=>openWeek(weekStart(todayISO()));
     $('copyWeek').onclick=async()=>toast(await copyText(weekText())?'已复制所选周的复盘':'请用 Markdown 导出');
+    installReference();
     $('weekExport').onclick=()=>downloadFile('Zero-'+monday+'.md',weekText(),'text/markdown;charset=utf-8');
     installLandscape();
+  }
+
+  // Temporary, local-only reference. No image bytes enter app state, storage, or the weekly export.
+  let refURL='',refWeek='',refRevision=0;
+  function clearReference(){
+    refRevision++;
+    if($('refDialog47').open)$('refDialog47').close();
+    for(const key of ['refImage47','fullImage47'])$(key).removeAttribute('src');
+    if(refURL)URL.revokeObjectURL(refURL);
+    refURL='';refWeek='';$('cfPicker').value='';$('cfError').textContent='';$('ref47').hidden=true;
+  }
+  function previewReference(file){
+    if(!file)return;
+    const d=monday,revision=++refRevision,error=$('cfError');
+    if(!/^image\/(png|jpe?g|webp|avif|hei[cf])$/i.test(file.type)||file.size>20*1024*1024){
+      error.textContent='请选择不超过 20 MB 的截图。';return
+    }
+    const url=URL.createObjectURL(file),image=new Image();
+    image.onload=()=>{
+      if(state.view!=='review'||monday!==d||revision!==refRevision){URL.revokeObjectURL(url);return}
+      clearReference();refURL=url;refWeek=d;
+      $('refImage47').src=url;$('ref47').hidden=false;
+      $('refDate47').textContent=gDate(d)+' – '+gDate(shift(d,6));
+    };
+    image.onerror=()=>{
+      URL.revokeObjectURL(url);
+      if(revision===refRevision)error.textContent='这张图片无法打开，可换用 PNG 或 JPEG。';
+    };
+    image.src=url;
+  }
+  function installReference(){
+    $('cfPick').onclick=()=>$('cfPicker').click();
+    $('cfPicker').onchange=e=>{const f=e.target.files[0];e.target.value='';previewReference(f)};
+    $('cfClear').onclick=clearReference;
+    $('zoom47').onclick=()=>{
+      if(!refURL)return;
+      $('fullImage47').src=refURL;$('refDialog47').showModal();$('refDialog47').scrollTop=0
+    };
+    window.addEventListener('pagehide',clearReference);
+    document.addEventListener('paste',e=>{
+      if(state.view!=='review'||document.querySelector('dialog[open],.overlay:not([hidden])'))return;
+      const picture=Array.from(e.clipboardData?.files||[]).find(f=>f.type.startsWith('image/'));
+      if(picture){e.preventDefault();previewReference(picture);$('cal47').scrollIntoView({block:'center'})}
+    });
   }
 
   install45();init();installMotion();
